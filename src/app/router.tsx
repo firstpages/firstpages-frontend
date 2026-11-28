@@ -1,19 +1,28 @@
-import { createBrowserRouter, redirect, type LoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
+import { createBrowserRouter, matchPath, redirect, type LoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import AppLayout from '@/components/layout/AppLayout'
 import { LoadingPage, NotFound, RouteError } from '@/pages/SystemPages'
 import { authPath } from '@/features/auth/flow'
 import { refreshAuthSession } from '@/features/auth/session'
 
+function isMemberTab(pathname: string) {
+  return Boolean(matchPath('/invitations', pathname) || matchPath('/account', pathname))
+}
+
 async function restoreSession({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url)
   if (url.pathname.startsWith('/auth/')) return null
   const publicBrowse = url.pathname.startsWith('/templates') || url.pathname === '/account/terms' || url.pathname === '/account/privacy'
-  const privateScreen = url.pathname.startsWith('/editor/') || url.pathname.startsWith('/invitations') || url.pathname === '/account' || url.pathname === '/account/withdraw'
+  const memberTab = isMemberTab(url.pathname)
+  const privateScreen = memberTab || url.pathname.startsWith('/editor/') || url.pathname.startsWith('/invitations') || url.pathname === '/account/withdraw'
   const session = await refreshAuthSession().catch(error => {
     if (privateScreen) throw error
     return null
   })
   if (!session) return null
+  if (memberTab && session.status === 'anonymous') {
+    const params = new URLSearchParams({ next: url.pathname + url.search })
+    return redirect(authPath('/login', params))
+  }
   if (!publicBrowse && (session.status === 'onboarding_required' || session.status === 'profile_required')) {
     const params = new URLSearchParams(url.searchParams)
     if (privateScreen) {
@@ -26,6 +35,7 @@ async function restoreSession({ request }: LoaderFunctionArgs) {
 }
 
 function shouldRevalidateSession({ currentUrl, nextUrl, formMethod, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+  if (currentUrl.pathname !== nextUrl.pathname && isMemberTab(nextUrl.pathname)) return true
   const sameCatalog = currentUrl.pathname === nextUrl.pathname && (currentUrl.pathname === '/' || currentUrl.pathname === '/templates')
   if (!sameCatalog || formMethod || currentUrl.searchParams.get('style') === nextUrl.searchParams.get('style')) {
     return defaultShouldRevalidate
