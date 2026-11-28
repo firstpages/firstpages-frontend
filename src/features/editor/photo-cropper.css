@@ -1,0 +1,28 @@
+.photo-editor-portal { position: absolute; inset: 0; z-index: 80; border-radius: inherit; }
+.photo-editor-backdrop { position: absolute; inset: 0; z-index: 80; border-radius: inherit; background: var(--surface); transition: opacity var(--duration-base) var(--ease); }
+.photo-editor { position: absolute; inset: 0; z-index: 81; display: flex; flex-direction: column; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; overflow: hidden; border: 0; border-radius: inherit; outline: none; color: var(--text); background: var(--surface); font-family: var(--font-ui); transition: opacity var(--duration-base) var(--ease); }
+.photo-editor-backdrop[data-starting-style], .photo-editor-backdrop[data-ending-style], .photo-editor[data-starting-style], .photo-editor[data-ending-style] { opacity: 0; }
+.photo-editor[data-ending-style] { pointer-events: none; }
+.photo-editor-header { height: calc(var(--navigation-height) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+.photo-editor-body { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--page-padding); padding-inline-end: max(0px, calc(var(--page-padding) - var(--scrollbar-gutter-width))); overflow-y: auto; }
+.photo-cropper { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: var(--space-3); }
+.photo-editor-footer { flex-shrink: 0; padding: var(--space-4) var(--page-padding) calc(var(--space-4) + env(safe-area-inset-bottom)); }
+.photo-editor-footer-content { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 430px; margin-inline: auto; }
+.photo-editor-confirm { width: 100%; }
+.photo-crop-stage { position: relative; width: 100%; flex: 1; min-height: 80px; overflow: hidden; border-radius: var(--radius-card); background: var(--surface-secondary); touch-action: none; user-select: none; outline-offset: 4px; }
+.photo-crop-stage.is-ready { cursor: grab; }
+.photo-crop-stage.is-ready:active { cursor: grabbing; }
+.photo-crop-stage > img { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+.photo-crop-frame { position: absolute; z-index: 1; border: 2px solid var(--crop-frame); box-shadow: 0 0 0 1000px var(--crop-mask); pointer-events: none; }
+.photo-crop-frame > span { position: absolute; inset: 0; background: linear-gradient(to right, transparent calc(100% / 3 - .5px), rgb(255 255 255 / .35) calc(100% / 3 - .5px), rgb(255 255 255 / .35) calc(100% / 3 + .5px), transparent calc(100% / 3 + .5px), transparent calc(200% / 3 - .5px), rgb(255 255 255 / .35) calc(200% / 3 - .5px), rgb(255 255 255 / .35) calc(200% / 3 + .5px), transparent calc(200% / 3 + .5px)), linear-gradient(to bottom, transparent calc(100% / 3 - .5px), rgb(255 255 255 / .35) calc(100% / 3 - .5px), rgb(255 255 255 / .35) calc(100% / 3 + .5px), transparent calc(100% / 3 + .5px), transparent calc(200% / 3 - .5px), rgb(255 255 255 / .35) calc(200% / 3 - .5px), rgb(255 255 255 / .35) calc(200% / 3 + .5px), transparent calc(200% / 3 + .5px)); }
+.photo-crop-help { flex-shrink: 0; margin: 0; color: var(--text-tertiary); font-size: 13px; line-height: 1.7; text-align: center; word-break: keep-all; }
+.photo-crop-state { position: absolute; inset: 0; display: grid; place-content: center; padding: var(--space-6); color: var(--text-secondary); font-size: 14px; line-height: 1.7; text-align: center; }
+/* Match the preview's usable width, including symmetric native scrollbar gutters. */
+.photo-crop-layout-probe { position: fixed; top: 0; left: -10000px; overflow-y: scroll; scrollbar-width: thin; scrollbar-gutter: stable both-edges; visibility: hidden; pointer-events: none; }
+
+@media (max-height: 480px) {
+  .photo-editor-body { padding-block: var(--space-3); }
+  .photo-editor-footer { padding-block: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
+  .photo-editor-footer-content, .photo-cropper { gap: var(--space-2); }
+  .photo-crop-help { font-size: 12px; line-height: 1.5; }
+}

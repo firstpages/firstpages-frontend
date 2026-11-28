@@ -1,0 +1,27 @@
+.segmented-control {
+  position: relative; isolation: isolate; --segmented-direction: 1;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 0; width: 100%;
+  min-height: var(--segmented-control-height); padding: var(--segmented-control-padding); gap: 0;
+  border: 0; border-radius: var(--segmented-control-radius); background: var(--surface-secondary); font-family: var(--font-ui);
+}
+.segmented-control:dir(rtl) { --segmented-direction: -1; }
+.segmented-control-indicator {
+  position: absolute; z-index: 0; inset-block: var(--segmented-control-padding); inset-inline-start: var(--segmented-control-padding);
+  width: calc((100% - 2 * var(--segmented-control-padding)) / var(--segmented-option-count));
+  border-radius: var(--segmented-control-item-radius); background: var(--surface); box-shadow: var(--segmented-control-selected-shadow);
+  transform: translateX(calc(var(--segmented-selected-index) * var(--segmented-direction) * 100%)); opacity: 0; pointer-events: none;
+  transition: transform var(--segmented-control-duration) var(--ease), opacity var(--duration-fast);
+}
+.segmented-control-indicator[data-visible] { opacity: 1; }
+.segmented-control-item {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; align-items: center; min-width: 0; min-height: var(--segmented-control-item-height);
+  padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--segmented-control-item-radius);
+  background: transparent; color: var(--text-secondary); font-size: var(--segmented-control-font-size); font-weight: 500; line-height: 20px;
+  text-align: center; overflow-wrap: anywhere; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: color var(--segmented-control-duration) var(--ease);
+}
+.segmented-control-item[data-checked] { color: var(--text); font-weight: 600; }
+.segmented-control-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; }
+.segmented-control-item[data-disabled] { cursor: not-allowed; opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .segmented-control-item, .segmented-control-indicator { transition: none; } }

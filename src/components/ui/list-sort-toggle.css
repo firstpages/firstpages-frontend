@@ -1,0 +1,8 @@
+.list-sort-toggle {
+  margin-block: var(--space-1);
+}
+.list-sort-toggle > svg {
+  width: var(--list-sort-icon-size);
+  height: var(--list-sort-icon-size);
+  stroke-width: var(--list-sort-icon-stroke);
+}

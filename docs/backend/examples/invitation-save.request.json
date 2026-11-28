@@ -1,0 +1,117 @@
+{
+  "expectedVersion": 7,
+  "managementTitle": "우리의 첫장",
+  "templateId": "our-moment",
+  "fontKey": "sans",
+  "body": {
+    "groomName": "김지훈",
+    "brideName": "이서연",
+    "date": "2027-05-22",
+    "time": "12:30",
+    "venueName": "첫장 웨딩홀",
+    "hall": "2층 그랜드홀",
+    "address": "서울특별시 중구 세종대로 110",
+    "placeId": "12345678",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "locationConfirmed": true,
+    "greeting": {
+      "enabled": true,
+      "title": "소중한 날에 초대합니다",
+      "body": "서로의 일상에 따뜻한 사람이 되어 함께 걸어가려 합니다."
+    },
+    "heroPhoto": {
+      "id": "00000001-1111-4111-8111-111111111111",
+      "storageKey": "invitations/301/00000001-1111-4111-8111-111111111111.jpg",
+      "name": "대표사진.jpg",
+      "focalX": 50,
+      "focalY": 42,
+      "zoom": 1.2
+    },
+    "gallery": [
+      {
+        "id": "00000002-1111-4111-8111-111111111111",
+        "storageKey": "invitations/301/00000002-1111-4111-8111-111111111111.jpg",
+        "name": "갤러리사진.jpg",
+        "focalX": 50,
+        "focalY": 50,
+        "zoom": 1
+      }
+    ],
+    "galleryEnabled": true,
+    "parents": [
+      {
+        "id": "parent-groom-1",
+        "side": "groom",
+        "relation": "아버지",
+        "name": "김영수",
+        "phone": "010-1234-5678",
+        "public": false
+      },
+      {
+        "id": "parent-bride-1",
+        "side": "bride",
+        "relation": "어머니",
+        "name": "이정희",
+        "phone": "",
+        "public": false
+      }
+    ],
+    "parentsEnabled": true,
+    "contacts": [],
+    "contactsEnabled": false,
+    "accounts": [
+      {
+        "id": "account-groom-1",
+        "side": "groom",
+        "relation": "신랑",
+        "bank": "예시은행",
+        "number": "123-456-789012",
+        "holder": "김지훈"
+      }
+    ],
+    "accountsEnabled": true,
+    "transport": {
+      "enabled": true,
+      "transit": "시청역 5번 출구에서 도보 5분",
+      "parking": "예식장 지하 주차장 2시간 무료",
+      "shuttle": ""
+    },
+    "notices": [
+      {
+        "id": "notice-1",
+        "title": "식사 안내",
+        "body": "예식 전후로 연회장에서 식사하실 수 있습니다."
+      }
+    ],
+    "noticesEnabled": true,
+    "interview": {
+      "enabled": true,
+      "title": "두 사람의 이야기",
+      "items": [
+        {
+          "id": "question-1",
+          "question": "함께하고 싶은 일은 무엇인가요?",
+          "groomAnswer": "평범한 하루를 나누고 싶어요.",
+          "brideAnswer": "오래도록 함께 산책하고 싶어요."
+        }
+      ]
+    },
+    "rsvp": {
+      "enabled": true,
+      "title": "참석 여부를 알려주세요",
+      "description": "소중한 분들을 정성껏 모실 수 있도록 참석 여부를 알려주세요."
+    },
+    "guestbookEnabled": true,
+    "guestbookPhoto": {
+      "id": "00000003-1111-4111-8111-111111111111",
+      "storageKey": "invitations/301/00000003-1111-4111-8111-111111111111.jpg",
+      "name": "방명록사진.jpg",
+      "focalX": 50,
+      "focalY": 50,
+      "zoom": 1
+    },
+    "shareTitle": "지훈과 서연의 결혼식에 초대합니다",
+    "shareDescription": "2027년 5월 22일, 저희의 시작을 함께해 주세요."
+  }
+}

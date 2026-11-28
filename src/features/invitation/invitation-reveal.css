@@ -1,0 +1,32 @@
+/* Reveal the cover as one composition, then its body content as it is read. */
+.invitation-renderer [data-inv-reveal] {
+  /* Reveal owns opacity/translation; keep the shared button colour feedback. */
+  transition-property: --control-state-tint, color, background-color, border-color !important;
+}
+
+.invitation-renderer [data-inv-reveal="pending"] {
+  opacity: 0;
+  translate: 0 var(--inv-reveal-distance);
+  pointer-events: none;
+}
+
+.invitation-renderer [data-inv-reveal="shown"] {
+  animation: invitation-reveal-in var(--inv-reveal-duration) var(--ease) calc(var(--inv-reveal-order, 0) * var(--inv-reveal-stagger)) backwards;
+}
+
+.invitation-renderer [data-inv-reveal-kind="hero"][data-inv-reveal="shown"] {
+  animation-duration: var(--inv-reveal-hero-duration);
+}
+
+@keyframes invitation-reveal-in {
+  from { opacity: 0; translate: 0 var(--inv-reveal-distance); pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .invitation-renderer [data-inv-reveal] {
+    opacity: 1;
+    translate: none;
+    animation: none !important;
+    pointer-events: revert;
+  }
+}

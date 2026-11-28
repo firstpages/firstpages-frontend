@@ -1,0 +1,29 @@
+.guest-response-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding-top: var(--space-1);
+  color: var(--text);
+  font: 15px/1.7 var(--font-ui);
+}
+.guest-response-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.guest-response-form legend { margin-bottom: var(--space-3); padding: 0; font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.guest-response-note { margin: 0; color: var(--text-tertiary); font-size: 13px; line-height: 1.8; }
+.guest-response-modal { --modal-padding: var(--space-6); }
+.guest-response-modal .guest-response-form { gap: calc(var(--space-section) + var(--space-1)); }
+.rsvp-phone-field { display: grid; gap: var(--space-2); }
+.guest-response-error { margin: 0; color: var(--danger); font-size: 14px; line-height: 1.7; }
+.guestbook-messages { display: grid; gap: var(--space-list); min-width: 0; padding: 0; margin: 0; list-style: none; text-align: left; font-family: var(--font-ui); }
+.guestbook-message { min-width: 0; padding: var(--space-5); border-radius: var(--radius-card); background: var(--surface-weak); overflow-wrap: anywhere; }
+.guestbook-message-heading > strong { display: block; color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.6; }
+.guestbook-message > p { margin: var(--space-2) 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.8; white-space: pre-wrap; }
+.guestbook-photo { width: min(100%, var(--inv-guestbook-photo-max-width)); aspect-ratio: 1; overflow: hidden; margin: var(--space-6) auto 0; border-radius: var(--radius-card); }
+.guestbook-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inv-rsvp .guest-response-launcher, .inv-guestbook .guest-response-launcher { display: flex; width: min(calc(100% - 2 * var(--inv-response-button-inset)), var(--inv-response-button-max-width)); margin: var(--space-6) auto 0; font: 600 15px/1.5 var(--font-ui); }
+
+.guestbook-message-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.guestbook-message-heading > strong { min-width: 0; }
+.guestbook-message-delete { --icon-size: var(--guestbook-delete-icon-size); margin: -8px -8px -8px 0; }
+.icon-button.guestbook-message-delete > svg { stroke-width: 1.8; }
+.guest-response-form fieldset[aria-invalid=true] legend { color: var(--danger); }

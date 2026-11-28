@@ -1,0 +1,14 @@
+.screen-header { --icon-size: var(--navigation-icon-size); display: flex; flex-shrink: 0; align-items: center; gap: var(--navigation-gap); height: var(--navigation-height); min-width: 0; padding-inline: var(--navigation-padding-inline); background: var(--surface); border-bottom: 1px solid var(--line); color: var(--text); font-family: var(--font-ui); }
+.screen-header-centered { display: grid; grid-template-columns: minmax(var(--icon-button-size), 1fr) minmax(0, auto) minmax(var(--icon-button-size), 1fr); }
+.screen-header-centered .screen-header-copy { text-align: center; }
+.screen-header-leading { display: flex; flex: 0 0 var(--icon-button-size); align-items: center; justify-content: center; width: var(--icon-button-size); min-height: var(--icon-button-size); color: var(--icon-default); }
+.screen-header-leading > svg, .screen-back-icon > svg { width: var(--icon-size); height: var(--icon-size); stroke-width: 1.6; }
+.screen-header-copy { display: flex; flex: 1; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.screen-header-title { display: block; color: var(--text); font-size: var(--navigation-title-font-size); line-height: var(--navigation-title-line-height); font-weight: 600; letter-spacing: -.02em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.screen-header-subtitle { color: var(--text-tertiary); font-size: var(--navigation-subtitle-font-size); line-height: var(--navigation-subtitle-line-height); font-weight: 400; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.screen-header-actions { display: flex; flex: none; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+.screen-header-actions > .button:not(.icon-button) { min-width: 64px; min-height: var(--navigation-action-height); padding-inline: var(--space-3); font-size: var(--navigation-action-font-size); line-height: var(--navigation-action-line-height); font-weight: 600; }
+.screen-header-actions > .screen-header-delete-action { color: var(--danger); }
+.screen-back-link.action-feedback:not(.button):not(.icon-button) { display: inline-flex; align-items: center; gap: var(--navigation-gap); min-height: var(--icon-button-size); margin-inline-start: calc(var(--navigation-padding-inline) - var(--page-padding)); padding: 0 var(--space-3) 0 0; border: 0; border-radius: var(--radius-control); background-color: transparent; color: var(--text); font-family: var(--font-ui); font-size: var(--navigation-title-font-size); line-height: var(--navigation-title-line-height); font-weight: 600; text-align: left; }
+.screen-back-icon { display: flex; flex: 0 0 var(--icon-button-size); align-items: center; justify-content: center; width: var(--icon-button-size); height: var(--icon-button-size); color: var(--icon-default); }
+.screen-back-text { min-width: 0; }

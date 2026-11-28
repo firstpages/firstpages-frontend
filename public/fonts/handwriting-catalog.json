@@ -1,0 +1,281 @@
+{
+  "reference": "https://www.pagesisters.cc/wedding/fonts?type=handwriting&script=korean",
+  "verifiedAt": "2026-10-25",
+  "fonts": [
+    {
+      "id": "cafe24-oneprettynight",
+      "label": "카페24 고운밤",
+      "family": "Cafe24 Oneprettynight",
+      "file": "Cafe24Oneprettynight.woff2",
+      "source": "https://img.cafe24.com/csdstatic/freefonts/download/kr/Cafe24Oneprettynight.zip",
+      "license": "OFL-Cafe24Oneprettynight.txt",
+      "hangulSyllables": 11122,
+      "bytes": 283420,
+      "sha256": "8097975b45f8f3295e4089f3702de7fe6252cf7247835f1e43ee3392f81af1a1"
+    },
+    {
+      "id": "nanum-gangbujangnimce",
+      "label": "나눔손글씨 강부장님체",
+      "family": "Nanum GangBuJangNimCe",
+      "file": "NanumGangBuJangNimCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumGangBuJangNimCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3228356,
+      "sha256": "5b6006ca31a81d83814ffcd3c00eb630ab1f32dd1a971ea9542fe24f2d3dd5fd"
+    },
+    {
+      "id": "nanum-dahaengce",
+      "label": "나눔손글씨 다행체",
+      "family": "Nanum DaHaengCe",
+      "file": "NanumDaHaengCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumDaHaengCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2770356,
+      "sha256": "e7b36329962a4dad78303539ba2a09aee0bcbbf6c5c58e4cf3fd5a1c4dc3b0f7"
+    },
+    {
+      "id": "nanum-miraenamu",
+      "label": "나눔손글씨 미래나무",
+      "family": "Nanum MiRaeNaMu",
+      "file": "NanumMiRaeNaMu.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumMiRaeNaMu.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2782760,
+      "sha256": "22eaaa38cff6e707723c19ea4833eecdc52617541dddb9b9425815dcf63f9ba1"
+    },
+    {
+      "id": "nanum-garamyeonggoc",
+      "label": "나눔손글씨 가람연꽃",
+      "family": "Nanum GaRamYeonGgoc",
+      "file": "NanumGaRamYeonGgoc.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumGaRamYeonGgoc.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3032720,
+      "sha256": "2eb35e8e4f81b808a8491887c092698e08e910c3b8afb9250ae280c8b5a48d7d"
+    },
+    {
+      "id": "nanum-garmaesgeur",
+      "label": "나눔손글씨 갈맷글",
+      "family": "Nanum GarMaesGeur",
+      "file": "NanumGarMaesGeur.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumGarMaesGeur.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2964224,
+      "sha256": "d7f892a9a450eb92a5a13f0164aed509e1a137d186a77ef199e0e038c32330a1"
+    },
+    {
+      "id": "nanum-ggocnaeeum",
+      "label": "나눔손글씨 꽃내음",
+      "family": "Nanum GgocNaeEum",
+      "file": "NanumGgocNaeEum.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumGgocNaeEum.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2811868,
+      "sha256": "f2c8e3acc27fde35d29fb9f8285574b0053415224cf3c29ef7838f77e6977466"
+    },
+    {
+      "id": "nanum-ggeuteumeorice",
+      "label": "나눔손글씨 끄트머리체",
+      "family": "Nanum GgeuTeuMeoRiCe",
+      "file": "NanumGgeuTeuMeoRiCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumGgeuTeuMeoRiCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3298772,
+      "sha256": "a7f9a80452251f04d9c01712e2615fb38fabbb2129e0a7afafbfaf5380283b21"
+    },
+    {
+      "id": "nanum-dareuigwedo",
+      "label": "나눔손글씨 달의궤도",
+      "family": "Nanum DarEuiGweDo",
+      "file": "NanumDarEuiGweDo.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumDarEuiGweDo.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2415832,
+      "sha256": "35c91ada294024c9b8a2b7f90248850710b6346664c770199c4fa14530c5a302"
+    },
+    {
+      "id": "nanum-dunggeuninyeon",
+      "label": "나눔손글씨 둥근인연",
+      "family": "Nanum DungGeunInYeon",
+      "file": "NanumDungGeunInYeon.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumDungGeunInYeon.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2506288,
+      "sha256": "d4428c4ace09f51d3450cd60b1db3311f3da5114b850fa9067e013351fd7aa65"
+    },
+    {
+      "id": "nanum-masissneunce",
+      "label": "나눔손글씨 맛있는체",
+      "family": "Nanum MasIssNeunCe",
+      "file": "NanumMasIssNeunCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumMasIssNeunCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2648840,
+      "sha256": "8d8817d8c2e38ca11daea1b6101fe0dd96060336fbe9127d6ea0d771b9636604"
+    },
+    {
+      "id": "nanum-beodeunamu",
+      "label": "나눔손글씨 버드나무",
+      "family": "Nanum BeoDeuNaMu",
+      "file": "NanumBeoDeuNaMu.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumBeoDeuNaMu.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2812644,
+      "sha256": "af5d73c30e6f50c3cd49e8e7088cf4fb498a624fb03e19f558ff8d94b7ab7527"
+    },
+    {
+      "id": "nanum-buggeugseong",
+      "label": "나눔손글씨 북극성",
+      "family": "Nanum BugGeugSeong",
+      "file": "NanumBugGeugSeong.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumBugGeugSeong.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2890240,
+      "sha256": "125f78ec3f382788553059806372943be1014cfaa79392935e3696d322de0211"
+    },
+    {
+      "id": "nanum-seongsirce",
+      "label": "나눔손글씨 성실체",
+      "family": "Nanum SeongSirCe",
+      "file": "NanumSeongSirCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumSeongSirCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2608364,
+      "sha256": "b4079cdbbb5f8e2ef65e6c857610ff8016376814a60cf4263a70d5c7a52b908e"
+    },
+    {
+      "id": "nanum-somice",
+      "label": "나눔손글씨 소미체",
+      "family": "Nanum SoMiCe",
+      "file": "NanumSoMiCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumSoMiCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2974704,
+      "sha256": "3ed237ec0ee09702cd51541ecc1fe3f7a92f0bae44d2b023bf09c135babd1edf"
+    },
+    {
+      "id": "nanum-sonpyeonjice",
+      "label": "나눔손글씨 손편지체",
+      "family": "Nanum SonPyeonJiCe",
+      "file": "NanumSonPyeonJiCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumSonPyeonJiCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2661092,
+      "sha256": "3813c63baf6b85535f45c98329f6d84bdb82a397d9fdfe0432e129b4b1e50f79"
+    },
+    {
+      "id": "nanum-areumdeuriggocnamu",
+      "label": "나눔손글씨 아름드리 꽃나무",
+      "family": "Nanum AReumDeuRiGgocNaMu",
+      "file": "NanumAReumDeuRiGgocNaMu.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumAReumDeuRiGgocNaMu.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2811696,
+      "sha256": "a0a08003131bd449a76f8f038b1ba81ac857ff09f0bd3e163a202588b44e0f19"
+    },
+    {
+      "id": "nanum-abbaeuiyeonaepyeonji",
+      "label": "나눔손글씨 아빠의 연애편지",
+      "family": "Nanum ABbaEuiYeonAePyeonJi",
+      "file": "NanumABbaEuiYeonAePyeonJi.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumABbaEuiYeonAePyeonJi.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2878560,
+      "sha256": "5521667d867f7c5aa41a06ecec23dcbe4e3e9470cee69fe415816205d28cd66e"
+    },
+    {
+      "id": "nanum-yeonjice",
+      "label": "나눔손글씨 연지체",
+      "family": "Nanum YeonJiCe",
+      "file": "NanumYeonJiCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumYeonJiCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2882348,
+      "sha256": "feeb2f5bfa26c042af43f13ddb536b7955541324b469500dad844051f236e984"
+    },
+    {
+      "id": "nanum-oeharmeonigeurssi",
+      "label": "나눔손글씨 외할머니글씨",
+      "family": "Nanum OeHarMeoNiGeurSsi",
+      "file": "NanumOeHarMeoNiGeurSsi.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumOeHarMeoNiGeurSsi.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 2983156,
+      "sha256": "3038751608c5a30c677ab7725c6e9d00253a67fd60ce9d4d6971ea037d768a1a"
+    },
+    {
+      "id": "nanum-ceorpirgeurssi",
+      "label": "나눔손글씨 철필글씨",
+      "family": "Nanum CeorPirGeurSsi",
+      "file": "NanumCeorPirGeurSsi.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumCeorPirGeurSsi.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3044592,
+      "sha256": "17773c6f24a1d4325d4a82aa5024d795a06dea6703edfdc429aa785be9027ebc"
+    },
+    {
+      "id": "nanum-hanyunce",
+      "label": "나눔손글씨 한윤체",
+      "family": "Nanum HanYunCe",
+      "file": "NanumHanYunCe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumHanYunCe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3192200,
+      "sha256": "a63774ef088228ec3ae9fa7b3f6252b3d48cb720cb9351590cb05f2606c8e41c"
+    },
+    {
+      "id": "nanum-hyeogice",
+      "label": "나눔손글씨 혁이체",
+      "family": "Nanum HyeogICe",
+      "file": "NanumHyeogICe.woff2",
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/clova/NanumHyeogICe.ttf",
+      "license": "OFL-NanumHandwriting.txt",
+      "hangulSyllables": 11172,
+      "bytes": 3437380,
+      "sha256": "435eb38b4b6ee247b6bb7841b7055f07742ddd033537c54e92016f781a9657f2"
+    },
+    {
+      "id": "songam-ihyeongsik",
+      "label": "송암 이형식",
+      "family": "Songam Ihyeongsik",
+      "file": "SongamIhyeongsik.woff2",
+      "source": "https://gongu.copyright.or.kr/gongu/wrt/cmmn/wrtFileDownload.do?wrtSn=13382879&fileSn=2",
+      "license": "OFL-SongamIhyeongsik.txt",
+      "hangulSyllables": 2780,
+      "bytes": 835116,
+      "sha256": "e37a0e87abcd2a63ccc36b6cd8c3999e194f2c8c8572467c9c62f91261a1979f"
+    },
+    {
+      "id": "cafe24-shiningstar",
+      "label": "카페24 빛나는별",
+      "family": "Cafe24 Shiningstar",
+      "file": "Cafe24Shiningstar.woff2",
+      "source": "https://img.cafe24.com/csdstatic/freefonts/download/kr/Cafe24Shiningstar.zip",
+      "license": "OFL-Cafe24Shiningstar.txt",
+      "hangulSyllables": 11154,
+      "bytes": 826908,
+      "sha256": "e63c42449c174fe58a5767579e3cd44c56c74719033ad8aa530ec63bc1380c8c"
+    }
+  ]
+}

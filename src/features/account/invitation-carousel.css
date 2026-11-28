@@ -1,0 +1,47 @@
+.invitation-carousel { container-type: inline-size; --carousel-card-width: min(300px, calc(100cqw - 32px)); }
+.invitation-carousel-viewport { position: relative; display: flex; align-items: stretch; gap: var(--space-list); width: calc(100% + var(--page-padding) * 2); margin-inline: calc(var(--page-padding) * -1); padding: 12px calc((100cqw + var(--page-padding) * 2 - var(--carousel-card-width)) / 2) 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.invitation-carousel-viewport::-webkit-scrollbar { display: none; }
+.invitation-carousel-viewport:focus-visible { outline-offset: -4px; }
+.invitation-carousel-viewport.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.invitation-carousel-slide { position: relative; flex: 0 0 var(--carousel-card-width); min-width: 0; scroll-snap-align: center; isolation: isolate; opacity: .56; transform: translateY(8px) scale(.97); transition: opacity var(--duration-base), transform var(--duration-base); }
+.invitation-carousel-slide.is-current { opacity: 1; transform: translateY(0) scale(1); }
+/* Fine paper grain on quiet white/ivory surfaces, without photographic cutouts. */
+.invitation-envelope { position: relative; width: 100%; aspect-ratio: .8; isolation: isolate; pointer-events: none; }
+.invitation-envelope-back, .invitation-envelope-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.invitation-envelope-back { z-index: 0; filter: drop-shadow(0 4px 7px var(--envelope-shadow)); }
+.invitation-envelope-front { z-index: 2; }
+.envelope-outline, .envelope-fold-line, .envelope-lining-edge { fill: none; stroke: var(--envelope-line); stroke-width: .75; }
+.envelope-lining-edge { opacity: .45; }
+.envelope-fold-line { opacity: .7; }
+.envelope-paper-grain { opacity: var(--envelope-grain-opacity); mix-blend-mode: multiply; }
+.invitation-envelope-paper { position: absolute; z-index: 1; top: var(--envelope-photo-top); left: var(--envelope-photo-inset); width: calc(100% - var(--envelope-photo-inset) * 2); height: var(--envelope-photo-height); overflow: hidden; background: var(--envelope-paper); border: 1px solid var(--envelope-line); border-radius: 2px; box-shadow: 0 2px 6px var(--envelope-shadow); }
+.invitation-envelope-paper > *, .invitation-envelope-paper .template-cover { width: 100%; height: 100%; }
+.invitation-envelope-paper > :is(.dashboard-cover-loading, .dashboard-thumbnail-fallback) { display: grid; place-items: center; height: 64%; }
+.dashboard-cover-loading { color: var(--icon-default); }
+.dashboard-cover-loading > .loading-spinner { width: var(--dashboard-loading-spinner-size); height: var(--dashboard-loading-spinner-size); }
+.dashboard-thumbnail-fallback { color: var(--icon-muted); }
+.dashboard-hero-thumbnail { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.invitation-envelope-heart { position: absolute; z-index: 3; left: 50%; top: 70%; width: 18%; max-width: var(--envelope-heart-size); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.invitation-envelope-heart > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.invitation-envelope-heart > img { transform: scale(1.32); }
+.invitation-carousel-details { padding: 20px 8px 0; }
+.invitation-carousel-status { display: flex; align-items: center; gap: 8px; color: var(--text-tertiary); font-size: 12px; line-height: 1.5; }
+.invitation-carousel-status > span:first-child { color: var(--text-secondary); font-weight: 600; }
+.invitation-carousel-status > span:first-child::after { content: ''; display: inline-block; width: 3px; height: 3px; margin-left: 8px; margin-bottom: 3px; border-radius: 50%; background: var(--line); }
+.invitation-carousel-status > span[data-status=PUBLISHED] { color: var(--brand-text); }
+.invitation-carousel-heading h2 { min-width: 0; margin: 0; font-size: 20px; line-height: 1.5; letter-spacing: -.04em; }
+.invitation-carousel-heading h2 > a { display: block; overflow-wrap: anywhere; outline: none; }
+.invitation-carousel-heading h2 > a > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.invitation-carousel-heading h2 > a::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: var(--radius-card); cursor: inherit; }
+.invitation-carousel-heading h2 > a:focus-visible::after { outline: 2px solid var(--brand); outline-offset: 4px; }
+.invitation-carousel-status > span:first-child { white-space: nowrap; }
+.invitation-carousel-status > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.invitation-carousel-actions { position: relative; z-index: 2; display: flex; flex: none; margin-inline-start: auto; }
+.invitation-carousel-details > p { margin-block-start: var(--space-1); min-height: 20px; color: var(--text-tertiary); font-size: 12px; line-height: 20px; }
+.invitation-carousel-details time { font-variant-numeric: tabular-nums; }
+.invitation-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: var(--icon-button-size); margin-top: 4px; }
+.invitation-carousel-position { display: flex; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.invitation-carousel-position > strong { color: var(--text); font-weight: 600; }
+.invitation-carousel-position > span[aria-hidden] { color: #b0b8c1; }
+@media (max-width: 359px) { .invitation-carousel-details { padding-inline: 4px; }.invitation-carousel-heading h2 { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .invitation-carousel-slide { transform: none; transition: none; }.invitation-carousel-slide.is-current { transform: none; } }

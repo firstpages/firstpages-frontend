@@ -1,0 +1,10 @@
+.editor-sortable-photo { position: relative; min-width: 0; }
+.editor-sortable-photo .editor-photo-open { cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.editor-sortable-photo img, .editor-gallery-drag-preview img { pointer-events: none; -webkit-user-drag: none; }
+.editor-sortable-photo[data-dragging] { opacity: .24; }
+.editor-sortable-photo[data-dragging] .editor-photo-open { cursor: grabbing; }
+.editor-gallery-drag-overlay { cursor: grabbing; pointer-events: none; }
+.editor-gallery-drag-preview { height: 100%; overflow: hidden; box-shadow: var(--gallery-drag-shadow); }
+.editor-gallery-drag-preview > img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) { .editor-sortable-photo { transition: none !important; } }

@@ -1,0 +1,7 @@
+.button[data-loading] { opacity: 1; cursor: progress; }
+
+.button[data-loading] > .loading-spinner {
+  --loading-spinner-duration: var(--button-loading-spinner-duration);
+  width: var(--icon-size);
+  height: var(--icon-size);
+}

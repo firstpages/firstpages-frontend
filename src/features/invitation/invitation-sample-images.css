@@ -1,0 +1,22 @@
+/* Example illustrations retain the full artwork; uploaded photographs keep template crops. */
+img[data-template-sample] { object-fit: contain !important; object-position: center !important; transform: none !important; filter: none !important; background: transparent; }
+
+/* Paper Cover uses edge-to-edge artwork behind the headline and event information. */
+.template-intro-cover-b .reference-a-photo > img[data-template-sample] { object-fit: cover !important; }
+
+/* The replacement color covers have painted backgrounds that fill their existing frames. */
+:is(.cover-photo-image, .inv-hero-photo > img)[src="/images/template-samples/color-transparent-v1/wedding-wave.png"],
+.template-intro-photo-backdrop .reference-a-photo > img[src="/images/template-samples/color-transparent-v1/leaning-bouquet.png"],
+.template-intro-side-by-side .reference-a-photo > img[src="/images/template-samples/color-transparent-v1/back-to-back.png"],
+.template-intro-border-card .reference-b-border-photo > img[src="/images/template-samples/color-transparent-v1/bob-bride-bouquet.png"],
+.heart-note-photo-window > img[src="/images/template-samples/color-transparent-v1/standing-embrace.png"] {
+  object-fit: cover !important;
+}
+
+.cover-photo-image[src="/images/template-samples/color-transparent-v1/wedding-wave.png"] { object-position: center 78% !important; }
+.template-intro-border-card .reference-b-border-photo > img[src="/images/template-samples/color-transparent-v1/bob-bride-bouquet.png"] { object-position: center 36% !important; }
+
+/* Leave room around the text when the sample artwork shares a photo-backed cover. */
+.template-intro-with-love .reference-b-love-photo:has(img[data-template-sample]) { inset: 172px 28px 152px; }
+.template-intro-with-love .reference-b-love-photo:has(img[data-template-sample])::after { display: none; }
+.template-cover-canvas .template-intro-with-love .reference-b-love-photo:has(img[data-template-sample]) { inset: 168px 28px 132px; }

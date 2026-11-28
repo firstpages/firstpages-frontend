@@ -1,0 +1,54 @@
+.auth-page {
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+.auth-page h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.auth-description {
+  margin-top: var(--space-3);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+/* Shared by the welcome chooser; the Kakao brand color stays distinct. */
+.kakao-login-button {
+  width: 100%;
+  min-height: var(--control-height-large);
+  gap: var(--space-3);
+  border-radius: var(--radius-card);
+  background: #fee500;
+  color: #191919;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.auth-field-error {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+@media (max-width: 359px) {
+  .auth-page h1 {
+    font-size: 26px;
+  }
+}
+.auth-status { margin-top: 24px; color: var(--text-tertiary); line-height: 1.7; }
+.auth-flow-error { display: grid; gap: 24px; margin-top: 24px; }
+.auth-flow-error > p { color: var(--text-secondary); line-height: 1.7; }
+.auth-callback { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+
+.auth-flow-error > p[role="alert"] { color: var(--danger); }

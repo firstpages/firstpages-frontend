@@ -1,0 +1,19 @@
+.response-count-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--text); font-size: 15px; font-weight: 500; }
+.response-count-label small { color: var(--text-tertiary); font-size: 13px; font-weight: 400; }
+.response-count-control { display: flex; align-items: center; flex-shrink: 0; padding-inline: calc(var(--space-1) / 2); border-radius: var(--radius-control); background: var(--surface-secondary); }
+.response-count-control > output { display: grid; place-items: center; min-width: 40px; min-height: calc(var(--icon-button-size) - var(--space-1)); padding-inline: var(--space-1); border-radius: var(--radius-icon); background: var(--surface); box-shadow: var(--segmented-control-selected-shadow); font-variant-numeric: tabular-nums; }
+.response-count-control > .icon-button { --icon-size: var(--inv-utility-icon-size); }
+
+.response-radio-group { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 var(--space-2); color: var(--text); font-size: 15px; font-weight: 500; }
+.response-count-label,
+.response-radio-group > span:first-child {
+  font-size: var(--navigation-title-font-size);
+  line-height: 22px;
+}
+.response-count-label { display: flex; align-items: center; gap: var(--space-2); }
+.response-count-label small { line-height: 18px; }
+.response-radio-options { display: flex; gap: var(--space-4); margin-inline-start: auto; }
+.response-radio-option { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: var(--icon-button-size); white-space: nowrap; cursor: pointer; }
+.response-radio-check { display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; color: var(--rsvp-edit-radio-unselected); }
+.response-radio-option input:checked + .response-radio-check { color: var(--rsvp-edit-radio-selected); }
+.response-radio-option input:focus-visible + .response-radio-check { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-badge); }

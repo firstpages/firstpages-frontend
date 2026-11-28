@@ -1,0 +1,12 @@
+/* A selected typeface belongs to the whole invitation, including dates and artwork. */
+.invitation-renderer[data-template],
+.invitation-renderer[data-template] :where(*),
+.template-cover,
+.template-cover :where(*) { font-family: var(--inv-font) !important; }
+
+.invitation-renderer.inv-handwriting .inv-weekdays { font-size: 14px; }
+.invitation-renderer.inv-handwriting .inv-calendar-days { font-size: 16px; }
+.invitation-renderer.inv-handwriting .inv-calendar-section h2 { font-size: 28px; }
+.invitation-renderer.inv-handwriting :is(.reference-a-event, .reference-b-event, .inv-countdown-clock dt) { font-size: 16px; }
+.invitation-renderer.inv-handwriting .inv-countdown-clock dd:not(.inv-countdown-long) { font-size: 28px; }
+.invitation-renderer.inv-handwriting .inv-countdown-message { font-size: 18px; }

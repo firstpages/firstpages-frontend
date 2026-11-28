@@ -1,0 +1,111 @@
+.template-intro-just-one-day,
+.template-intro-cover-b,
+.template-intro-photo-backdrop,
+.template-intro-wide-green-day,
+.template-intro-side-by-side { position: relative; isolation: isolate; width: 100%; min-width: 0; overflow: hidden; background: var(--inv-bg); color: var(--inv-text); font-family: var(--inv-font); }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-photo { position: relative; min-width: 0; overflow: hidden; background: var(--inv-surface); }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-photo > .inv-image-fallback { width: 100%; height: 100%; min-height: 0; background: var(--inv-surface); color: var(--inv-muted); }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-names { display: flex; justify-content: center; align-items: baseline; gap: 12px; min-width: 0; margin: 0; font-family: var(--inv-font); font-size: 24px; font-weight: 400; line-height: 1.5; letter-spacing: .02em; }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-names > span { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-names > i { flex: none; font-size: 14px; font-style: normal; opacity: .7; }
+:is(.template-intro-just-one-day,.template-intro-cover-b,.template-intro-photo-backdrop,.template-intro-wide-green-day,.template-intro-side-by-side) .reference-a-event { display: grid; gap: 8px; min-width: 0; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; word-break: keep-all; }
+
+.template-intro-just-one-day { height: 720px; min-height: 640px; color: var(--inv-text); background: var(--inv-bg); }
+.template-intro-wide-green-day .reference-a-photo { position: absolute; inset: 0; }
+.template-intro-just-one-day .reference-a-photo > img { filter: grayscale(1); }
+.template-intro-just-one-day .reference-a-photo > .inv-image-fallback { background: var(--inv-surface); color: var(--inv-muted); }
+.template-intro-just-one-day .reference-a-shade { display: none; }
+.template-intro-just-one-day .reference-a-stack-kicker { position: relative; z-index: 2; margin: 0; padding: 36px 24px 0; text-align: center; font: 10px/1.6 var(--font-ui); letter-spacing: .24em; }
+.template-intro-just-one-day .reference-a-date-stack { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 68px; font: 108px/.8 Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.065em; font-variant-numeric: lining-nums tabular-nums; }
+.template-intro-just-one-day .reference-a-date-stack > span { display: block; }
+.template-intro-just-one-day .reference-a-stack-details { position: absolute; z-index: 2; inset: auto 28px 40px; display: grid; gap: 20px; text-align: center; }
+.template-intro-just-one-day .reference-a-names { font-size: 23px; }
+.template-intro-just-one-day .reference-a-event { font-size: 12px; }
+
+.template-intro-cover-b { display: grid; aspect-ratio: 5 / 9; }
+.template-intro-cover-b .reference-a-photo { position: absolute; inset: 0; }
+.template-intro-cover-b[data-has-photo=true] .reference-a-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .68), transparent 32%, transparent 65%, rgb(0 0 0 / .76));
+}
+.template-intro-cover-b .reference-a-cover-copy { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(32px, 12%, 56px) 24px 24px; text-align: center; }
+.template-intro-cover-b .reference-a-cover-title { margin: 0; }
+.template-intro-cover-b .reference-a-cover-title img { width: min(64%, 224px); height: auto; margin-inline: auto; object-fit: contain; }
+.template-intro-cover-b[data-has-photo=true] .reference-a-cover-title img { filter: brightness(0) invert(1); }
+.template-intro-cover-b .reference-a-event { gap: 4px; font-weight: 600; }
+.template-intro-cover-b[data-has-photo=true] .reference-a-cover-copy { color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .55); }
+
+.template-intro-photo-backdrop { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(380px, 1fr) minmax(auto, 1fr); min-height: 760px; }
+.template-intro-photo-backdrop .reference-a-backdrop-visual { position: absolute; inset: 0; }
+.template-intro-photo-backdrop .reference-a-photo { position: absolute; inset: 0; }
+.template-intro-photo-backdrop .reference-a-photo > .inv-image-fallback { position: absolute; inset: 25% 0 auto; height: auto; padding-block: 0; }
+.template-intro-photo-backdrop .reference-a-photo.has-image-placeholder { bottom: 50%; }
+.template-intro-photo-backdrop .reference-a-photo.has-image-placeholder > .inv-image-placeholder { inset: 0; height: 100%; padding: var(--space-6); }
+.template-intro-photo-backdrop .reference-a-backdrop-copy { position: relative; grid-area: 2 / 1; align-self: end; display: grid; gap: 20px; min-width: 0; padding: 56px 28px 28px; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--inv-bg) 98%, transparent) 56px, var(--inv-bg) 100%); }
+.template-intro-photo-backdrop .reference-a-backdrop-heading { display: grid; gap: 8px; text-align: center; }
+.template-intro-photo-backdrop .reference-a-backdrop-heading > p { margin: 0; font: 12px/1.6 Georgia, serif; color: var(--inv-muted); }
+.template-intro-photo-backdrop .reference-a-names { font-size: 28px; font-weight: 500; }
+.template-intro-photo-backdrop .reference-a-backdrop-details { display: grid; gap: 12px; margin: 0; }
+.template-intro-photo-backdrop .reference-a-backdrop-details > div { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; align-items: baseline; min-width: 0; }
+.template-intro-photo-backdrop .reference-a-backdrop-details dt { color: var(--inv-muted); font-size: 12px; }
+.template-intro-photo-backdrop .reference-a-backdrop-details dd { margin: 0; text-align: right; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; word-break: keep-all; }
+
+.template-intro-wide-green-day { height: 720px; min-height: 640px; color: var(--inv-text); background: var(--inv-bg); }
+.template-intro-wide-green-day .reference-a-photo > .inv-image-fallback { background: var(--inv-surface); color: var(--inv-muted); }
+.template-intro-wide-green-day .reference-a-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, var(--inv-bg), color-mix(in srgb, var(--inv-bg) 92%, transparent) 42%, transparent 65%, var(--inv-bg) 96%); pointer-events: none; }
+.template-intro-wide-green-day .reference-a-edge-names { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 0; padding: 28px; font-family: var(--inv-font); font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: .12em; }
+.template-intro-wide-green-day .reference-a-edge-names > span { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+.template-intro-wide-green-day .reference-a-edge-names > span:last-child { text-align: right; }
+.template-intro-wide-green-day .reference-a-brush-title { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 28px 0; font-family: 'Nanum Brush Script', 'Nanum Pen Script', cursive; font-size: 78px; line-height: 1; letter-spacing: -.04em; transform: rotate(-5deg); }
+.template-intro-wide-green-day .reference-a-brush-title > span:first-child { align-self: center; }
+.template-intro-wide-green-day .reference-a-brush-title > span:last-child { font-size: 66px; white-space: nowrap; }
+.template-intro-wide-green-day .reference-a-green-details { position: absolute; z-index: 2; inset: auto 28px 32px; text-align: center; }
+
+.template-intro-side-by-side { display: flex; flex-direction: column; }
+.template-intro-side-by-side .reference-a-photo { flex: none; width: calc(100% - 64px); aspect-ratio: 3 / 4; margin-inline: auto; }
+.template-intro-side-by-side .reference-a-quiet-heading { display: flex; flex: none; flex-direction: column; align-items: center; gap: 20px; padding: 40px 28px 32px; text-align: center; }
+.template-intro-side-by-side .reference-a-quiet-kicker { margin: 0; font: 11px/1.6 Georgia, serif; letter-spacing: .28em; }
+.template-intro-side-by-side .reference-a-quiet-names { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; margin: 0; font-family: var(--inv-font); font-size: 29px; font-weight: 400; line-height: 1.5; letter-spacing: .12em; }
+.template-intro-side-by-side .reference-a-quiet-names > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: keep-all; }
+.template-intro-side-by-side .reference-a-quiet-names > svg { color: var(--inv-accent); }
+.template-intro-side-by-side .reference-a-quiet-date { margin: 0; font: 12px/1.6 Georgia, serif; letter-spacing: .06em; }
+.template-intro-side-by-side .reference-a-quiet-details { flex: none; padding: 28px 28px 40px; text-align: center; }
+
+/* Let existing long names and venue fields grow the introduction instead of clipping. */
+:is(.template-intro-just-one-day, .template-intro-wide-green-day) { display: flex; flex-direction: column; height: auto; min-height: 720px; }
+.template-intro-just-one-day .reference-a-date-stack { padding-bottom: 48px; }
+.template-intro-just-one-day .reference-a-stack-details { position: relative; inset: auto; margin-top: auto; padding: 0 28px 40px; }
+.template-intro-wide-green-day .reference-a-brush-title { padding-bottom: 80px; }
+.template-intro-wide-green-day .reference-a-green-details { position: relative; inset: auto; margin-top: auto; padding: 0 28px 32px; }
+.template-cover-canvas .template-intro-just-one-day .reference-a-date-stack { padding-top: 36px; padding-bottom: 32px; font-size: 92px; }
+.template-cover-canvas .template-intro-wide-green-day .reference-a-brush-title { padding-bottom: 32px; }
+
+/* Miniature covers retain the photo letter's clear upper image and bottom copy. */
+.template-cover-canvas .template-intro-photo-backdrop { grid-template-rows: minmax(300px, 1fr) minmax(auto, 1fr); }
+.template-cover-canvas .template-intro-photo-backdrop .reference-a-backdrop-copy { gap: 16px; padding-top: 40px; padding-bottom: 20px; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--inv-bg) 98%, transparent) 40px, var(--inv-bg) 100%); }
+.template-cover-canvas .template-intro-photo-backdrop .reference-a-names { font-size: 24px; }
+.template-cover-canvas .template-intro-photo-backdrop .reference-a-backdrop-details { gap: 8px; }
+.template-cover-canvas .template-intro-photo-backdrop :is(.reference-a-names > span, .reference-a-backdrop-details dd) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.template-cover-canvas .template-intro-side-by-side { display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; }
+.template-cover-canvas .template-intro-side-by-side .reference-a-quiet-heading { gap: 12px; padding: 24px 28px 20px; }
+.template-cover-canvas .template-intro-side-by-side .reference-a-quiet-names { gap: 8px; font-size: 23px; }
+.template-cover-canvas .template-intro-side-by-side .reference-a-photo { justify-self: center; width: auto; height: 100%; max-width: calc(100% - 64px); margin: 0; }
+.template-cover-canvas .template-intro-side-by-side .reference-a-quiet-details { padding-block: 16px; }
+
+/* Essential event details stay readable even with small-metric handwriting fonts. */
+:is(.template-intro-just-one-day, .template-intro-cover-b, .template-intro-photo-backdrop, .template-intro-wide-green-day, .template-intro-side-by-side) .reference-a-event { font-family: var(--font-ui); font-size: 13px; }
+.template-intro-wide-green-day .reference-a-edge-names { font-size: 22px; }
+
+/* The date poster is printed on white paper, beside a monochrome photograph. */
+.template-intro-just-one-day { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-rows: auto minmax(320px, 1fr) auto; gap: 24px; padding: 36px 24px 40px; }
+.template-intro-just-one-day .reference-a-photo { grid-area: 2 / 2; position: relative; inset: auto; width: 100%; height: 100%; min-height: 0; }
+.template-intro-just-one-day .reference-a-stack-kicker { grid-column: 1 / -1; padding: 0; color: var(--inv-muted); }
+.template-intro-just-one-day .reference-a-date-stack { grid-area: 2 / 1; padding: 0; font-size: clamp(64px, 19vw, 88px); line-height: .9; color: var(--inv-accent); }
+.template-intro-just-one-day .reference-a-stack-details { grid-area: 3 / 1 / 4 / -1; position: relative; inset: auto; margin: 0; padding: 0; gap: 16px; }
+.template-intro-just-one-day .reference-a-event { color: var(--inv-muted); }
+.template-cover-canvas .template-intro-just-one-day { grid-template-rows: auto minmax(260px, 1fr) auto; gap: 20px; padding: 28px 24px; }
+.template-cover-canvas .template-intro-just-one-day .reference-a-date-stack { padding: 0; font-size: 88px; }

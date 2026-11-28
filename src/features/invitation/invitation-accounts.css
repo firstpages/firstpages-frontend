@@ -1,0 +1,9 @@
+.inv-account-groups { --accordion-text: var(--inv-text); --accordion-line: var(--inv-line); margin-top: var(--space-6); }
+.inv-account { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: var(--space-3); padding: var(--space-3) 0; text-align: left; }
+.inv-account + .inv-account { border-top: 1px solid var(--inv-line); }
+.inv-account > div { min-width: 0; }
+.inv-account small { color: var(--inv-muted); font-size: var(--inv-detail-size); line-height: 1.5; overflow-wrap: anywhere; }
+.inv-account p { margin-top: var(--space-1); color: var(--inv-text); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.inv-account p span { user-select: all; }
+.inv-account .inv-account-copy { flex: none; height: var(--icon-button-size); min-height: var(--icon-button-size); padding: 0 var(--space-3); gap: var(--space-1); color: var(--icon-default); font: 600 var(--inv-utility-font-size)/20px var(--font-ui); }
+.inv-account .inv-account-copy > svg { width: var(--inv-utility-icon-size); height: var(--inv-utility-icon-size); }

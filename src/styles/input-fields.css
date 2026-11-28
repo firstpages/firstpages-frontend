@@ -1,0 +1,35 @@
+/* Keep the existing focused padding as the reference for each field layout. */
+[data-slot=select-trigger] { --field-padding-y: 8px; --field-padding-right: 8px; }
+
+:is([data-slot=select-trigger], .wedding-picker-launcher, .wedding-time-select):where(:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])) {
+  --field-border-width: var(--input-border-width);
+  --field-padding-delta: calc(var(--input-focus-border-width) - var(--field-border-width));
+  border: var(--field-border-width) solid var(--line);
+  background-color: transparent;
+  padding-top: calc(var(--field-padding-y, 4px) + var(--field-padding-delta));
+  padding-right: calc(var(--field-padding-right, var(--field-padding-x, 10px)) + var(--field-padding-delta));
+  padding-bottom: calc(var(--field-padding-y, 4px) + var(--field-padding-delta));
+  padding-left: calc(var(--field-padding-x, 10px) + var(--field-padding-delta));
+}
+
+@media (hover: hover) {
+  :is([data-slot=select-trigger], .wedding-picker-launcher, .wedding-time-select):hover:where(:not(:focus):not(:disabled):not([aria-disabled=true]):not([data-disabled]):not([aria-invalid=true]):not([data-invalid]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])) {
+    border-color: var(--input-hover-border);
+  }
+}
+
+:is([data-slot=select-trigger], .wedding-picker-launcher, .wedding-time-select):focus:where(:not(:disabled):not([aria-disabled=true]):not([data-disabled]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])) {
+  --field-border-width: var(--input-focus-border-width);
+  border-color: var(--brand);
+  background-color: var(--surface);
+  outline: none;
+  box-shadow: none;
+}
+
+:is([data-slot=select-trigger], .wedding-picker-launcher, .wedding-time-select):is([aria-invalid=true], [data-invalid]):where(:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])) {
+  border-color: var(--danger);
+}
+
+:is([data-slot=select-trigger], .wedding-picker-launcher, .wedding-time-select):is(:disabled, [aria-disabled=true], [data-disabled]):where(:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])) {
+  background-color: var(--surface-weak);
+}

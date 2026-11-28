@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-11-03",
+  "note": "Publisher-distributed original files; no conversion or subsetting.",
+  "fonts": [
+    {
+      "id": "chosun-gulim",
+      "label": "조선굴림체",
+      "publisher": "조선일보",
+      "family": "Chosun Gulim",
+      "file": "ChosunGu.TTF",
+      "format": "truetype",
+      "license": "License-ChosunGu.txt",
+      "source": "https://event.chosun.com/100/100font.html",
+      "download": "https://fontdown.chosun.com/100/ChosunGu.zip",
+      "bytes": 4972060,
+      "sha256": "d6fab61a754bc7bfd0e5e4259b3ab4156f0386a0ada0679329a31d130f38da81",
+      "hangulSyllables": 11172
+    },
+    {
+      "id": "lee-seoyun",
+      "label": "이서윤체",
+      "publisher": "흥국생명",
+      "family": "LeeSeoyun",
+      "file": "LeeSeoyun.ttf",
+      "format": "truetype",
+      "license": "License-LeeSeoyun.txt",
+      "source": "https://www.heungkuklife.co.kr/jsps/front/company/ci/digit-hand-font-info.jsp",
+      "download": "https://drive.google.com/uc?export=download&id=13ZgVMLRsL5zroBtXdXrkUY7TW84o14bi",
+      "bytes": 1320324,
+      "sha256": "8eae3d64050446b2094c62b64a8793bc3a163d1881edddf88993210fd915f700",
+      "hangulSyllables": 11172
+    },
+    {
+      "id": "kyobo-handwriting-2025",
+      "label": "손글씨 2025 이유빈",
+      "publisher": "교보문고",
+      "family": "Kyobo Handwriting 2025",
+      "file": "KyoboHandwriting2025.otf",
+      "format": "opentype",
+      "license": "License-KyoboHandwriting2025.txt",
+      "source": "https://store.kyobobook.co.kr/handwriting/font",
+      "download": "https://contents.kyobobook.co.kr/display/next/ui-store/build-1793254696/_next/static/media/92727ae68bd428cc-s.p.otf",
+      "bytes": 1142052,
+      "sha256": "2f6165a5a28ef698d236de2bb30af92570c05d257599d1a6644ca2bb4695989d",
+      "hangulSyllables": 11172
+    }
+  ]
+}

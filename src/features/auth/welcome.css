@@ -1,0 +1,18 @@
+.auth-shell { min-height: 100svh; }
+.welcome-page { min-height: 100svh; display: flex; flex-direction: column; padding: max(24px, env(safe-area-inset-top)) var(--page-padding) max(24px, env(safe-area-inset-bottom)); background: var(--surface); padding-inline-end: max(0px, calc(var(--page-padding) - var(--scrollbar-gutter-width))); }
+.welcome-story { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-block: 24px 32px; text-align: center; }
+.welcome-illustration { width: min(100%, 280px); height: auto; object-fit: contain; margin-bottom: 24px; }
+.welcome-story h1 { font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: -.045em; word-break: keep-all; }
+.welcome-subtitle { margin-block-start: var(--space-2); color: var(--text-tertiary); font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.welcome-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 12px; }
+.welcome-actions > .button { width: 100%; min-height: var(--control-height-large); }
+@media (max-height: 740px) {
+  .welcome-story { padding-block: 12px 24px; }
+  .welcome-illustration { width: min(100%, 28svh, 220px); margin-bottom: 16px; }
+  .welcome-story h1 { font-size: 20px; }
+}
+@media (max-height: 600px) {
+  .welcome-story { padding-top: 0; }
+  .welcome-illustration { width: min(100%, 128px); margin-bottom: 12px; }
+  .welcome-story h1 { font-size: 18px; }
+}

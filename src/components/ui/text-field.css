@@ -1,0 +1,34 @@
+.text-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; font-family: var(--font-ui); }
+.text-field-heading { display: flex; align-items: baseline; min-width: 0; }
+.text-field-heading > label { color: var(--text-secondary); font-size: var(--text-field-label-size); font-weight: 400; line-height: var(--text-field-label-line-height); }
+.text-input[data-slot=input], .text-area[data-slot=textarea] {
+  box-sizing: border-box; width: 100%; min-width: 0; margin: 0; color: var(--text-secondary); font-family: var(--font-ui); font-weight: 400;
+  outline: none; box-shadow: none; transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+.text-input[data-slot=input] {
+  height: var(--text-field-height); min-height: var(--text-field-height); padding: var(--space-2) 0;
+  border: 0; border-bottom: var(--input-border-width) solid var(--line); border-radius: 0; background: transparent;
+  font-size: var(--text-field-font-size); line-height: var(--text-field-line-height);
+}
+.text-area[data-slot=textarea] {
+  height: var(--text-area-height); min-height: var(--text-area-height); max-height: var(--text-area-height); padding: var(--space-4);
+  border: var(--text-area-border-width) solid var(--line); border-radius: var(--radius-card); background: var(--text-area-background);
+  font-size: var(--text-area-font-size); line-height: var(--text-area-line-height); field-sizing: fixed; resize: none;
+}
+.text-input[data-slot=input]::placeholder, .text-area[data-slot=textarea]::placeholder { color: var(--text-field-placeholder); opacity: 1; }
+.text-field-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); min-height: var(--text-field-help-line-height); }
+.text-field-error, .text-field-count { margin: 0; font-size: var(--text-field-help-size); line-height: var(--text-field-help-line-height); }
+.text-field-error { flex: 1 1 auto; min-width: 0; color: var(--danger); word-break: keep-all; overflow-wrap: anywhere; }
+.text-field-count { flex: none; margin-left: auto; color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (hover: hover) {
+  .text-input[data-slot=input]:hover:where(:not(:focus):not(:disabled):not([aria-disabled=true]):not([data-disabled]):not([aria-invalid=true])),
+  .text-area[data-slot=textarea]:hover:where(:not(:focus):not(:disabled):not([aria-disabled=true]):not([data-disabled]):not([aria-invalid=true])) { border-color: var(--input-hover-border); }
+}
+.text-input[data-slot=input]:focus:where(:not(:disabled):not([aria-disabled=true]):not([data-disabled])),
+.text-area[data-slot=textarea]:focus:where(:not(:disabled):not([aria-disabled=true]):not([data-disabled])) { border-color: var(--brand); outline: none; box-shadow: none; }
+.text-input[data-slot=input]:focus:where(:not(:disabled):not([aria-disabled=true]):not([data-disabled])) { background: var(--surface); }
+.text-input[data-slot=input][aria-invalid=true], .text-area[data-slot=textarea][aria-invalid=true] { border-color: var(--danger); }
+.text-field[data-invalid] .text-field-heading > label { color: var(--danger); }
+.text-input[data-slot=input]:is(:disabled, [aria-disabled=true], [data-disabled]),
+.text-area[data-slot=textarea]:is(:disabled, [aria-disabled=true], [data-disabled]) { color: var(--text-tertiary); cursor: not-allowed; }
+.text-input[data-slot=input]:is(:disabled, [aria-disabled=true], [data-disabled]) { background: var(--surface-weak); }

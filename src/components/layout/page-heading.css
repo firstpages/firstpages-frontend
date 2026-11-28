@@ -1,0 +1,5 @@
+.page-title-header { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-section); min-width: 0; }
+.page-title-subtitle { margin: 0; color: var(--text-tertiary); font-size: var(--page-subtitle-font-size); line-height: var(--page-subtitle-line-height); font-weight: 400; letter-spacing: 0; }
+.page-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); min-width: 0; }
+.page-title-row > h1 { margin: 0; color: var(--text); font-size: var(--page-title-font-size); line-height: var(--page-title-line-height); font-weight: 700; letter-spacing: -.045em; word-break: keep-all; overflow-wrap: anywhere; }
+.page-title-meta { min-width: 0; max-width: 100%; }

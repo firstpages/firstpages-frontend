@@ -1,0 +1,12 @@
+.loading-spinner {
+  width: var(--icon-size-small);
+  height: var(--icon-size-small);
+  flex: none;
+  animation: loading-spin var(--loading-spinner-duration) linear infinite;
+}
+
+@keyframes loading-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner { animation: none; }
+}

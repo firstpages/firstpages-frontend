@@ -1,0 +1,92 @@
+[
+  {
+    "code": "our-moment",
+    "name": "아워 모먼트",
+    "subtitle": "영화처럼 기억될 우리",
+    "description": "소중한 순간을 크게, 이야기는 담백하게. 사진과 선명한 타이포그래피로 두 사람만의 장면을 보여줘요.",
+    "category": "photo",
+    "tags": [
+      "사진 중심",
+      "모던"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/wedding-wave.png",
+    "defaultFontKey": "cafe24-oneprettynight",
+    "isSelectable": true,
+    "previewBodyFile": "our-moment.json"
+  },
+  {
+    "code": "paper-cover",
+    "name": "페이퍼 커버",
+    "subtitle": "한 권의 이야기처럼",
+    "description": "정사각형 사진과 세로로 흐르는 레터링, 단정한 여백이 만나는 초대예요.",
+    "category": "minimal",
+    "tags": [
+      "미니멀",
+      "사진 중심"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/bouquet-standing.png",
+    "defaultFontKey": "cafe24-oneprettynight",
+    "isSelectable": true,
+    "previewBodyFile": "paper-cover.json"
+  },
+  {
+    "code": "photo-letter",
+    "name": "포토 레터",
+    "subtitle": "사진 속 우리의 첫날",
+    "description": "큰 사진과 간결하게 정돈한 예식 정보로 두 사람의 순간을 전해요.",
+    "category": "photo",
+    "tags": [
+      "사진 중심",
+      "미니멀"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/leaning-bouquet.png",
+    "defaultFontKey": "cafe24-oneprettynight",
+    "isSelectable": true,
+    "previewBodyFile": "photo-letter.json"
+  },
+  {
+    "code": "quiet-vow",
+    "name": "고요한 약속",
+    "subtitle": "두 이름이 머무는 여백",
+    "description": "두 사람의 이름과 사진이 차분하게 이어지는 클래식한 화보예요.",
+    "category": "minimal",
+    "tags": [
+      "미니멀",
+      "사진 중심"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/back-to-back.png",
+    "defaultFontKey": "cafe24-oneprettynight",
+    "isSelectable": true,
+    "previewBodyFile": "quiet-vow.json"
+  },
+  {
+    "code": "sage-frame",
+    "name": "세이지 프레임",
+    "subtitle": "한 장의 정갈한 약속",
+    "description": "흰 종이 위 세이지빛 보더와 사진을 곱게 올린 초대 카드예요.",
+    "category": "minimal",
+    "tags": [
+      "미니멀",
+      "사진 중심"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/bob-bride-bouquet.png",
+    "defaultFontKey": "cafe24-oneprettynight",
+    "isSelectable": true,
+    "previewBodyFile": "sage-frame.json"
+  },
+  {
+    "code": "heart-note",
+    "name": "하트 노트",
+    "subtitle": "종이 위에 붙인 작은 사랑",
+    "description": "붉은 종이 하트와 한 장의 사진을 종이 위에 붙인 듯한 초대예요. 작은 가운데 소제목과 여백으로 두 사람의 이야기를 차분히 전해요.",
+    "category": "handwriting",
+    "tags": [
+      "손글씨",
+      "로맨틱"
+    ],
+    "coverUrl": "/images/template-samples/color-transparent-v1/standing-embrace.png",
+    "defaultFontKey": "lee-seoyun",
+    "isSelectable": true,
+    "previewBodyFile": "heart-note.json"
+  }
+]

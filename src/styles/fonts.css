@@ -1,0 +1,283 @@
+/* Korean invitation fonts are self-hosted; publisher license notices live in /fonts/. */
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('/fonts/NanumMyeongjo-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('/fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum Pen Script';
+  src: url('/fonts/NanumPenScript-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gowun Batang';
+  src: url('/fonts/GowunBatang-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif KR';
+  src: url('/fonts/NotoSerifKR-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum Gothic';
+  src: url('/fonts/NanumGothic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum Brush Script';
+  src: url('/fonts/NanumBrushScript-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* PageSisters Korean handwriting catalog; files come from original publishers. */
+@font-face {
+  font-family: 'Cafe24 Oneprettynight';
+  src: url('/fonts/Cafe24Oneprettynight.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum GangBuJangNimCe';
+  src: url('/fonts/NanumGangBuJangNimCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum DaHaengCe';
+  src: url('/fonts/NanumDaHaengCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum MiRaeNaMu';
+  src: url('/fonts/NanumMiRaeNaMu.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum GaRamYeonGgoc';
+  src: url('/fonts/NanumGaRamYeonGgoc.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum GarMaesGeur';
+  src: url('/fonts/NanumGarMaesGeur.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum GgocNaeEum';
+  src: url('/fonts/NanumGgocNaeEum.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum GgeuTeuMeoRiCe';
+  src: url('/fonts/NanumGgeuTeuMeoRiCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum DarEuiGweDo';
+  src: url('/fonts/NanumDarEuiGweDo.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum DungGeunInYeon';
+  src: url('/fonts/NanumDungGeunInYeon.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum MasIssNeunCe';
+  src: url('/fonts/NanumMasIssNeunCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum BeoDeuNaMu';
+  src: url('/fonts/NanumBeoDeuNaMu.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum BugGeugSeong';
+  src: url('/fonts/NanumBugGeugSeong.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum SeongSirCe';
+  src: url('/fonts/NanumSeongSirCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum SoMiCe';
+  src: url('/fonts/NanumSoMiCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum SonPyeonJiCe';
+  src: url('/fonts/NanumSonPyeonJiCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum AReumDeuRiGgocNaMu';
+  src: url('/fonts/NanumAReumDeuRiGgocNaMu.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum ABbaEuiYeonAePyeonJi';
+  src: url('/fonts/NanumABbaEuiYeonAePyeonJi.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum YeonJiCe';
+  src: url('/fonts/NanumYeonJiCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum OeHarMeoNiGeurSsi';
+  src: url('/fonts/NanumOeHarMeoNiGeurSsi.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum CeorPirGeurSsi';
+  src: url('/fonts/NanumCeorPirGeurSsi.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum HanYunCe';
+  src: url('/fonts/NanumHanYunCe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nanum HyeogICe';
+  src: url('/fonts/NanumHyeogICe.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Songam Ihyeongsik';
+  src: url('/fonts/SongamIhyeongsik.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cafe24 Shiningstar';
+  src: url('/fonts/Cafe24Shiningstar.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* Publisher-distributed originals; retain their formats and full character sets. */
+@font-face {
+  font-family: 'Chosun Gulim';
+  src: url('/fonts/ChosunGu.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LeeSeoyun';
+  src: url('/fonts/LeeSeoyun.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kyobo Handwriting 2025';
+  src: url('/fonts/KyoboHandwriting2025.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,240 @@
+/* Presentation belongs to template artwork. Controls retain the shared touch sizes. */
+.inv-template-body { position: relative; min-width: 0; overflow: hidden; color: var(--inv-text); background: var(--inv-bg); }
+.inv-template-block { position: relative; display: flow-root; min-width: 0; }
+.inv-template-body .inv-section { min-width: 0; background: transparent; }
+.inv-template-body .inv-section h2 { overflow-wrap: anywhere; text-wrap: balance; }
+.inv-template-body .inv-family-lines p { flex-wrap: wrap; }
+.inv-template-body :is(.inv-prose, .inv-answer p, .inv-notices article p) { overflow-wrap: anywhere; }
+.inv-template-body .inv-gallery button { min-width: 0; }
+
+/* A framed, formal invitation: one continuous sheet with restrained ornaments. */
+.inv-presentation-classic .inv-template-body { padding: 28px 20px; }
+.inv-presentation-classic .inv-template-block { border-inline: 1px solid var(--inv-line); }
+.inv-presentation-classic .inv-template-block:first-child { border-top: 1px solid var(--inv-line); padding-top: 16px; }
+.inv-presentation-classic .inv-template-block:last-child { border-bottom: 1px solid var(--inv-line); padding-bottom: 16px; }
+.inv-presentation-classic .inv-section { padding: 48px 24px; }
+.inv-presentation-classic .inv-section h2 { font-size: 25px; letter-spacing: .06em; }
+.inv-presentation-classic .inv-calendar { border-top: 0; }
+.inv-presentation-classic .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.inv-presentation-classic .inv-gallery button { aspect-ratio: 4 / 5; border-radius: 0; }
+.inv-presentation-classic .inv-interview-item + .inv-interview-item { border-top-style: double; border-top-width: 3px; }
+
+/* Garden: petal shaped panels, paired flowers and softly arched photographs. */
+.inv-presentation-garden .inv-template-body { padding-top: 36px; }
+.inv-presentation-garden .inv-template-block { padding: 12px 16px; }
+.inv-presentation-garden .inv-section { padding: 48px 24px; background: var(--inv-surface); border-radius: 100px 100px 24px 24px; }
+.inv-presentation-garden .inv-template-block:nth-child(even) .inv-section { border-radius: 24px 24px 100px 100px; background: var(--inv-bg); }
+.inv-presentation-garden .inv-section h2 { font-size: 26px; line-height: 1.75; }
+.inv-presentation-garden .inv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.inv-presentation-garden .inv-gallery button { aspect-ratio: 3 / 5; border-radius: 80px 80px 12px 12px; }
+.inv-presentation-garden .inv-gallery button:nth-child(even) { margin-top: 32px; }
+.inv-presentation-garden .inv-gallery button:nth-child(3n) { grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: 80px 12px 80px 12px; }
+.inv-presentation-garden .inv-interview-item { border-top: 0; padding: 24px 16px; margin-top: 16px; border-radius: 24px; background: var(--inv-bg); }
+
+/* Editorial: large left aligned headlines, image spreads and two-voice columns. */
+.inv-presentation-editorial .inv-section { padding: 56px 28px; text-align: left; }
+.inv-presentation-editorial .inv-section h2 { margin-top: 12px; font-size: 34px; line-height: 1.25; letter-spacing: -.04em; }
+.inv-presentation-editorial .inv-eyebrow { display: block; padding-bottom: 12px; border-bottom: 1px solid var(--inv-line); letter-spacing: .04em; }
+.inv-presentation-editorial .inv-gallery-section { padding-inline: 0; }
+.inv-presentation-editorial .inv-gallery-section > :is(.inv-eyebrow, h2, .inv-small) { margin-inline: 28px; }
+.inv-presentation-editorial .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.inv-presentation-editorial .inv-gallery button { aspect-ratio: 5 / 4; border-radius: 0; }
+.inv-presentation-editorial[data-template="our-moment"] :is(.inv-cover-heading, .inv-section) { padding-inline: var(--space-4); }
+.inv-presentation-editorial[data-template="our-moment"] .inv-hero-photo { margin-inline: var(--space-4); }
+.inv-presentation-editorial[data-template="our-moment"] .inv-gallery-section > :is(.inv-eyebrow, h2, .inv-small) { margin-inline: 0; }
+.inv-presentation-editorial[data-template="our-moment"] .inv-gallery button { aspect-ratio: 9 / 10; }
+.inv-presentation-editorial .inv-interview-item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.inv-presentation-editorial .inv-interview-item > :is(.inv-question-number, h3) { grid-column: 1 / -1; }
+.inv-presentation-editorial .inv-answer + .inv-answer { margin-top: 0; }
+.inv-presentation-editorial .inv-family-lines p { justify-content: flex-start; }
+[data-template="our-moment"] :is(.inv-gallery-section > .inv-small, .inv-guestbook .inv-prose, .inv-greeting .inv-prose, .inv-family-lines, .inv-calendar-subtitle) { text-align: center; }
+[data-template="our-moment"] .inv-location > :is(.inv-venue-name, .inv-hall, .inv-address-line) { text-align: center; }
+.inv-presentation-editorial[data-template="our-moment"] .inv-family-lines p { justify-content: center; }
+
+/* A personal letter: ruled writing paper, inset salutations and a quiet signature. */
+.inv-presentation-letter .inv-template-body { padding: 16px 16px 32px; }
+.inv-presentation-letter .inv-section { padding: 48px 24px; text-align: left; }
+.inv-presentation-letter .inv-greeting { border: 1px solid var(--inv-line); background: var(--inv-surface); margin-top: 16px; }
+.inv-presentation-letter .inv-greeting .inv-prose { padding-top: 8px; background: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--inv-line) 35px, var(--inv-line) 36px); line-height: 36px; }
+.inv-presentation-letter .inv-eyebrow { display: inline-block; padding-bottom: 8px; border-bottom: 1px solid currentColor; letter-spacing: .08em; }
+.inv-presentation-letter .inv-section h2 { font-size: 28px; margin-block: 20px 28px; }
+.inv-presentation-letter .inv-family-lines { padding-top: 24px; border-top: 1px solid var(--inv-line); }
+.inv-presentation-letter .inv-family-lines p { justify-content: flex-start; }
+.inv-presentation-letter .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.inv-presentation-letter .inv-gallery button { aspect-ratio: 1; border: 8px solid var(--inv-surface); border-bottom-width: 28px; border-radius: 0; box-shadow: 0 4px 12px rgb(53 43 33 / .08); }
+.inv-presentation-letter .inv-interview-item { padding-left: 20px; border-top: 0; border-left: 1px solid var(--inv-line); margin-top: 24px; }
+
+/* Graphic date poster: numbered blocks and strong rules on bright paper. */
+.inv-presentation-date-poster .inv-template-block::before { content: attr(data-chapter); position: absolute; z-index: 1; top: 32px; left: 28px; color: var(--inv-muted); font-size: 13px; letter-spacing: .1em; }
+.inv-presentation-date-poster .inv-section { padding-top: 72px; border-top: 1px solid var(--inv-line); text-align: left; }
+.inv-presentation-date-poster .inv-section h2 { font-size: 34px; line-height: 1.25; font-weight: 600; letter-spacing: -.03em; }
+.inv-presentation-date-poster .inv-calendar-section { background: var(--inv-surface); color: var(--inv-text); }
+.inv-presentation-date-poster .inv-calendar-section :is(.inv-eyebrow, h2, .inv-countdown) { color: var(--inv-accent); }
+.inv-presentation-date-poster .inv-calendar-section :is(.inv-calendar-subtitle, .inv-weekdays, .inv-countdown-caption, .inv-countdown-clock dt) { color: var(--inv-muted); }
+.inv-presentation-date-poster [data-section=calendar]::before { color: var(--inv-muted); }
+.inv-presentation-date-poster .inv-calendar { border-color: var(--inv-line); }
+.inv-presentation-date-poster .inv-calendar .is-wedding { color: var(--inv-on-accent); background: var(--inv-accent); }
+.inv-presentation-date-poster .inv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.inv-presentation-date-poster .inv-gallery button { border-radius: 0; }
+.inv-presentation-date-poster .inv-gallery button:nth-child(3n) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.inv-presentation-date-poster .inv-interview-item + .inv-interview-item { border-top-width: 2px; }
+
+/* A book interior: a binding line and chapters lead from one story to the next. */
+.inv-presentation-book .inv-template-body { counter-reset: invitation-chapter; }
+.inv-presentation-book .inv-template-body::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--space-3); border-left: 1px solid var(--inv-line); }
+.inv-presentation-book .inv-template-block { counter-increment: invitation-chapter; }
+.inv-presentation-book .inv-eyebrow::before { content: counter(invitation-chapter, decimal-leading-zero); margin-inline-end: var(--space-2); }
+.inv-presentation-book .inv-section { padding: 44px var(--inv-book-content-padding) 52px; text-align: left; }
+.inv-presentation-book .inv-section h2 { font-size: 28px; line-height: 1.6; letter-spacing: -.025em; }
+.inv-presentation-book .inv-eyebrow { font-size: var(--inv-caption-size); letter-spacing: .04em; }
+.inv-presentation-book .inv-prose { line-height: 2.2; }
+.inv-presentation-book .inv-calendar { margin-left: 0; }
+.inv-presentation-book .inv-family-lines p { justify-content: flex-start; }
+.inv-presentation-book .inv-interview-item { border-top: 0; padding-top: 12px; }
+.inv-presentation-book .inv-question-number { display: inline-block; padding: 8px 0; border-bottom: 1px solid var(--inv-line); }
+
+/* Photo journal: spare information tables and continuous image pages. */
+.inv-presentation-photo-journal .inv-section { padding: 40px 28px; border-bottom: 1px solid var(--inv-line); background: var(--inv-bg); }
+.inv-presentation-photo-journal .inv-section h2 { font-size: 23px; letter-spacing: -.03em; }
+.inv-presentation-photo-journal .inv-gallery-section { padding: 0 0 28px; }
+.inv-presentation-photo-journal .inv-gallery-section > :is(.inv-eyebrow, h2, .inv-small) { margin-inline: 28px; }
+.inv-presentation-photo-journal .inv-gallery-section > .inv-eyebrow { margin-top: 28px; }
+.inv-presentation-photo-journal .inv-gallery { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inv-presentation-photo-journal .inv-gallery button { aspect-ratio: 3 / 4; border-radius: 0; }
+.inv-presentation-photo-journal .inv-calendar { border: 0; margin-block: 24px 16px; }
+.inv-presentation-photo-journal .inv-transport { gap: 0; }
+.inv-presentation-photo-journal .inv-transport > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding-block: 20px; border-top: 1px solid var(--inv-line); }
+.inv-presentation-photo-journal .inv-transport h3 { margin: 0; }
+.inv-presentation-photo-journal .inv-interview-item { padding: 20px 0; }
+
+/* Quiet: generous pauses and small, carefully centered text. */
+.inv-presentation-quiet .inv-section { padding: 84px 36px; }
+.inv-presentation-quiet .inv-eyebrow { font-size: var(--inv-caption-size); letter-spacing: .22em; }
+.inv-presentation-quiet .inv-section h2 { margin-block: 20px 36px; font-size: 25px; line-height: 1.8; letter-spacing: .08em; }
+.inv-presentation-quiet .inv-prose { line-height: 2.4; }
+.inv-presentation-quiet .inv-template-block + .inv-template-block::before { content: '·'; display: block; position: absolute; top: 4px; left: 50%; color: var(--inv-accent); font-size: 24px; }
+.inv-presentation-quiet .inv-calendar { max-width: 248px; border: 0; }
+.inv-presentation-quiet .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.inv-presentation-quiet .inv-gallery button { aspect-ratio: 3 / 4; border-radius: 0; }
+
+/* Cinema continues as a white movie programme: reels, frames and closing credits. */
+.inv-presentation-cinema .inv-template-body { color: var(--inv-text); background: var(--inv-bg); }
+.inv-presentation-cinema .inv-section { padding: 56px 28px; border-bottom: 1px solid var(--inv-line); }
+.inv-presentation-cinema .inv-section h2 { color: var(--inv-text); font-size: 30px; line-height: 1.45; }
+.inv-presentation-cinema :is(.inv-eyebrow, .inv-answer small, .inv-question-number, .inv-family-lines strong, .inv-countdown, .inv-venue-name) { color: var(--inv-text); }
+.inv-presentation-cinema :is(.inv-prose, .inv-interview-item h3, .inv-notices article h3, .inv-calendar-days, .inv-calendar-subtitle, .inv-countdown-caption, .inv-countdown-clock dt) { color: var(--inv-text); }
+.inv-presentation-cinema .inv-interview-item { border-top: 0; margin-top: 28px; padding: 24px; background: var(--inv-surface); }
+.inv-presentation-cinema .inv-question-number { font-size: 32px; opacity: .6; }
+.inv-presentation-cinema .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.inv-presentation-cinema .inv-gallery button { aspect-ratio: 16 / 10; border: 1px solid var(--inv-line); border-radius: 0; }
+.inv-presentation-cinema .inv-gallery button::before, .inv-presentation-cinema .inv-gallery button::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(to bottom, var(--inv-bg) 0, var(--inv-bg) 8px, var(--inv-line) 8px, var(--inv-line) 12px); pointer-events: none; }
+.inv-presentation-cinema .inv-gallery button::before { left: 0; }
+.inv-presentation-cinema .inv-gallery button::after { right: 0; }
+.inv-presentation-cinema .inv-calendar .is-wedding { background: var(--inv-text); color: var(--inv-bg); }
+.inv-presentation-cinema .inv-weekdays { color: var(--inv-muted); }
+.inv-presentation-cinema .guest-response-launcher { color: var(--inv-on-accent); background: var(--inv-accent); border-color: var(--inv-accent); }
+.inv-presentation-cinema .guestbook-message { color: var(--inv-text); background: var(--inv-surface); border: 1px solid var(--inv-line); }
+.inv-presentation-cinema .guestbook-message > strong, .inv-presentation-cinema .guestbook-message > p { color: var(--inv-text); }
+.inv-presentation-cinema .illustrated-empty-state > h3 { color: var(--inv-text); }
+.inv-presentation-cinema .illustrated-empty-state > p { color: var(--inv-muted); }
+.inv-presentation-cinema .inv-footer { background: var(--inv-surface); color: var(--inv-muted); }
+.inv-presentation-cinema .inv-footer > strong { color: var(--inv-text); }
+
+/* Stationery: each block is a separate bordered card on the sage desk. */
+.inv-presentation-framed .inv-template-body { padding: 24px 16px; background: var(--inv-bg); }
+.inv-presentation-framed .inv-template-block + .inv-template-block { margin-top: 24px; }
+.inv-presentation-framed .inv-section { position: relative; padding: 36px 24px; border: 1px solid var(--inv-accent); background: var(--inv-surface); }
+.inv-presentation-framed .inv-section::before { content: ''; position: absolute; inset: 7px; border: 1px solid var(--inv-line); pointer-events: none; }
+.inv-presentation-framed .inv-section h2 { font-size: 25px; line-height: 1.65; }
+.inv-presentation-framed .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.inv-presentation-framed .inv-gallery button { aspect-ratio: 1; border: 5px solid var(--inv-bg); outline: 1px solid var(--inv-line); border-radius: 0; }
+.inv-presentation-framed .inv-calendar { border-top: 0; }
+.inv-presentation-framed .inv-notices article { padding: 20px 0; }
+.inv-presentation-framed .inv-notices article + article { border-top-style: double; border-top-width: 3px; }
+
+/* A scrapbook: pasted photographs, tape and hand-labelled chapter tabs. */
+.inv-presentation-scrapbook .inv-template-body { padding: 24px 16px; }
+.inv-presentation-scrapbook .inv-template-block + .inv-template-block { margin-top: 24px; }
+.inv-presentation-scrapbook .inv-section { padding: 36px 24px; background: var(--inv-surface); }
+.inv-presentation-scrapbook .inv-greeting { position: relative; padding-top: 48px; border: 1px solid var(--inv-line); box-shadow: 0 4px 14px rgb(35 40 30 / .07); }
+.inv-presentation-scrapbook .inv-greeting::before { content: ''; position: absolute; top: -10px; left: calc(50% - 38px); width: 76px; height: 22px; transform: rotate(-3deg); background: color-mix(in srgb, var(--inv-surface) 80%, var(--inv-line)); }
+.inv-presentation-scrapbook .inv-eyebrow { display: inline-block; padding: 6px 12px; background: var(--inv-bg); border: 1px solid var(--inv-line); transform: rotate(-2deg); letter-spacing: .04em; }
+.inv-presentation-scrapbook .inv-section h2 { margin-top: 20px; font-size: 27px; line-height: 1.6; }
+.inv-presentation-scrapbook .inv-gallery-section { padding-inline: 16px; }
+.inv-presentation-scrapbook .inv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 8px; }
+.inv-presentation-scrapbook .inv-gallery button { aspect-ratio: 3 / 4; border: 5px solid var(--inv-bg); border-bottom-width: 18px; border-radius: 0; transform: rotate(-3deg); }
+.inv-presentation-scrapbook .inv-gallery button:nth-child(even) { transform: rotate(3deg); margin-top: 28px; }
+.inv-presentation-scrapbook .inv-gallery button:nth-child(3n) { grid-column: 1 / -1; aspect-ratio: 4 / 3; max-width: 92%; margin-inline: auto; }
+.inv-presentation-scrapbook .inv-interview-item { padding: 20px; border: 1px dashed var(--inv-line); margin-top: 20px; }
+
+/* Romantic: soft silhouettes and a continuous love-letter ribbon. */
+.inv-presentation-romantic .inv-template-body { padding-top: 32px; }
+.inv-presentation-romantic .inv-template-block { padding: 12px 16px; }
+.inv-presentation-romantic .inv-section { padding: 44px 24px; background: var(--inv-surface); border-radius: 100px 100px 20px 20px; }
+.inv-presentation-romantic .inv-template-block:nth-child(even) .inv-section { border-radius: 20px 20px 100px 100px; background: var(--inv-bg); }
+.inv-presentation-romantic .inv-section h2 { font-size: 29px; line-height: 1.6; }
+.inv-presentation-romantic .inv-prose { line-height: 2.2; }
+.inv-presentation-romantic .inv-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.inv-presentation-romantic .inv-gallery button { aspect-ratio: 4 / 5; border-radius: 100px 100px 16px 16px; }
+.inv-presentation-romantic .inv-interview-item { padding: 24px 0; }
+.inv-presentation-romantic .inv-interview-item + .inv-interview-item { border-top: 1px solid var(--inv-line); }
+.inv-presentation-romantic .inv-question-number { display: inline-grid; place-items: center; width: 44px; min-height: 44px; border: 1px solid var(--inv-line); border-radius: 50%; font-size: 18px; }
+
+@media (max-width: 350px) {
+  .inv-presentation-classic .inv-template-body { padding-inline: 12px; }
+  .inv-presentation-classic .inv-section { padding-inline: 20px; }
+  .inv-presentation-framed .inv-section, .inv-presentation-scrapbook .inv-section, .inv-presentation-romantic .inv-section, .inv-presentation-garden .inv-section { padding-inline: 20px; }
+  .inv-presentation-editorial .inv-interview-item { column-gap: 12px; }
+  .inv-presentation-quiet .inv-section { padding-inline: 28px; }
+}
+
+
+
+/* Readable supporting text in full invitations; miniature covers keep their artwork scale. */
+.invitation-renderer:not(.inv-handwriting) .template-intro :is(.reference-a-event, .reference-b-event) { font-size: var(--inv-small-body-size); }
+.invitation-renderer .template-intro :is(.reference-a-stack-kicker, .reference-a-quiet-kicker, .reference-b-film-opening, .reference-b-border-kicker, .reference-b-panel-kicker, .reference-b-polaroid-kicker) { font-size: var(--inv-caption-size); }
+.invitation-renderer .template-intro .reference-a-quiet-date { font-size: var(--inv-detail-size); }
+
+/* Heart Note: the section name is a quiet centered caption, not a large headline. */
+.inv-presentation-heart-note .inv-template-body { padding-block: 8px 28px; }
+.inv-presentation-heart-note .inv-section { padding: 44px 28px; text-align: center; }
+:is(.inv-presentation-heart-note, [data-template="our-moment"]) .inv-section > .inv-eyebrow { display: none; }
+:is(.inv-presentation-heart-note.inv-designed, .inv-presentation-editorial[data-template="our-moment"]) .inv-template-body .inv-section > h2 { margin: 0 0 28px; color: var(--inv-accent); font-size: var(--inv-heart-note-title-size); font-weight: 600; line-height: 1.9; letter-spacing: .12em; text-align: center; }
+:is(.inv-presentation-heart-note, [data-template="our-moment"]) .inv-section > h2::before { content: '( '; white-space: pre; }
+:is(.inv-presentation-heart-note, [data-template="our-moment"]) .inv-section > h2::after { content: ' )'; white-space: pre; }
+.inv-presentation-heart-note .inv-prose { line-height: 2.2; }
+.inv-presentation-heart-note .inv-family-lines { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--inv-line); }
+.inv-presentation-heart-note .inv-calendar { border: 0; margin-top: 24px; }
+.inv-presentation-heart-note .inv-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-3);
+  margin-inline: calc(-1 * var(--space-2));
+}
+.inv-presentation-heart-note .inv-gallery > button {
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  border: 6px solid var(--inv-surface);
+  border-bottom-width: 18px;
+  box-shadow: 0 0 0 1px var(--inv-line), 0 3px 8px rgb(36 30 28 / .07);
+}
+.inv-presentation-heart-note .inv-gallery > button:nth-child(even) { margin-block-start: var(--space-8); }
+.inv-presentation-heart-note .inv-gallery > button:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: min(68%, 228px);
+}
+.inv-presentation-heart-note .inv-interview-item {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding-block: 24px;
+  text-align: left;
+}
+.inv-presentation-heart-note .inv-question-number { font-size: 13px; font-style: normal; color: var(--inv-muted); }
+.inv-presentation-heart-note .inv-interview-item h3 { margin-top: 0; font-size: 18px; line-height: 1.9; overflow-wrap: anywhere; }
+.inv-presentation-heart-note .inv-interview-item > .inv-answer { grid-column: 1 / -1; }
+.inv-presentation-heart-note .inv-transport, .inv-presentation-heart-note .inv-notices { text-align: left; }
+.inv-presentation-heart-note .inv-notices article { padding: 20px 0; border: 0; }
+.inv-presentation-heart-note .inv-notices article + article { border-top: 1px solid var(--inv-line); }

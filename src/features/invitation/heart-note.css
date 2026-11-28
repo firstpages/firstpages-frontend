@@ -1,0 +1,26 @@
+.template-intro-heart-note { position: relative; isolation: isolate; overflow: hidden; min-height: 760px; padding: 72px 28px 48px; background: var(--inv-bg); color: var(--inv-text); text-align: center; font-family: var(--inv-font); }
+.heart-note-stickers { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.heart-note-sticker { position: absolute; display: block; width: 48px; aspect-ratio: 1; }
+.heart-note-sticker img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.heart-note-sticker-1 { left: 11%; top: 16px; transform: rotate(-19deg); }
+.heart-note-sticker-2 { right: 15%; top: -9px; transform: rotate(14deg); }
+.heart-note-sticker-3 { left: -16px; top: 31%; transform: rotate(-11deg); }
+.heart-note-sticker-4 { right: -10px; top: 36%; transform: rotate(18deg); }
+.heart-note-sticker-5 { left: 1%; top: 64%; transform: rotate(-18deg); }
+.heart-note-sticker-6 { right: 3%; bottom: 34px; transform: rotate(12deg); }
+.heart-note-sticker-7 { left: 13%; bottom: 22%; width: 38px; transform: rotate(-23deg); }
+.heart-note-intro > p { margin: 0; font-size: 20px; line-height: 1.6; }
+.heart-note-intro > span { display: block; margin-top: 8px; color: var(--inv-accent); font-size: 12px; font-weight: 600; letter-spacing: .22em; }
+.heart-note-photo-scene { position: relative; display: flow-root; margin: 36px -12px 28px; }
+.heart-note-photo { position: relative; width: 82%; max-width: 300px; margin: 0 auto; padding: 8px 8px 20px; border: 1px solid var(--inv-line); background: var(--inv-surface); box-shadow: 1px 4px 9px rgb(36 30 28 / .09); transform: rotate(-1.4deg); }
+.heart-note-photo-window { aspect-ratio: 3 / 4; overflow: hidden; background: var(--inv-bg); }
+.heart-note-photo-window > :is(img, div) { display: block; width: 100%; height: 100%; }
+.heart-note-date { margin: 0; color: var(--inv-accent); font-size: 17px; font-weight: 600; line-height: 1.8; }
+.heart-note-event h1 { margin: 16px 0 12px; font-size: 27px; font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
+.heart-note-venue { margin: 0; color: var(--inv-muted); font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.heart-note-venue > span { display: block; }
+.template-cover-canvas .template-intro-heart-note { min-height: 600px; padding: 48px 32px 24px; }
+.template-cover-canvas .heart-note-photo-scene { margin-top: 22px; margin-bottom: 20px; }
+.template-cover-canvas .heart-note-photo { width: 52%; padding: 7px 7px 16px; }
+.template-cover-canvas .heart-note-event h1 { font-size: 24px; margin-block: 8px; }
+.template-cover-canvas .heart-note-date, .template-cover-canvas .heart-note-venue { font-size: 13px; }

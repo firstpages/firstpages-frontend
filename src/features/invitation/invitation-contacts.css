@@ -1,0 +1,9 @@
+.inv-contact-groups { --accordion-text: var(--inv-text); --accordion-line: var(--inv-line); margin-top: var(--space-6); }
+.inv-contact-row { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-3) 0; text-align: left; }
+.inv-contact-row + .inv-contact-row { border-top: 1px solid var(--inv-line); }
+.inv-contact-person { display: grid; flex: 1; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
+.inv-contact-person > small { color: var(--inv-muted); font-size: var(--inv-caption-size); }
+.inv-contact-details { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+.inv-contact-name { color: var(--inv-text); font-size: 16px; }
+.inv-contact-number { color: var(--inv-muted); font-size: var(--inv-detail-size); font-variant-numeric: tabular-nums; }
+.inv-contacts .inv-contact-call { --icon-size: var(--inv-utility-icon-size); flex-shrink: 0; color: var(--icon-muted); text-decoration: none; }

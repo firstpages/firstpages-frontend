@@ -1,0 +1,65 @@
+/* Paper is painted behind content. It never becomes a foreground overlay on photos or UI. */
+:is(.invitation-renderer, .template-cover).inv-paper-surface,
+.invitation-paper {
+  --inv-paper-wash: color-mix(in srgb, var(--inv-bg) calc(100% - var(--inv-paper-texture-strength, 12%)), transparent);
+  --inv-paper-background: linear-gradient(var(--inv-paper-wash), var(--inv-paper-wash)), var(--inv-paper-image, none);
+}
+
+:is(.editor-full-preview, .editor-desktop-preview, .inv-public-page, .template-sample-page).invitation-paper,
+.invitation-paper :is(.editor-full-scroll, .editor-preview-scroll),
+:is(.invitation-renderer, .template-cover).inv-paper-surface,
+:is(.invitation-renderer, .template-cover).inv-paper-surface :is(
+  .template-cover-canvas,
+  .template-intro,
+  .inv-cover,
+  .inv-template-body,
+  .inv-template-body .inv-template-block .inv-section,
+  .inv-footer,
+  .inv-hero-photo,
+  .inv-cover-art,
+  .reference-a-photo,
+  .reference-b-film-photo,
+  .reference-b-border-paper,
+  .reference-b-border-photo,
+  .reference-b-panels > div,
+  .reference-b-polaroid,
+  .reference-b-polaroid-photo,
+  .reference-b-love-photo,
+  .inv-gallery > button,
+  .guestbook-photo,
+  .inv-image-fallback,
+  .inv-image-placeholder,
+  .inv-map-wrap,
+  .inv-map-state,
+  .inv-notices article,
+  .inv-interview-item,
+  .guestbook-message
+) {
+  background-image: var(--inv-paper-background);
+  background-size: var(--inv-paper-size, 430px) auto;
+  background-repeat: repeat;
+  background-position: 0 0;
+}
+
+/* The photo letter fades into the same paper as its body. Only this background is
+   masked: its text stays fully opaque and the original photo remains untouched. */
+:is(.invitation-renderer, .template-cover).inv-paper-surface .template-intro-photo-backdrop .reference-a-backdrop-copy {
+  --inv-copy-fade: 56px;
+  isolation: isolate;
+  background: transparent;
+}
+.template-cover.inv-paper-surface .template-cover-canvas .reference-a-backdrop-copy { --inv-copy-fade: 40px; }
+:is(.invitation-renderer, .template-cover).inv-paper-surface .reference-a-backdrop-copy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--inv-bg);
+  background-image: var(--inv-paper-background);
+  background-size: var(--inv-paper-size, 430px) auto;
+  background-repeat: repeat;
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .98) var(--inv-copy-fade), #000 100%);
+}
+
+/* Letter ruling and decorative frame strips keep their own backgrounds. */

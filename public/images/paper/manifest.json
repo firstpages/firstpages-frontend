@@ -1,0 +1,15 @@
+{
+  "source": "User-provided original paper textures",
+  "assets": [
+    {
+      "attachment": 2,
+      "file": "paper/white-cotton.jpg",
+      "url": "/images/paper/white-cotton.jpg",
+      "width": 675,
+      "height": 1200,
+      "bytes": 78835,
+      "sha256": "6948ee0ff0a7888b90b959e151ca2a1b8b5ead46d5a6f31c3d2416532b3db5ee",
+      "source": "Original image attached by user; copied without editing"
+    }
+  ]
+}
