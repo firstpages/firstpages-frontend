@@ -39,7 +39,7 @@ export function ProfileAccount() {
       <h2>고객센터</h2>
       <div className="account-menu-list">
         <button type="button" onClick={() => setGuideOpen(true)}><BookOpen size={19} /><span>이용 안내</span><ChevronRight size={16} /></button>
-        <button type="button" onClick={() => void endSession()} disabled={pending}><LogOut size={19} /><span>{pending ? '로그아웃 중…' : '로그아웃'}</span><ChevronRight size={16} /></button>
+        <button type="button" onClick={() => void endSession()} disabled={pending} aria-busy={pending || undefined}><LogOut size={19} /><span>로그아웃</span><ChevronRight size={16} /></button>
       </div>
     </section>
     <section className="profile-section"><h2>약관 및 정책</h2><div className="account-menu-list"><Link to={accountPolicies.terms.path}><FileText size={19} /><span>{accountPolicies.terms.title}</span><ChevronRight size={16} /></Link><Link to={accountPolicies.privacy.path}><ShieldCheck size={19} /><span>{accountPolicies.privacy.title}</span><ChevronRight size={16} /></Link></div></section>
