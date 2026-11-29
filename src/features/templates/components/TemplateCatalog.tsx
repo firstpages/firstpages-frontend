@@ -84,7 +84,7 @@ export function TemplateCatalog() {
             onNavigate={() => rememberCatalogPosition(catalogPath)}
             title={template.name}
             linkLabel={`${template.name} 디자인 자세히 보기`}
-            cover={<TemplateCover template={template} />}
+            cover={<TemplateCover template={template} thumbnail />}
             subtitle={template.subtitle}
             meta={template.tags.map(tag => <span className="preview-card-tag" key={tag}>{tag}</span>)}
           />)}

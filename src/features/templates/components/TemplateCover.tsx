@@ -4,15 +4,16 @@ import type { InvitationContent } from '@/features/invitations/types'
 import { photoCropStyle } from '@/features/invitations/photo-crop'
 import { createEmptyContent } from '../catalog'
 import { isTemplateSampleImage } from '../sample-images'
+import { SampleImageSizes, useSampleImageSources } from '../sample-image-sources'
 import { TemplateIntro } from '@/features/invitation/TemplateIntro'
 import { formatWeddingDate, templateStyle } from '@/features/invitation/template-presentation'
 import '../templates.css'
 import '@/features/invitation/invitation-sample-images.css'
 import '@/features/invitation/invitation-paper-surface.css'
 
-type TemplateCoverProps = { template: Template; className?: string; content?: InvitationContent }
+type TemplateCoverProps = { template: Template; className?: string; content?: InvitationContent; thumbnail?: boolean }
 
-export function TemplateCover({ template, className = '', content }: TemplateCoverProps) {
+export function TemplateCover({ template, className = '', content, thumbnail = false }: TemplateCoverProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const preview = content ?? {
     ...createEmptyContent(template.id),
@@ -22,8 +23,12 @@ export function TemplateCover({ template, className = '', content }: TemplateCov
       status: 'ready' as const, focalX: 50, focalY: 50, zoom: 1,
     } : null,
   }
-  if (template.layout) return <DesignCover template={template} className={className} content={preview} />
   const photo = preview.heroPhoto
+  const imageSources = useSampleImageSources(photo?.url, thumbnail)
+  if (template.layout) {
+    const designCover = <DesignCover template={template} className={className} content={preview} />
+    return thumbnail ? <SampleImageSizes.Provider value="(max-width: 430px) 50vw, 215px">{designCover}</SampleImageSizes.Provider> : designCover
+  }
   const hasPhoto = photo && failedImage !== photo.url
   const samplePhoto = !!photo && isTemplateSampleImage(photo.url)
   const date = formatWeddingDate(preview.date, preview.time).shortDate
@@ -37,9 +42,9 @@ export function TemplateCover({ template, className = '', content }: TemplateCov
   return (
     <div className={`template-cover inv-paper-surface template-theme-${template.theme} ${className}`} data-has-photo={!!hasPhoto} data-template-sample={samplePhoto || undefined} style={style} aria-hidden="true">
       <span className="cover-eyebrow">The beginning of us</span>
-      {hasPhoto && template.theme !== 'photo' ? <img src={photo.url} className="cover-example-image" data-photo-id={photo.id} data-template-sample={samplePhoto || undefined} alt="" loading="lazy" style={photoStyle} onError={() => setFailedImage(photo.url)} /> : template.theme === 'photo' ? (
+      {hasPhoto && template.theme !== 'photo' ? <img src={photo.url} {...imageSources} className="cover-example-image" data-photo-id={photo.id} data-template-sample={samplePhoto || undefined} alt="" loading="lazy" style={photoStyle} onError={() => setFailedImage(photo.url)} /> : template.theme === 'photo' ? (
         <>
-          {hasPhoto ? <img src={photo.url} alt="" className="cover-photo-image" data-photo-id={photo.id} data-template-sample={samplePhoto || undefined} style={photoStyle} loading="lazy" onError={() => setFailedImage(photo.url)} /> : <div className="cover-photo-fallback"><span>J &amp; S</span></div>}
+          {hasPhoto ? <img src={photo.url} {...imageSources} alt="" className="cover-photo-image" data-photo-id={photo.id} data-template-sample={samplePhoto || undefined} style={photoStyle} loading="lazy" onError={() => setFailedImage(photo.url)} /> : <div className="cover-photo-fallback"><span>J &amp; S</span></div>}
           <span className="cover-photo-title">Our<br /><em>forever</em></span>
         </>
       ) : template.theme === 'floral' ? (
