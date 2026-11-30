@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useStudio } from '@/app/store'
+import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { getKakaoAuthUrl } from './api'
 import { beginAuthIntent } from './flow'
 import './auth.css'
@@ -31,9 +32,9 @@ export function WelcomeScreen() {
       <p className="welcome-subtitle">두 사람의 이야기를 담은 모바일 청첩장</p>
     </div>
     <div className="welcome-actions">
-      <button type="button" className="button large kakao-login-button" onClick={startKakao} disabled={pending}>
-        <MessageCircle size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-        {pending ? '카카오로 연결하고 있어요' : '카카오로 시작하기'}
+      <button type="button" className="button large kakao-login-button" onClick={startKakao} disabled={pending} aria-busy={pending || undefined}>
+        {pending ? <LoadingSpinner /> : <MessageCircle size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />}
+        {pending ? '로그인 중 ...' : '카카오로 시작하기'}
       </button>
       {params.get('error') === 'oauth2_failed' && <p className="auth-field-error" role="alert">카카오 로그인을 다시 시도해 주세요.</p>}
       <Link className="welcome-browse-link" to="/templates">비회원으로 둘러보기</Link>
