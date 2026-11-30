@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { useScrollbarGutter } from '@/hooks/use-scrollbar-gutter'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
@@ -41,13 +41,38 @@ export function BottomSheet({ open, onOpenChange, onOpenChangeComplete, title, d
     window.addEventListener('resize', update)
     return () => { vv?.removeEventListener('resize', update); vv?.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
+  const dragStart = useRef<{ id: number; y: number } | null>(null)
+  const [dragOffset, setDragOffset] = useState<number | null>(null)
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragStart.current = { id: event.pointerId, y: event.clientY }
+    setDragOffset(0)
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current
+    if (start?.id !== event.pointerId) return
+    setDragOffset(Math.max(0, event.clientY - start.y))
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current
+    if (start?.id !== event.pointerId) return
+    dragStart.current = null
+    setDragOffset(null)
+    if (event.type === 'pointerup' && event.clientY - start.y >= 72) onOpenChange(false)
+  }
+
   const availableHeight = Math.max(0, viewport.height - 24)
   const maxHeight = Math.min(640, viewport.height < 560 ? availableHeight : window.innerHeight * 0.72, availableHeight)
   return <DialogPrimitive.Root open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="sheet-backdrop" />
-      <DialogPrimitive.Popup className={`bottom-sheet sheet-${panel} ${className}`} data-compact={viewport.height < 500 ? '' : undefined} style={{ maxHeight, bottom: viewport.bottom + 12 }} finalFocus={() => document.querySelector('.modal-popup[data-open]') ? false : launcher.current?.isConnected ? launcher.current : true}>
-        <div className="sheet-handle" aria-hidden="true" />
+      <DialogPrimitive.Popup className={`bottom-sheet sheet-${panel} ${className}`} data-compact={viewport.height < 500 ? '' : undefined} data-dragging={dragOffset !== null ? '' : undefined} style={{ maxHeight, bottom: viewport.bottom + 12, translate: dragOffset === null ? undefined : `0 ${dragOffset}px` }} finalFocus={() => document.querySelector('.modal-popup[data-open]') ? false : launcher.current?.isConnected ? launcher.current : true}>
+        <div className="sheet-handle" aria-hidden="true" onPointerDown={startDrag} onPointerMove={moveDrag}
+          onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} />
         <header className="sheet-header">
           <div><DialogPrimitive.Title className="sheet-title">{presentation.title}</DialogPrimitive.Title>{presentation.description && <DialogPrimitive.Description className="sheet-description">{presentation.description}</DialogPrimitive.Description>}</div>
           <button className="icon-button sheet-close" onClick={() => onOpenChange(false)} aria-label="닫기"><X size={24} strokeWidth={1.6} /></button>
