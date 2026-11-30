@@ -69,7 +69,7 @@
 .profile-section > h2 { font-size: 13px; color: var(--text-tertiary); font-weight: 500; margin: 0 0 4px; }
 .profile-section .account-menu-list > :is(a, button) { min-height: 54px; }
 .account-menu-list > button > small { color: var(--text-tertiary); font-size: 12px; max-width: 47%; overflow-wrap: anywhere; }
-.profile-section .account-menu-list > :is(a, button) > span { font-size: 14px; }
+:is(.profile-section .account-menu-list, .invitation-management-menu) > :is(a, button) > span { font-size: 14px; }
 .profile-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); margin-top: 12px; color: var(--text-tertiary); font-size: 12px; }
 .profile-bottom > a { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; color: var(--text-tertiary); font-size: 13px; padding-inline: var(--space-3); margin-inline-end: calc(-1 * var(--space-3)); text-decoration: underline; text-underline-offset: 3px; }
 .account-guide {
