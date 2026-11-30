@@ -256,7 +256,7 @@
   --icon-size: 24px;
   --icon-size-small: 20px;
   --scroll-fade-height: 32px;
-  --font-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+  --font-ui: 'Kakao Small Sans', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
   --font-serif: 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', Batang, Georgia, serif;
   --font-handwriting: 'Nanum Pen Script', 'Apple Chancery', 'AppleMyungjo', cursive;
 }

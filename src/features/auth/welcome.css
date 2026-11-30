@@ -3,7 +3,7 @@
 .welcome-story { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-block: 24px 32px; text-align: center; }
 .welcome-illustration { width: min(100%, 280px); height: auto; object-fit: contain; margin-bottom: 24px; }
 .welcome-story h1 { font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: -.045em; word-break: keep-all; }
-.welcome-subtitle { margin-block-start: var(--space-2); color: var(--text-tertiary); font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.welcome-subtitle { margin-block-start: var(--space-2); color: var(--text-tertiary); font-size: 14px; font-weight: 300; line-height: 1.6; word-break: keep-all; }
 .welcome-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 12px; }
 .welcome-actions > .button { width: 100%; min-height: var(--control-height-large); }
 .welcome-browse-link {

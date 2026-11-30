@@ -1,3 +1,28 @@
+/* App UI faces use the three supplied static weights. */
+@font-face {
+  font-family: 'Kakao Small Sans';
+  src: url('/fonts/KakaoSmallSans-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kakao Small Sans';
+  src: url('/fonts/KakaoSmallSans-Regular.woff2') format('woff2');
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kakao Small Sans';
+  src: url('/fonts/KakaoSmallSans-Bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Korean invitation fonts are self-hosted; publisher license notices live in /fonts/. */
 @font-face {
   font-family: 'Nanum Myeongjo';
