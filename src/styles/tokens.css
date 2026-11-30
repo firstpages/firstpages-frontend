@@ -186,7 +186,7 @@
   --countdown-number-size: 22px;
   --countdown-label-size: var(--inv-caption-size);
   --list-sort-icon-size: 16px;
-  --list-sort-icon-stroke: 1.6;
+  --list-sort-icon-stroke: 1.8;
   --success: #23794B;
   --rsvp-attending-badge: #2457B8;
   --rsvp-edit-radio-selected: oklch(0.620 0.191 258);
