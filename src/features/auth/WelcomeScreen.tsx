@@ -29,7 +29,7 @@ export function WelcomeScreen() {
     <div className="welcome-story">
       <img className="welcome-illustration" src="/images/welcome-envelope.png" srcSet="/images/welcome-envelope-600.webp 1x" width={1254} height={1254} fetchPriority="high" alt="첫장 카드가 담긴 봉투" />
       <h1 id="welcome-title">우리의 첫장.</h1>
-      <p className="welcome-subtitle">두 사람의 이야기를 담은 모바일 청첩장</p>
+      <p className="welcome-subtitle">두 사람의 시작을 담은 모바일 청첩장</p>
     </div>
     <div className="welcome-actions">
       <button type="button" className="button large kakao-login-button" onClick={startKakao} disabled={pending} aria-busy={pending || undefined}>

@@ -28,7 +28,7 @@ export default function AppLayout() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     if (hasContentScroll) contentScroll.current?.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = '첫장 — 우리 이야기의 첫 페이지'
+    document.title = '첫장 — 두 사람의 시작을 담은 모바일 청첩장'
   }, [pathname, hasContentScroll])
   return <div className={`mobile-wrapper app-shell ${isAuthScreen ? 'auth-shell' : ''} ${hasContentScroll || isManagementScreen ? 'screen-frame' : ''} ${hasNavigation ? 'has-bottom-nav' : ''}`}>
     <a className="skip-link" href="#main-content">본문으로 이동</a>
