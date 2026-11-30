@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
+import { X } from 'lucide-react'
+import { Button } from './button'
 import { useOverlayPresentation } from './use-overlay-presentation'
 import { useScrollbarGutter } from '@/hooks/use-scrollbar-gutter'
 
@@ -12,10 +14,11 @@ interface ModalPopupProps {
   children?: ReactNode
   footer?: ReactNode
   className?: string
+  showCloseButton?: boolean
 }
 
 /** Decisions and actionable content that need explicit attention in the center of the screen. */
-export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, description, children, footer, className = '' }: ModalPopupProps) {
+export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, description, children, footer, className = '', showCloseButton = false }: ModalPopupProps) {
   const launcher = useRef<HTMLElement | null>(null)
   const popup = useRef<HTMLDivElement | null>(null)
   const body = useRef<HTMLDivElement | null>(null)
@@ -40,7 +43,15 @@ export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, de
         if (nextPopup && nextPopup !== popup.current) return false
         return launcher.current?.isConnected ? launcher.current : true
       }}>
-        <header className="modal-popup-header"><DialogPrimitive.Title className="modal-popup-title">{presentation.title}</DialogPrimitive.Title>{presentation.description && <DialogPrimitive.Description className="modal-popup-description">{presentation.description}</DialogPrimitive.Description>}</header>
+        <header className="modal-popup-header">
+          <div className={showCloseButton ? 'modal-popup-title-row' : undefined}>
+            <DialogPrimitive.Title className="modal-popup-title">{presentation.title}</DialogPrimitive.Title>
+            {showCloseButton && <DialogPrimitive.Close render={<Button type="button" variant="ghost" size="icon" aria-label="닫기" />}>
+              <X size={24} strokeWidth={1.6} aria-hidden="true" />
+            </DialogPrimitive.Close>}
+          </div>
+          {presentation.description && <DialogPrimitive.Description className="modal-popup-description">{presentation.description}</DialogPrimitive.Description>}
+        </header>
         {presentation.children && <div ref={measureBody} id={bodyId} className="modal-popup-body">{presentation.children}</div>}
         {presentation.footer && <footer className="modal-popup-actions">{presentation.footer}</footer>}
       </DialogPrimitive.Popup>

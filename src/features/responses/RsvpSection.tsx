@@ -68,7 +68,7 @@ export function RsvpSection({ content, mode, publicId }: {
     <h2>{content.rsvp.title.trim() || '참석 여부를 알려주세요'}</h2>
     <p className="inv-prose">{content.rsvp.description.trim() || '소중한 발걸음을 기다려요.'}</p>
     <Button className="guest-response-launcher" type="button" onClick={() => setOpen(true)}>참석 여부 알려주기</Button>
-    <ModalPopup className="guest-response-modal rsvp-submit-modal" open={open}
+    <ModalPopup className="guest-response-modal rsvp-submit-modal" open={open} showCloseButton={!isPublic}
       onOpenChange={value => { if (!submitting.current) setOpen(value) }}
       onOpenChangeComplete={value => {
         if (value || !submitted.current) return

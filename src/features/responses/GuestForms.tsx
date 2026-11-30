@@ -54,7 +54,7 @@ export function GuestbookSection({ mode, photo, publicId }: { mode: PreviewMode 
     <p className="inv-prose">두 사람의 시작에 축하를 남겨주세요.</p>
     {(photo || !isPublic) && <div className="guestbook-photo"><InvitationPhoto photo={photo} alt="축하의 마음을 함께 나누는 두 사람의 사진" loading="lazy" placeholder={isPublic ? undefined : 'guestbook'} /></div>}
     <button className="button primary guest-response-launcher" type="button" onClick={() => setOpen(true)}>축하 메시지 남기기</button>
-    <ModalPopup className="guest-response-modal guestbook-submit-modal" open={open} onOpenChange={value => { if (!submitting.current) setOpen(value) }} onOpenChangeComplete={value => {
+    <ModalPopup className="guest-response-modal guestbook-submit-modal" open={open} showCloseButton={!isPublic} onOpenChange={value => { if (!submitting.current) setOpen(value) }} onOpenChangeComplete={value => {
       if (!value && submitted.current) {
         submitted.current = false
         setName('')
