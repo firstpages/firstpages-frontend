@@ -77,7 +77,7 @@ export default function AccountWithdrawalPage() {
       open={open}
       onOpenChange={value => { if (!working.current) setOpen(value) }}
       title="회원탈퇴할까요?"
-      description="탈퇴하면 청첩장과 저장된 데이터가 삭제돼요. 삭제된 데이터는 복구할 수 없어요."
+      description={'탈퇴하면 청첩장과 저장된 데이터가 삭제돼요.\n삭제된 데이터는 복구할 수 없어요.'}
       footer={<div className="account-confirm-actions">
         <Button type="button" variant="secondary" disabled={pending} onClick={() => setOpen(false)}>취소</Button>
         <Button type="button" variant="destructive" loadingLabel={pending ? '탈퇴 중' : undefined} onClick={() => void confirmWithdrawal()}>{title}</Button>
