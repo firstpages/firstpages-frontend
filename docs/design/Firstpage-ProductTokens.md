@@ -5,7 +5,8 @@
 | 역할 | 토큰 | 값 |
 | --- | --- | --- |
 | 기본 강조·주요 버튼·스위치·선택 날짜 | `--brand` | `#0B1215` |
-| 대표 아이콘·워드마크 | `--brand-symbol` | `#BF2942` |
+| 대표 심볼 강조색 | `--brand-symbol` | `#BF2942` |
+| 상단 워드마크 | `--navigation-brand-wordmark-color` | `#E91B3C` |
 | 선택한 찜하기 하트 | `--favorite` | `var(--brand-symbol)` (`#BF2942`) |
 | 대표 하트의 하이라이트 | `--brand-symbol-highlight` | `color-mix(in srgb, var(--brand-symbol), #FFFFFF 92%)` |
 | 주요 색 배경 위 라벨·아이콘 | `--brand-foreground` | `#FFFFFF` |

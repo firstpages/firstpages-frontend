@@ -220,6 +220,7 @@
   --navigation-gap: var(--space-3);
   --navigation-icon-size: var(--icon-size-small);
   --navigation-brand-symbol-size: 28px;
+  --navigation-brand-wordmark-color: #E91B3C;
   --navigation-brand-font-size: 24px;
   --navigation-brand-line-height: 32px;
   --navigation-action-height: var(--icon-button-size);
