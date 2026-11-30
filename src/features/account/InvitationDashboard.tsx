@@ -22,6 +22,12 @@ import './account.css'
 
 type Overlay = { action: 'menu' | 'delete' | 'qr'; invitation: InvitationSummary } | { action: 'share'; url: string }
 
+const emptyTitleByFilter = {
+  all: '우리의 첫 장을 펼쳐요',
+  DRAFT: '작성 중인 청첩장이 없어요',
+  PUBLISHED: '공개 중인 청첩장이 없어요',
+}
+
 export function InvitationDashboard() {
   const { user, notify } = useStudio()
   const navigate = useNavigate()
@@ -44,7 +50,7 @@ export function InvitationDashboard() {
   const [sort, setSort] = useState<'latest' | 'title'>('latest')
   const [copied, setCopied] = useState(false)
   const publishedCount = invitations.filter(invitation => invitation.status === 'PUBLISHED').length
-  const heading = <PageHeading title="내 청첩장" subtitle="두 사람의 소중한 초대" meta={user && query.isSuccess && <p className="dashboard-summary"><span>총 <strong>{invitations.length}장</strong></span><span>공개 중 <strong>{publishedCount}장</strong></span></p>} />
+  const heading = <PageHeading title="내 청첩장" meta={user && query.isSuccess && <p className="dashboard-summary"><span>총 <strong>{invitations.length}장</strong></span><span>공개 중 <strong>{publishedCount}장</strong></span></p>} />
   const visible = invitations.filter(invitation => filter === 'all' || invitation.status === filter)
   if (sort === 'title') {
     visible.sort((a, b) => getInvitationDisplayTitle(a.managementTitle).localeCompare(getInvitationDisplayTitle(b.managementTitle), 'ko'))
@@ -188,7 +194,7 @@ export function InvitationDashboard() {
         <ListSortToggle label={sort === 'latest' ? '최신순' : '제목순'} nextLabel={sort === 'latest' ? '제목순' : '최신순'} onToggle={() => setSort(previous => previous === 'latest' ? 'title' : 'latest')} />
       </div>
       {query.isPending && <span className="sr-only" role="status">청첩장을 불러오고 있어요</span>}
-      {!query.isPending && (visible.length === 0 ? <div className="empty-state dashboard-empty"><FileHeart size={38} strokeWidth={1} /><h2>{invitations.length ? '이 상태의 청첩장이 없어요' : '우리의 첫 장을 펼쳐요'}</h2><p>{invitations.length ? '다른 상태의 청첩장도 확인해 주세요.' : '홈에서 마음에 드는 디자인을 골라 두 사람만의 이야기를 시작해요.'}</p>{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} covers={covers.photos} coversLoading={covers.isLoading} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />)}
+      {!query.isPending && (visible.length === 0 ? <div className="empty-state dashboard-empty"><FileHeart size={38} strokeWidth={1} /><h2>{emptyTitleByFilter[filter]}</h2>{invitations.length === 0 && filter === 'all' && <p>홈에서 마음에 드는 디자인을 골라 두 사람만의 이야기를 시작해요.</p>}{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} covers={covers.photos} coversLoading={covers.isLoading} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />)}
     </>}
 
     <BottomSheet open={overlayOpen && menuInvitation !== null} onOpenChange={value => { if (!value) dismiss() }} onOpenChangeComplete={value => { if (!value) finishClosing('menu') }} title="청첩장 관리">

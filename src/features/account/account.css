@@ -16,6 +16,7 @@
 .dashboard-controls > .list-sort-toggle { margin-inline-start: auto; }
 .dashboard-filter-scroll { display: flex; min-width: 0; max-width: 100%; gap: var(--space-2); overflow: auto; padding-block: var(--space-1); scrollbar-width: none; }
 .dashboard-empty { min-height: 280px; }
+.dashboard-empty h2 { font-size: 18px; }
 .dashboard-empty p { white-space: pre-line; }
 .account-menu-list { display: flex; flex-direction: column; }
 .account-menu-list > button,.account-menu-list > a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 12px; background: none; border: 0; border-radius: var(--radius-icon); color: var(--icon-muted); text-align: left; }

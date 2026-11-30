@@ -15,7 +15,7 @@ export function ProfileAccount() {
   const navigate = useNavigate()
   const [guideOpen, setGuideOpen] = useState(false)
   const [pending, setPending] = useState(false)
-  const heading = <PageHeading title="마이페이지" subtitle="나의 첫장" />
+  const heading = <PageHeading title="마이페이지" />
   if (!user) return <div className="profile-page page-content">{heading}<AccountPrompt next="/account" headingLevel="h2" /></div>
 
   async function endSession() {

@@ -3,7 +3,6 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { useId, useState } from 'react'
 import type { Photo } from '@/features/invitations/types'
 import { photoCropStyle } from '@/features/invitations/photo-crop'
-import { Frame } from 'lucide-react'
 
 const backOutline = 'M12 161L140 18Q150 7 160 18L288 161V359Q288 367 280 367H20Q12 367 12 359Z'
 const frontOutline = 'M12 161L150 256L288 161V359Q288 367 280 367H20Q12 367 12 359Z'
@@ -46,7 +45,7 @@ function DashboardThumbnail({ invitationId, photo, displayedPhoto, coversLoading
   const previous = displayedPhoto?.url !== photo.url ? displayedPhoto : null
   const layers = previous ? [previous, photo] : [photo]
   return <>
-    {!displayedPhoto && !coversLoading && <ThumbnailFallback />}
+    {!displayedPhoto && !coversLoading && <ThumbnailFallback failed />}
     {!displayedPhoto && coversLoading && showCoverSpinner && <div className="dashboard-cover-loading"><LoadingSpinner /></div>}
     {layers.map(layer => <img
       key={layer.url}
@@ -62,8 +61,8 @@ function DashboardThumbnail({ invitationId, photo, displayedPhoto, coversLoading
   </>
 }
 
-function ThumbnailFallback() {
-  return <div className="dashboard-thumbnail-fallback"><Frame size={28} strokeWidth={1.6} aria-hidden="true" /></div>
+function ThumbnailFallback({ failed = false }: { failed?: boolean }) {
+  return <div className="dashboard-thumbnail-fallback"><span>{failed ? '대표 사진을 불러오지 못했어요' : '대표 사진이 없어요'}</span></div>
 }
 
 function EnvelopeHeart() {

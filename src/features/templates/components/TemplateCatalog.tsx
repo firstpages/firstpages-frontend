@@ -65,7 +65,7 @@ export function TemplateCatalog() {
   return (
     <div className="catalog-page">
       <section className="catalog-designs page-content" aria-labelledby="designs-heading">
-        <PageHeading title="어떤 첫 장을 펼칠까요?" subtitle="마음에 닿는 디자인" titleId="designs-heading" />
+        <PageHeading title="어떤 첫 장을 펼칠까요?" titleId="designs-heading" />
         <div className="catalog-filter-line">
           <div ref={filterList} className="catalog-filter-scroll" role="group" aria-label="디자인 스타일">
             {filters.map((filter) => <button key={filter} type="button" className={`chip ${style === filter ? 'active' : ''}`} aria-pressed={style === filter} onFocus={event => { if (filterList.current && event.currentTarget.matches(':focus-visible')) centerHorizontalItem(filterList.current, event.currentTarget) }} onClick={event => { if (filterList.current) centerHorizontalItem(filterList.current, event.currentTarget); changeFilter(filter) }}>{filter}</button>)}
