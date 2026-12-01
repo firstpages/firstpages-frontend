@@ -10,10 +10,10 @@ export function NavigationDrawer({ homePath }: { homePath: string }) {
       <Dialog.Backdrop className="navigation-drawer-backdrop" />
       <div className="navigation-drawer-frame">
         <Dialog.Popup className="navigation-drawer">
-          <div className="navigation-drawer-header">
+          <header className="app-header navigation-drawer-header">
             <Dialog.Title>메뉴</Dialog.Title>
             <Dialog.Close className="icon-button" aria-label="메뉴 닫기"><X strokeWidth={1.6} aria-hidden="true" /></Dialog.Close>
-          </div>
+          </header>
           <nav className="navigation-drawer-links" aria-label="메인 메뉴">
             <NavLink to={homePath} end>홈<ArrowUpRight className="navigation-drawer-link-arrow" aria-hidden="true" /></NavLink>
             <NavLink to="/invitations">내 청첩장<ArrowUpRight className="navigation-drawer-link-arrow" aria-hidden="true" /></NavLink>
