@@ -4,7 +4,7 @@
   src: url('/fonts/KakaoSmallSans-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -12,7 +12,7 @@
   src: url('/fonts/KakaoSmallSans-Regular.woff2') format('woff2');
   font-weight: 400 599;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -20,7 +20,7 @@
   src: url('/fonts/KakaoSmallSans-Bold.woff2') format('woff2');
   font-weight: 600 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 /* Korean invitation fonts are self-hosted; publisher license notices live in /fonts/. */
