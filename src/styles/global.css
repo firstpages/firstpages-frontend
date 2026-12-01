@@ -2,6 +2,9 @@
 html { font-family: var(--font-ui); background: #f1f2f3; color: var(--text); line-height: 1.5; -webkit-text-size-adjust: 100%; scroll-padding-bottom: 120px; scrollbar-gutter: stable; scrollbar-color: var(--scrollbar-thumb) transparent; }
 html:has(.screen-frame, .editor-layout, .editor-unavailable, .inv-unavailable, .mobile-wrapper.empty-state, .mobile-wrapper.page-loading) { scrollbar-gutter: auto; }
 html:has(.template-sample-page, .inv-public-page) { background: var(--invitation-page-background, var(--surface)); scrollbar-width: thin; scrollbar-gutter: stable both-edges; }
+@media (max-width: 767px) {
+  html { background-color: var(--surface); }
+}
 body { margin: 0; font-size: 15px; letter-spacing: -.025em; }
 /* Keep the page on its horizontal axis without creating a new sticky scroll container. */
 html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
