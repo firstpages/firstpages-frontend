@@ -41,7 +41,7 @@ button, a, input, textarea { transition: color var(--duration-base), background-
 .content-frame { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
 .app-content-scroll, .content-scroll-region { position: relative; flex: 1; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-padding-block: var(--space-section); scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: var(--scrollbar-thumb) transparent; }
 .app-content-scroll:focus-visible, .content-scroll-region:focus-visible { outline-offset: -2px; }
-.app-header { --icon-size: var(--navigation-icon-size); height: var(--navigation-height); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--navigation-padding-inline); background: var(--surface); border-bottom: 1px solid var(--line); }
+.app-header { --icon-size: var(--navigation-icon-size); height: var(--navigation-height); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--page-padding) var(--navigation-padding-inline); background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--navigation-brand-wordmark-color); }
 .app-header .brand > img { width: var(--navigation-brand-symbol-size); height: var(--navigation-brand-symbol-size); object-fit: contain; }
 .brand > span { font-size: var(--navigation-brand-font-size); line-height: var(--navigation-brand-line-height); font-weight: 700; letter-spacing: -.09em; }

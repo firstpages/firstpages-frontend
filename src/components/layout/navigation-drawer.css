@@ -31,8 +31,8 @@
 .navigation-drawer[data-ending-style], .navigation-drawer-backdrop[data-ending-style] { visibility: hidden; transition: none; }
 .navigation-drawer-header { margin-bottom: var(--space-4); }
 .navigation-drawer-header h2 { margin: 0; font-size: 20px; }
-.navigation-drawer-links { display: grid; gap: var(--space-4); padding-inline: var(--space-4); }
-.navigation-drawer-links a { display: flex; align-items: center; gap: var(--space-1); min-height: var(--control-height-large); padding-inline: var(--space-4); border-radius: var(--radius-icon); color: var(--text-secondary); font-size: 22px; font-weight: 600; }
+.navigation-drawer-links { display: grid; gap: var(--space-4); padding-inline: var(--page-padding); }
+.navigation-drawer-links a { display: flex; align-items: center; gap: var(--space-1); min-height: var(--control-height-large); border-radius: var(--radius-icon); color: var(--text-secondary); font-size: 22px; font-weight: 600; }
 .navigation-drawer[data-open] .navigation-drawer-links a:nth-child(1) { animation-delay: 60ms; }
 .navigation-drawer[data-open] .navigation-drawer-links a:nth-child(2) { animation-delay: 130ms; }
 .navigation-drawer[data-open] .navigation-drawer-links a:nth-child(3) { animation-delay: 200ms; }
