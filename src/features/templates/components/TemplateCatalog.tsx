@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
@@ -21,6 +22,7 @@ export function TemplateCatalog() {
   const nextSortLabel = sort === 'latest' ? '이름순' : '최신순'
   const filterList = useRef<HTMLDivElement>(null)
   const { data, isPending, isError, refetch } = useQuery(templateListQuery)
+  const showControls = !isError && Boolean(data?.length)
   const filters = ['전체', ...new Set((data ?? []).flatMap(template => template.tags))]
   const catalogPath = `${location.pathname}${location.search}`
 
@@ -47,7 +49,7 @@ export function TemplateCatalog() {
     })
     resize.observe(list)
     return () => resize.disconnect()
-  }, [])
+  }, [showControls])
 
   function changeFilter(nextStyle: string) {
     if (nextStyle === style) return
@@ -66,6 +68,7 @@ export function TemplateCatalog() {
     <div className="catalog-page">
       <section className="catalog-designs page-content" aria-labelledby="designs-heading">
         <PageHeading title="어떤 첫 장을 펼칠까요?" titleId="designs-heading" />
+        {showControls && <>
         <div className="catalog-filter-line">
           <div ref={filterList} className="catalog-filter-scroll" role="group" aria-label="디자인 스타일">
             {filters.map((filter) => <button key={filter} type="button" className={`chip ${style === filter ? 'active' : ''}`} aria-pressed={style === filter} onFocus={event => { if (filterList.current && event.currentTarget.matches(':focus-visible')) centerHorizontalItem(filterList.current, event.currentTarget) }} onClick={event => { if (filterList.current) centerHorizontalItem(filterList.current, event.currentTarget); changeFilter(filter) }}>{filter}</button>)}
@@ -75,7 +78,14 @@ export function TemplateCatalog() {
           <ListSortToggle label={sortLabel} nextLabel={nextSortLabel} onToggle={() => setSort(previous => previous === 'latest' ? 'name' : 'latest')} />
         </div>
 
-        {isPending ? <LoadingIndicator label="디자인을 불러오고 있어요" /> : isError ? <div className="empty-state"><h3>디자인을 불러오지 못했어요</h3><p>잠시 후 다시 시도해 주세요.</p><Button variant="secondary" onClick={() => void refetch()}>다시 불러오기</Button></div> : visible.length === 0 ? <div className="empty-state"><h3>{style === '전체' ? '선택할 수 있는 디자인이 없어요' : '이 스타일의 디자인을 준비 중이에요'}</h3>{style !== '전체' && <Button variant="secondary" onClick={() => changeFilter('전체')}>전체 디자인 보기</Button>}</div> : <PreviewCardGrid className="template-grid">
+        </>}
+
+        {isPending ? <LoadingIndicator label="디자인을 불러오고 있어요" /> : isError || visible.length === 0 ? <div className="empty-state catalog-empty">
+          <CircleAlert aria-hidden="true" />
+          <h3>{isError ? '디자인을 불러오지 못했어요' : showControls ? '이 스타일의 디자인이 없어요' : '선택할 수 있는 디자인이 없어요'}</h3>
+          {isError ? <Button variant="secondary" onClick={() => void refetch()}>다시 불러오기</Button>
+            : showControls && <Button variant="secondary" onClick={() => changeFilter('전체')}>전체 디자인 보기</Button>}
+        </div> : <PreviewCardGrid className="template-grid">
           {visible.map((template) => <PreviewCard
             key={template.id}
             className="template-card"

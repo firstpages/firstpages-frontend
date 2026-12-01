@@ -195,11 +195,11 @@ export function InvitationDashboard() {
   return <div className="dashboard-page page-content">
     {heading}
     {bodyLoading && <LoadingIndicator className="dashboard-loading" label="청첩장을 불러오고 있어요" />}
-    {query.isError ? <div className="empty-state"><h2>청첩장을 불러오지 못했어요</h2><Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button></div> : query.isSuccess && <div className="dashboard-body" ref={dashboardRef} hidden={bodyLoading}>
-      <div className="dashboard-controls">
+    {query.isError ? <div className="empty-state dashboard-empty"><CircleAlert aria-hidden="true" /><h2>청첩장을 불러오지 못했어요</h2><Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button></div> : query.isSuccess && <div className="dashboard-body" ref={dashboardRef} hidden={bodyLoading}>
+      {invitations.length > 0 && <div className="dashboard-controls">
         <div className="dashboard-filter-scroll" role="group" aria-label="청첩장 상태 필터">{([['all', '전체'], ['DRAFT', '작성 중'], ['PUBLISHED', '공개 중']] as const).map(([value, label]) => <button type="button" key={value} className={'chip ' + (filter === value ? 'active' : '')} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
         <ListSortToggle label={sort === 'latest' ? '최신순' : '제목순'} nextLabel={sort === 'latest' ? '제목순' : '최신순'} onToggle={() => setSort(previous => previous === 'latest' ? 'title' : 'latest')} />
-      </div>
+      </div>}
       {visible.length === 0 ? <div className="empty-state dashboard-empty"><CircleAlert aria-hidden="true" /><h2>{emptyTitleByFilter[filter]}</h2>{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} images={images.ready} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />}
     </div>}
 

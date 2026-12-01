@@ -60,3 +60,6 @@
 .template-cover-canvas .template-intro { height: 600px !important; min-height: 600px !important; }
 
 .template-detail-loading { display: grid; }
+
+.catalog-empty > svg { margin-block-end: var(--space-8); }
+.catalog-empty h3 { font-size: 18px; }
