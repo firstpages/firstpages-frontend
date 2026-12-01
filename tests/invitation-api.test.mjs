@@ -48,7 +48,7 @@ await test('saving new photos sends fileRef and binary data in addition to exist
   let savedBody
   http.defaults.adapter = async config => {
     requests.push([config.method, config.url])
-    if (config.url === '/csrf') return response(config, null)
+    if (config.url === '/csrf') return response(config, { token: 'test-token' })
     if (config.method === 'put') {
       assert.equal(config.headers.get('X-XSRF-TOKEN'), 'test-token')
       assert.ok(config.data instanceof FormData)
@@ -86,7 +86,7 @@ await test('saving new photos sends fileRef and binary data in addition to exist
 await test('a newer draft version cannot replace the editor content after a successful save', async () => {
   const draft = decodeInvitationBody({}, 'heart-note')
   http.defaults.adapter = async config => {
-    if (config.url === '/csrf') return response(config, null)
+    if (config.url === '/csrf') return response(config, { token: 'test-token' })
     if (config.method === 'put') {
       assert.equal(config.headers.getContentType(), 'application/json')
       assert.equal(JSON.parse(config.data).version, 1)
@@ -104,7 +104,7 @@ for (const [action, path] of [['unpublish', '/invitations/7/publication'], ['del
     const requests = []
     http.defaults.adapter = async config => {
       requests.push([config.method, config.url])
-      if (config.url === '/csrf') return response(config, null)
+      if (config.url === '/csrf') return response(config, { token: 'test-token' })
       assert.equal(config.withCredentials, true)
       assert.equal(config.headers.get('X-XSRF-TOKEN'), 'test-token')
       assert.equal(config.data, undefined)

@@ -13,7 +13,7 @@ function browserOrigin() {
 }
 
 function csrfCookie(): string | null {
-  if (typeof document === 'undefined') return null
+  if (typeof document === 'undefined' || new URL(baseURL, browserOrigin()).origin !== browserOrigin()) return null
   const value = document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith('XSRF-TOKEN='))?.slice('XSRF-TOKEN='.length)
   if (!value) return null
   try { return decodeURIComponent(value) } catch { return null }
@@ -21,8 +21,8 @@ function csrfCookie(): string | null {
 
 function responseToken(body: unknown): string | null {
   if (!body || typeof body !== 'object') return null
-  if ('token' in body && typeof body.token === 'string' && body.token.trim()) return body.token
   if ('data' in body && body.data && typeof body.data === 'object' && 'token' in body.data && typeof body.data.token === 'string' && body.data.token.trim()) return body.data.token
+  if ('token' in body && typeof body.token === 'string' && body.token.trim()) return body.token
   return null
 }
 
@@ -32,7 +32,7 @@ let pendingCsrf: Promise<string> | undefined
 export function requestCsrfToken(): Promise<string> {
   if (!pendingCsrf) {
     pendingCsrf = http.get<unknown>('/csrf').then(response => {
-      const token = csrfCookie() || responseToken(response.data)
+      const token = responseToken(response.data) ?? csrfCookie()
       if (!token) throw new Error('보안 정보를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.')
       return token
     }).catch(error => {

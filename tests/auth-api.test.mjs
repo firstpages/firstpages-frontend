@@ -76,10 +76,10 @@ await test('session lookup uses credentialed /users/me and never the old session
 
 await test('401 becomes anonymous when the server has no refresh token', async () => {
   const requests = []
-  document.cookie = 'XSRF-TOKEN=login-token'
+  document.cookie = ''
   http.defaults.adapter = async config => {
     requests.push(config.url)
-    if (config.url === '/csrf') return response(config, envelope(null))
+    if (config.url === '/csrf') return response(config, envelope({ token: 'login-token' }))
     const code = config.url === '/auth/reissue' ? 'REFRESH_TOKEN_NOT_FOUND' : 'UNAUTHORIZED'
     throw new AxiosError('Unauthorized', 'ERR_BAD_REQUEST', config, undefined, response(config, { code }, 401))
   }
@@ -138,10 +138,11 @@ await test('a direct callback cannot manufacture a requested action or external 
 
 await test('logout clears the verified user after the server confirms the cookie logout', async () => {
   const requests = []
-  document.cookie = 'XSRF-TOKEN=logout-token'
+  document.cookie = 'XSRF-TOKEN=stale-token'
   http.defaults.adapter = async config => {
     requests.push(config)
     if (config.url === '/users/me') return response(config, envelope({ id: 9, nickname: '첫장' }))
+    if (config.url === '/csrf') return response(config, envelope({ token: 'logout-token' }))
     return response(config, envelope(null))
   }
   await session.refreshAuthSession()
@@ -152,4 +153,5 @@ await test('logout clears the verified user after the server confirms the cookie
   assert.equal(requests.at(-1).method, 'post')
   assert.equal(requests.at(-1).data, undefined)
   assert.equal(requests.at(-1).headers.get('X-XSRF-TOKEN'), 'logout-token')
+  assert.equal(requests.at(-1).withCredentials, true)
 })

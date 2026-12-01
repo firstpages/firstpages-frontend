@@ -35,7 +35,7 @@ await test('safe API reads include cookies without fetching CSRF', async () => {
   assert.equal(requests[0].headers.get('X-XSRF-TOKEN'), undefined)
 })
 
-await test('concurrent mutations share a CSRF fetch and use the readable cookie, then fetch fresh on the next mutation', async () => {
+await test('concurrent mutations share a CSRF fetch and use the response token, then fetch fresh on the next mutation', async () => {
   const requests = []
   let release
   const blocked = new Promise(resolve => { release = resolve })
@@ -47,8 +47,8 @@ await test('concurrent mutations share a CSRF fetch and use the readable cookie,
     if (config.url === '/csrf') {
       fetches++
       if (fetches === 1) { signalStarted(); await blocked }
-      document.cookie = `XSRF-TOKEN=token%2F${fetches}`
-      return response(config, { success: true, data: null })
+      document.cookie = `XSRF-TOKEN=stale-token`
+      return response(config, { success: true, data: { token: `token/${fetches}` } })
     }
     return response(config)
   }
@@ -118,19 +118,18 @@ await test('concurrent expired requests share one token reissue and replay with 
   const requests = []
   const form = new FormData()
   form.append('request', new Blob(['{"version":1}'], { type: 'application/json' }), 'request.json')
-  document.cookie = 'XSRF-TOKEN=before-reissue'
+  document.cookie = ''
   let reissued = false
   http.defaults.adapter = async config => {
     requests.push(config)
     if (config.url === '/csrf') {
-      if (!reissued) throw expired(config)
-      return response(config, { success: true })
+      return response(config, { success: true, data: { token: reissued ? 'after-reissue' : 'before-reissue' } })
     }
     if (config.url === '/auth/reissue') {
       assert.equal(config.data, undefined)
       assert.equal(config.headers.get('X-XSRF-TOKEN'), 'before-reissue')
+      assert.equal(config.withCredentials, true)
       reissued = true
-      document.cookie = 'XSRF-TOKEN=after-reissue'
       return response(config, { success: true })
     }
     if (!reissued) throw expired(config)
