@@ -31,9 +31,9 @@ h2 { font-size: 22px; line-height: 1.4; font-weight: 700; letter-spacing: -.035e
 h3 { font-size: 18px; font-weight: 600; }
 img { max-width: 100%; display: block; }
 button, a, input, textarea { transition: color var(--duration-base), background-color var(--duration-base), border-color var(--duration-base), opacity var(--duration-base); }
-.mobile-wrapper { width: 100%; max-width: 430px; margin-inline: auto; min-width: 0; background: var(--surface); }
+.mobile-wrapper { width: 100%; max-width: var(--app-shell-width); margin-inline: auto; min-width: 0; background: var(--surface); }
 .app-shell { min-height: 100dvh; }
-.app-shell.has-bottom-nav, .screen-frame { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; }
+.screen-frame { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; }
 .app-shell.screen-frame > :is(.app-header, .screen-header) { flex-shrink: 0; }
 .content-frame { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
 .app-content-scroll, .content-scroll-region { position: relative; flex: 1; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-padding-block: var(--space-section); scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: var(--scrollbar-thumb) transparent; }
@@ -50,12 +50,6 @@ button, a, input, textarea { transition: color var(--duration-base), background-
 .icon-button::before { content: ''; position: absolute; z-index: -1; inset: 2px; border-radius: var(--radius-icon); background: transparent; pointer-events: none; transition: background-color var(--duration-fast); }
 @media (hover: hover) { .icon-button:not(:disabled):not([aria-disabled=true]):not([data-disabled]):hover::before { background: var(--icon-hover-surface, var(--surface-secondary)); } }
 .icon-button:not(:disabled):not([aria-disabled=true]):not([data-disabled]):active::before { background: var(--icon-press-surface, var(--line)); }
-.bottom-nav-dock { position: relative; z-index: 20; flex-shrink: 0; width: 100%; background: transparent; }
-.bottom-nav { position: relative; z-index: 2; width: 100%; height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius-section) var(--radius-section) 0 0; padding: var(--bottom-nav-padding-block) var(--space-4) calc(var(--bottom-nav-padding-block) + env(safe-area-inset-bottom)); }
-.bottom-nav a { min-height: var(--control-height); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); border-radius: var(--radius-icon); font-size: var(--bottom-nav-label-font-size); line-height: var(--bottom-nav-label-line-height); font-weight: 500; color: var(--text-tertiary); }
-.bottom-nav a > svg { width: var(--icon-size); height: var(--icon-size); color: var(--text-tertiary); }
-.bottom-nav a.active { color: var(--text); font-weight: 700; }
-.bottom-nav a.active > svg { color: var(--text); }
 .page-content { padding: var(--page-padding); padding-inline-end: max(0px, calc(var(--page-padding) - var(--scrollbar-gutter-width))); }
 .page-heading { padding-block: 8px 24px; }
 .page-heading > p { color: var(--text-tertiary); margin-top: 10px; }
@@ -116,7 +110,7 @@ button, a, input, textarea { transition: color var(--duration-base), background-
 .sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--page-padding) var(--space-6); padding-inline-end: max(0px, calc(var(--page-padding) - var(--scrollbar-gutter-width))); scroll-padding-block: var(--space-5); scrollbar-width: thin; scrollbar-color: #c5cbd2 transparent; }
 .scroll-fade { position: absolute; left: 0; right: 0; bottom: 100%; z-index: 1; height: var(--scroll-fade-height); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--scroll-fade-background, var(--surface)) 94%, transparent)); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask-image: linear-gradient(to bottom, transparent, #000); pointer-events: none; opacity: 0; transition: opacity var(--duration-fast); }
 .scroll-fade[data-visible] { opacity: 1; }
-:is(.bottom-action, .bottom-nav-dock) > .scroll-fade {
+.bottom-action > .scroll-fade {
   bottom: calc(100% - var(--bottom-action-inset, 0px) - var(--space-1));
   height: calc(var(--scroll-fade-height) + var(--bottom-action-inset, 0px) + var(--space-1));
   background: linear-gradient(to bottom, transparent, var(--surface) calc(100% - var(--space-2)));

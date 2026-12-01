@@ -212,6 +212,7 @@
   --navigation-padding-inline: var(--space-3);
   --navigation-gap: var(--space-3);
   --navigation-icon-size: var(--icon-size-small);
+  --app-shell-width: 430px;
   --navigation-brand-symbol-size: 28px;
   --navigation-brand-wordmark-color: #E91B3C;
   --navigation-brand-font-size: 24px;
