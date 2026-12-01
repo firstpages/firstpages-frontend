@@ -33,6 +33,6 @@ export default function AppLayout() {
     <a className="skip-link" href="#main-content">본문으로 이동</a>
     {!isAuthScreen && !isTemplateDetailScreen && !isEditingResponse && (managementTitle ? <ScreenHeader title={managementTitle} align="center" back={{ to: '/invitations', label: '내 청첩장으로 돌아가기' }} /> : policy ? <ScreenHeader title={policy.title} align="center" back={{ to: '/account', label: '마이페이지로 돌아가기' }} /> : <header className="app-header"><Link to={user ? '/' : '/templates'} className="brand" aria-label="첫장 홈"><BrandSymbol /><span>첫장<span className="brand-dot">.</span></span></Link>{hasNavigation && <NavigationDrawer key={locationKey} homePath={homePath} />}</header>)}
     <main id="main-content" ref={contentScroll} className={hasContentScroll ? 'app-content-scroll' : isManagementScreen ? 'content-frame' : undefined} tabIndex={hasContentScroll ? 0 : undefined}><Outlet /></main>
-    {isAuthScreen && <ScrollFade targetRef={contentScroll} className="page-scroll-fade" />}
+    {hasContentScroll && <ScrollFade key={pathname} targetRef={contentScroll} className="page-scroll-fade" />}
   </div>
 }
