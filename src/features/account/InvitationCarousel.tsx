@@ -2,11 +2,11 @@ import { ChevronLeft, ChevronRight, Ellipsis, QrCode } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import { invitationsApi, type InvitationSummary } from '@/features/invitations/api'
-import type { Photo } from '@/features/invitations/types'
+import type { InvitationSummary } from '@/features/invitations/api'
 import { getInvitationDisplayTitle } from '@/features/invitations/management-title'
 import { InvitationEnvelope } from './InvitationEnvelope'
-import { invitationUpdatedDate } from './helpers'
+import { invitationCardUpdatedAtOptions, invitationUpdatedDate } from './helpers'
+import type { InvitationCardImages } from './use-invitation-card-images'
 import './invitation-carousel.css'
 
 const statusLabels = { DRAFT: '작성 중', PUBLISHED: '공개 중' }
@@ -24,12 +24,11 @@ function nearestSlide(viewport: HTMLDivElement) {
   return closestIndex
 }
 
-export function InvitationCarousel({ invitations, ownerId, listUpdatedAt, covers, coversLoading, onQr, onMenu }: {
+export function InvitationCarousel({ invitations, ownerId, listUpdatedAt, images, onQr, onMenu }: {
   invitations: InvitationSummary[]
   ownerId: string
   listUpdatedAt: number
-  covers?: ReadonlyMap<string, Photo>
-  coversLoading: boolean
+  images: InvitationCardImages | null
   onQr: (invitation: InvitationSummary) => void
   onMenu: (invitation: InvitationSummary) => void
 }) {
@@ -103,7 +102,6 @@ export function InvitationCarousel({ invitations, ownerId, listUpdatedAt, covers
   }
 
   return <section className="invitation-carousel" aria-label="저장한 청첩장" aria-roledescription="캐러셀">
-    <span className="sr-only" role="status">{coversLoading ? '커버 사진을 불러오고 있어요' : ''}</span>
     <div
       ref={viewportRef}
       className={`invitation-carousel-viewport${dragging ? ' is-dragging' : ''}`}
@@ -135,7 +133,12 @@ export function InvitationCarousel({ invitations, ownerId, listUpdatedAt, covers
           aria-label={`${index + 1} / ${invitations.length}`}
           onFocusCapture={() => scrollToSlide(index)}
         >
-          <InvitationEnvelope invitationId={invitation.id} photo={invitation.coverPhoto} displayedPhoto={covers?.get(invitation.id)} coversLoading={coversLoading} showCoverSpinner={isCurrent} />
+          <InvitationEnvelope
+            photo={invitation.coverPhoto}
+            coverFailed={Boolean(images && invitation.coverPhoto?.url && !images.decoded.has(invitation.coverPhoto.url))}
+            heartFailed={images?.heartReady === false}
+            paperFailed={images?.paperReady === false}
+          />
           <div className="invitation-carousel-details">
             <div className="invitation-carousel-status">
               <span data-status={invitation.status}>{statusLabels[invitation.status]}</span>
@@ -167,13 +170,7 @@ function InvitationUpdatedAt({ invitation, ownerId, listUpdatedAt, active }: {
   listUpdatedAt: number
   active: boolean
 }) {
-  const detail = useQuery({
-    queryKey: ['invitation-card-updated-at', ownerId, invitation.id, listUpdatedAt],
-    queryFn: async ({ signal }) => (await invitationsApi.getDetail(invitation.id, ownerId, signal)).updatedAt,
-    enabled: active && !invitation.updatedAt,
-    retry: false,
-    staleTime: Infinity,
-  })
+  const detail = useQuery(invitationCardUpdatedAtOptions(invitation, ownerId, listUpdatedAt, active))
   const updatedAt = invitation.updatedAt || detail.data
   const label = updatedAt && invitationUpdatedDate(updatedAt)
   return <p>{label

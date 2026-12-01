@@ -34,10 +34,4 @@
 .editor-venue-result-check { flex: none; color: var(--brand); }
 .editor-venue-modal-footer { position: relative; flex-shrink: 0; padding: var(--space-4) var(--page-padding) calc(var(--space-4) + env(safe-area-inset-bottom)); }
 .editor-venue-modal-confirm { width: 100%; }
-.editor-venue-skeleton { display: flex; flex-direction: column; gap: var(--space-1); }
-.editor-venue-skeleton-row { display: flex; align-items: center; min-height: 80px; padding: var(--space-3); gap: var(--space-3); }
-.editor-venue-skeleton-row > div { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: var(--space-2); }
-.editor-venue-skeleton-icon { flex: none; width: var(--icon-button-size); height: var(--icon-button-size); border-radius: var(--radius-icon); }
-.editor-venue-skeleton-title { width: 62%; height: 16px; border-radius: var(--space-1); }
-.editor-venue-skeleton-address { width: 86%; height: 12px; border-radius: var(--space-1); }
 @media (max-height: 480px) { .editor-venue-modal-search { padding-block: var(--space-3); }.editor-venue-modal-footer { padding-top: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); } }

@@ -1,4 +1,4 @@
-import { Check, ChevronRight, ExternalLink, Eye, EyeOff, FileHeart, Link as LinkIcon, MessageCircle, MessageSquare, Pencil, Trash2, Users, X } from 'lucide-react'
+import { Check, ChevronRight, CircleAlert, ExternalLink, Eye, EyeOff, Link as LinkIcon, MessageCircle, MessageSquare, Pencil, Trash2, Users, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -6,7 +6,7 @@ import { useStudio } from '@/app/store'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { ModalPopup } from '@/components/ui/modal-popup'
 import { Button } from '@/components/ui/button'
-import { LoadingSpinner } from '@/components/ui/loading-spinner'
+import { LoadingIndicator, LoadingSpinner } from '@/components/ui/loading-spinner'
 import { ListSortToggle } from '@/components/ui/list-sort-toggle'
 import { PageHeading } from '@/components/layout/PageHeading'
 import { invitationListKey, invitationsApi, isInvitationVersionConflict, publicInvitationKey, type InvitationSummary } from '@/features/invitations/api'
@@ -17,15 +17,16 @@ import { kakaoShareKey, loadKakaoShare } from '@/lib/kakao-share'
 import { AccountPrompt } from './AccountPrompt'
 import { InvitationCarousel } from './InvitationCarousel'
 import { InvitationHeartQr } from './InvitationHeartQr'
-import { useInvitationCoverBatch } from './use-invitation-cover-batch'
+import { invitationCardUpdatedAtOptions } from './helpers'
+import { useInvitationCardImages } from './use-invitation-card-images'
 import './account.css'
 
 type Overlay = { action: 'menu' | 'delete' | 'qr'; invitation: InvitationSummary } | { action: 'share'; url: string }
 
 const emptyTitleByFilter = {
-  all: '우리의 첫 장을 펼쳐요',
+  all: '아직 만든 청첩장이 없어요',
   DRAFT: '작성 중인 청첩장이 없어요',
-  PUBLISHED: '공개 중인 청첩장이 없어요',
+  PUBLISHED: '현재 공개 중인 청첩장이 없어요',
 }
 
 export function InvitationDashboard() {
@@ -50,13 +51,18 @@ export function InvitationDashboard() {
   const [sort, setSort] = useState<'latest' | 'title'>('latest')
   const [copied, setCopied] = useState(false)
   const publishedCount = invitations.filter(invitation => invitation.status === 'PUBLISHED').length
-  const heading = <PageHeading title="내 청첩장" meta={user && query.isSuccess && <p className="dashboard-summary"><span>총 <strong>{invitations.length}장</strong></span><span>공개 중 <strong>{publishedCount}장</strong></span></p>} />
   const visible = invitations.filter(invitation => filter === 'all' || invitation.status === filter)
   if (sort === 'title') {
     visible.sort((a, b) => getInvitationDisplayTitle(a.managementTitle).localeCompare(getInvitationDisplayTitle(b.managementTitle), 'ko'))
   }
   const dashboardRef = useRef<HTMLDivElement>(null)
-  const covers = useInvitationCoverBatch(visible, dashboardRef, Boolean(user) && query.isSuccess)
+  const images = useInvitationCardImages(user && query.isSuccess ? visible : [], dashboardRef)
+  const firstInvitation = visible[0]
+  const firstDate = useQuery(invitationCardUpdatedAtOptions(firstInvitation, user?.id ?? '', query.dataUpdatedAt, Boolean(user && query.isSuccess)))
+  const bodyLoading = Boolean(user && (query.isPending || (query.isSuccess && (
+    images.isLoading || (firstInvitation && !firstInvitation.updatedAt && firstDate.isPending)
+  ))))
+  const heading = <PageHeading title="내 청첩장" meta={user && query.isSuccess && !bodyLoading && <p className="dashboard-summary"><span>총 <strong>{invitations.length}장</strong></span><span>공개 중 <strong>{publishedCount}장</strong></span></p>} />
   const qrInvitation = overlay?.action === 'qr' ? overlay.invitation : null
   const qrAddress = useQuery({
     queryKey: ['invitation-qr-address', user?.id, qrInvitation?.id],
@@ -186,16 +192,16 @@ export function InvitationDashboard() {
     }
   }
 
-  return <div ref={dashboardRef} className="dashboard-page page-content">
+  return <div className="dashboard-page page-content">
     {heading}
-    {query.isError ? <div className="empty-state"><h2>청첩장을 불러오지 못했어요</h2><Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button></div> : <>
+    {bodyLoading && <LoadingIndicator className="dashboard-loading" label="청첩장을 불러오고 있어요" />}
+    {query.isError ? <div className="empty-state"><h2>청첩장을 불러오지 못했어요</h2><Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button></div> : query.isSuccess && <div className="dashboard-body" ref={dashboardRef} hidden={bodyLoading}>
       <div className="dashboard-controls">
         <div className="dashboard-filter-scroll" role="group" aria-label="청첩장 상태 필터">{([['all', '전체'], ['DRAFT', '작성 중'], ['PUBLISHED', '공개 중']] as const).map(([value, label]) => <button type="button" key={value} className={'chip ' + (filter === value ? 'active' : '')} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
         <ListSortToggle label={sort === 'latest' ? '최신순' : '제목순'} nextLabel={sort === 'latest' ? '제목순' : '최신순'} onToggle={() => setSort(previous => previous === 'latest' ? 'title' : 'latest')} />
       </div>
-      {query.isPending && <span className="sr-only" role="status">청첩장을 불러오고 있어요</span>}
-      {!query.isPending && (visible.length === 0 ? <div className="empty-state dashboard-empty"><FileHeart size={38} strokeWidth={1} /><h2>{emptyTitleByFilter[filter]}</h2>{invitations.length === 0 && filter === 'all' && <p>홈에서 마음에 드는 디자인을 골라 두 사람만의 이야기를 시작해요.</p>}{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} covers={covers.photos} coversLoading={covers.isLoading} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />)}
-    </>}
+      {visible.length === 0 ? <div className="empty-state dashboard-empty"><CircleAlert aria-hidden="true" /><h2>{emptyTitleByFilter[filter]}</h2>{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} images={images.ready} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />}
+    </div>}
 
     <BottomSheet open={overlayOpen && menuInvitation !== null} onOpenChange={value => { if (!value) dismiss() }} onOpenChangeComplete={value => { if (!value) finishClosing('menu') }} title="청첩장 관리">
       {menuInvitation && <div className="account-menu-list invitation-management-menu" aria-busy={pending || undefined}>

@@ -9,7 +9,7 @@ import { centerHorizontalItem } from '@/lib/horizontal-scroll'
 import { templateListQuery } from '../api'
 import { rememberCatalogPosition, restoreCatalogPosition } from '../navigation'
 import { TemplateCover } from './TemplateCover'
-import { TemplateCatalogSkeleton } from './TemplateCatalogSkeleton'
+import { LoadingIndicator } from '@/components/ui/loading-spinner'
 import '../templates.css'
 
 export function TemplateCatalog() {
@@ -75,7 +75,7 @@ export function TemplateCatalog() {
           <ListSortToggle label={sortLabel} nextLabel={nextSortLabel} onToggle={() => setSort(previous => previous === 'latest' ? 'name' : 'latest')} />
         </div>
 
-        {isPending ? <TemplateCatalogSkeleton /> : isError ? <div className="empty-state"><h3>디자인을 불러오지 못했어요</h3><p>잠시 후 다시 시도해 주세요.</p><Button variant="secondary" onClick={() => void refetch()}>다시 불러오기</Button></div> : visible.length === 0 ? <div className="empty-state"><h3>{style === '전체' ? '선택할 수 있는 디자인이 없어요' : '이 스타일의 디자인을 준비 중이에요'}</h3>{style !== '전체' && <Button variant="secondary" onClick={() => changeFilter('전체')}>전체 디자인 보기</Button>}</div> : <PreviewCardGrid className="template-grid">
+        {isPending ? <LoadingIndicator label="디자인을 불러오고 있어요" /> : isError ? <div className="empty-state"><h3>디자인을 불러오지 못했어요</h3><p>잠시 후 다시 시도해 주세요.</p><Button variant="secondary" onClick={() => void refetch()}>다시 불러오기</Button></div> : visible.length === 0 ? <div className="empty-state"><h3>{style === '전체' ? '선택할 수 있는 디자인이 없어요' : '이 스타일의 디자인을 준비 중이에요'}</h3>{style !== '전체' && <Button variant="secondary" onClick={() => changeFilter('전체')}>전체 디자인 보기</Button>}</div> : <PreviewCardGrid className="template-grid">
           {visible.map((template) => <PreviewCard
             key={template.id}
             className="template-card"

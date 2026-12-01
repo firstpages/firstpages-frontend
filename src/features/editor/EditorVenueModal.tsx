@@ -3,7 +3,7 @@ import { Dialog } from '@base-ui/react/dialog'
 import { Check, MapPin, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Skeleton } from '@/components/ui/skeleton'
+import { LoadingIndicator } from '@/components/ui/loading-spinner'
 import { ScrollFade } from '@/components/ui/scroll-fade'
 import { useOverlayPresentation } from '@/components/ui/use-overlay-presentation'
 import { ScreenHeader } from '@/components/layout/ScreenHeader'
@@ -18,13 +18,6 @@ type Selection = { place: VenuePlace; revision: number }
 
 function validCoordinates(place: VenuePlace) {
   return Number.isFinite(place.lat) && Number.isFinite(place.lng) && Math.abs(place.lat) <= 90 && Math.abs(place.lng) <= 180
-}
-
-function VenueSkeleton() {
-  return <div className="editor-venue-skeleton" aria-hidden="true">{[0, 1, 2].map(index => <div className="editor-venue-skeleton-row" key={index}>
-    <Skeleton sequence={index} className="editor-venue-skeleton-icon" />
-    <div><Skeleton sequence={index} className="editor-venue-skeleton-title" /><Skeleton sequence={index} className="editor-venue-skeleton-address" /></div>
-  </div>)}</div>
 }
 
 export function EditorVenueModal({ containerRef, open, onClose, onSelect }: {
@@ -163,7 +156,7 @@ export function EditorVenueModal({ containerRef, open, onClose, onSelect }: {
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
       <div className="editor-venue-modal-results" aria-busy={phase === 'loading'}>
         {!hasKey ? <div className="editor-venue-modal-empty"><MapPin size={24} aria-hidden="true" /><strong>지도가 아직 연결되지 않았어요</strong><p>지도 연결 후 장소를 검색하고 선택할 수 있어요.</p></div>
-          : phase === 'loading' ? <VenueSkeleton />
+          : phase === 'loading' ? <LoadingIndicator />
             : phase === 'error' ? <div className="editor-venue-modal-empty"><Search size={24} aria-hidden="true" /><strong>장소를 불러오지 못했어요</strong><p>{message}</p></div>
               : phase === 'empty' ? <div className="editor-venue-modal-empty"><Search size={24} aria-hidden="true" /><strong>검색 결과가 없어요</strong><p>다른 예식장 이름이나 주소로 검색해 주세요.</p></div>
                 : phase === 'idle' ? <div className="editor-venue-modal-empty"><Search size={24} aria-hidden="true" /><strong>예식장을 찾아보세요</strong><p>이름이나 주소로 검색한 뒤 지도에서 위치를 확인해 주세요.</p></div>

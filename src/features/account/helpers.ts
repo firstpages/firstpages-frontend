@@ -1,3 +1,17 @@
+import { queryOptions, skipToken } from '@tanstack/react-query'
+import { invitationsApi, type InvitationSummary } from '@/features/invitations/api'
+
+export function invitationCardUpdatedAtOptions(invitation: InvitationSummary | undefined, ownerId: string, listUpdatedAt: number, active: boolean) {
+  const id = invitation?.id
+  return queryOptions({
+    queryKey: ['invitation-card-updated-at', ownerId, id, listUpdatedAt],
+    queryFn: id ? async ({ signal }) => (await invitationsApi.getDetail(id, ownerId, signal)).updatedAt : skipToken,
+    enabled: Boolean(id && active && !invitation?.updatedAt),
+    retry: false,
+    staleTime: Infinity,
+  })
+}
+
 const updatedDateFormat = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
 })

@@ -8,6 +8,8 @@
 .account-prompt :is(h1, h2) { font-size: 23px; font-weight: 700; letter-spacing: -.05em; margin: 12px 0; line-height: 1.5; }
 .account-prompt p { font-size: 14px; color: var(--text-tertiary); margin: 0 0 28px; line-height: 1.9; word-break: keep-all; }
 .account-prompt .button { font-size: 14px; padding-inline: 24px; }
+.dashboard-page:has(> .dashboard-loading, > .dashboard-body:not([hidden]) > .dashboard-empty) { display: flex; flex-direction: column; min-height: 100%; }
+.dashboard-loading { flex: 1; }
 .dashboard-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); margin: 0; color: var(--text-tertiary); font-size: 12px; line-height: var(--page-subtitle-line-height); }
 .dashboard-summary > span { white-space: nowrap; }
 .dashboard-summary strong { color: var(--text-secondary); font-weight: 600; }
@@ -15,9 +17,10 @@
 .dashboard-controls { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); margin-bottom: var(--space-2); }
 .dashboard-controls > .list-sort-toggle { margin-inline-start: auto; }
 .dashboard-filter-scroll { display: flex; min-width: 0; max-width: 100%; gap: var(--space-2); overflow: auto; padding-block: var(--space-1); scrollbar-width: none; }
-.dashboard-empty { min-height: 280px; }
+.dashboard-body:not([hidden]):has(> .dashboard-empty) { display: flex; flex: 1; flex-direction: column; }
+.dashboard-empty { flex: 1; justify-content: center; padding-block: var(--space-6); }
 .dashboard-empty h2 { font-size: 18px; }
-.dashboard-empty p { white-space: pre-line; }
+.dashboard-empty > svg { margin-block-end: var(--space-8); }
 .account-menu-list { display: flex; flex-direction: column; }
 .account-menu-list > button,.account-menu-list > a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 12px; background: none; border: 0; border-radius: var(--radius-icon); color: var(--icon-muted); text-align: left; }
 .account-menu-list > button > span,.account-menu-list > a > span { flex: 1; color: var(--text-secondary); font-size: 15px; }

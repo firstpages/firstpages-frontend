@@ -6,7 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useStudio } from '@/app/store'
 import { Button } from '@/components/ui/button'
 import { BottomAction } from '@/components/ui/bottom-action'
-import { Skeleton } from '@/components/ui/skeleton'
+import { LoadingIndicator } from '@/components/ui/loading-spinner'
 import { ScreenHeader } from '@/components/layout/ScreenHeader'
 import { invitationsApi } from '@/features/invitations/api'
 import { moveInvitationToFront } from '@/features/invitations/list-cache'
@@ -35,9 +35,8 @@ export function TemplateDetail({ templateId }: { templateId: string }) {
     back={{ to: catalogPath, label: '디자인 목록으로 돌아가기' }}
     actions={template?.sample && <Link className="button ghost action-feedback" to={`/templates/${template.id}/sample`}>샘플 보기</Link>}
   />
-  if (isPending) return <div className="template-detail-layout screen-frame">{header}<div className="template-detail page-content content-scroll-region" role="status">
-    <span className="sr-only">디자인을 불러오고 있어요</span>
-    <Skeleton className="detail-cover" />
+  if (isPending) return <div className="template-detail-layout screen-frame">{header}<div className="template-detail page-content content-scroll-region template-detail-loading">
+    <LoadingIndicator label="디자인을 불러오고 있어요" />
   </div></div>
   if (isError || !template) return <div className="template-detail-layout screen-frame">{header}<div className="page-content empty-state content-scroll-region" tabIndex={0}>
     <h1>{isError ? '디자인을 불러오지 못했어요' : '디자인을 찾을 수 없어요'}</h1>

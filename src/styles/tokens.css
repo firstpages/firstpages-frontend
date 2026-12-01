@@ -94,13 +94,6 @@
   --surface: #FFFFFF;
   --surface-secondary: #F2F4F6;
   --surface-weak: #F9FAFB;
-  --skeleton-base: var(--surface-secondary);
-  --skeleton-highlight: var(--surface);
-  --skeleton-duration: 1200ms;
-  --skeleton-stagger: 90ms;
-  --skeleton-easing: cubic-bezier(.4, 0, .6, 1);
-  --skeleton-opacity-min: .3;
-  --skeleton-row-height: 64px;
   --envelope-paper: #FCFBF8;
   --envelope-back: var(--envelope-paper);
   --envelope-fold-base: var(--envelope-paper);
@@ -152,7 +145,7 @@
   --editor-tab-duration: 240ms;
   --loading-spinner-duration: 800ms;
   --button-loading-spinner-duration: 1000ms;
-  --dashboard-loading-spinner-size: 32px;
+  --loading-indicator-size: 32px;
   --editor-save-scrim: color-mix(in srgb, var(--surface) 40%, transparent);
   --editor-tab-easing: cubic-bezier(.22, 1, .36, 1);
   --editor-input-height: var(--text-field-height);

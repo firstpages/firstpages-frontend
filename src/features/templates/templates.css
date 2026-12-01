@@ -39,13 +39,6 @@
 .cover-drawn-heart { position: absolute; width: 29px; top: 58%; color: var(--brand); }
 .template-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
 .template-tags > span { padding: 4px 8px; background: var(--surface-weak); font-size: 12px; color: var(--text-secondary); border-radius: var(--radius-tag); line-height: 1.4; }
-.catalog-skeleton-grid .preview-card-cover::after { content: none; }
-.catalog-skeleton-cover { border-radius: inherit; }
-.catalog-skeleton-title { width: 62%; height: var(--space-4); border-radius: var(--space-1); }
-.catalog-skeleton-subtitle { display: flex; align-items: center; height: 1.6em; }
-.catalog-skeleton-subtitle > .skeleton { width: 86%; height: var(--space-3); border-radius: var(--space-1); }
-.catalog-skeleton-meta > .skeleton { width: 32%; height: calc(1.4em + var(--space-2)); border-radius: var(--radius-tag); font-size: var(--text-field-help-size); }
-.catalog-skeleton-meta > .skeleton + .skeleton { width: 24%; }
 .detail-cover { aspect-ratio: .68; border-radius: var(--radius-section); }
 .detail-cover .cover-eyebrow { font-size: 8px; margin-top: 27px; }.detail-cover .cover-monogram { font-size: 62px; }.detail-cover .cover-monogram span { font-size: 30px; }.detail-cover .cover-bottom { font-size: 13px; bottom: 35px; }.detail-cover .cover-date { font-size: 7px; }.detail-cover .cover-minimal-title { font-size: 9px; }.detail-cover .cover-korean { font-size: 13px; }.detail-cover .cover-handwriting-title { font-size: 40px; }.detail-cover .cover-handwriting-title em { font-size: 50px; }.detail-cover .cover-photo-title { font-size: 38px; left: 6px; }.detail-cover .cover-photo-title em { font-size: 45px; }
 .detail-heading { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-section); }
@@ -65,3 +58,5 @@
 .template-design-cover { display: block; aspect-ratio: .72; }
 .template-cover-canvas { position: absolute; top: 0; left: 0; width: 430px; height: 600px; overflow: hidden; transform-origin: top left; }
 .template-cover-canvas .template-intro { height: 600px !important; min-height: 600px !important; }
+
+.template-detail-loading { display: grid; }

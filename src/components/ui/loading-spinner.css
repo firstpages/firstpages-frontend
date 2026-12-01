@@ -10,3 +10,6 @@
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner { animation: none; }
 }
+
+.loading-indicator { display: grid; place-items: center; min-height: 160px; color: var(--icon-default); }
+.loading-indicator > .loading-spinner { width: var(--loading-indicator-size); height: var(--loading-indicator-size); }
