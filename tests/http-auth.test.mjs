@@ -143,7 +143,7 @@ await test('concurrent expired requests share one token reissue and replay with 
   assert.equal(saves[1].headers.get('X-XSRF-TOKEN'), 'after-reissue')
 })
 
-await test('public reads omit cookies even when the requested URL is same-origin', async () => {
+await test('public reads omit cookies and the Axios User-Agent header', async () => {
   const requests = []
   publicHttp.defaults.env = {
     fetch: async request => {
@@ -156,4 +156,8 @@ await test('public reads omit cookies even when the requested URL is same-origin
   assert.equal(requests.length, 1)
   assert.equal(requests[0].credentials, 'omit')
   assert.equal(requests[0].url, 'http://localhost:8080/api/public/invitations/example')
+  assert.equal(requests[0].headers.has('User-Agent'), false)
+  window.location.origin = 'http://localhost:5173'
+  await publicHttp.get('/templates')
+  assert.equal(requests[1].headers.has('User-Agent'), false)
 })

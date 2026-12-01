@@ -6,7 +6,15 @@ const safeMethods = new Set(['get', 'head', 'options'])
 
 // The browser sends the HttpOnly access/refresh cookies; JavaScript never reads them.
 export const http = axios.create({ baseURL, withCredentials: true, withXSRFToken: false, timeout: 15000 })
-export const publicHttp = axios.create({ baseURL, adapter: 'fetch', withCredentials: false, withXSRFToken: false, timeout: 15000 })
+export const publicHttp = axios.create({
+  baseURL,
+  adapter: 'fetch',
+  withCredentials: false,
+  withXSRFToken: false,
+  // Prevent the adapter from adding a User-Agent header that can trigger CORS preflight.
+  headers: { 'User-Agent': false },
+  timeout: 15000,
+})
 
 function browserOrigin() {
   return typeof window !== 'undefined' && window.location ? window.location.origin : 'http://localhost'
