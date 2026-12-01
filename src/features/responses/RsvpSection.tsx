@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useStudio } from '@/app/store'
-import { ModalPopup } from '@/components/ui/modal-popup'
+import { GuestResponseScreen } from './GuestResponseScreen'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
 import type { InvitationContent } from '@/features/invitations/types'
@@ -67,8 +67,7 @@ export function RsvpSection({ content, mode, publicId }: {
     <p className="inv-eyebrow">함께하는 기쁨</p>
     <h2>{content.rsvp.title.trim() || '참석 여부를 알려주세요'}</h2>
     <p className="inv-prose">{content.rsvp.description.trim() || '소중한 발걸음을 기다려요.'}</p>
-    <Button className="guest-response-launcher" type="button" onClick={() => setOpen(true)}>참석 여부 알려주기</Button>
-    <ModalPopup className="guest-response-modal rsvp-submit-modal" open={open} showCloseButton={!isPublic}
+    <GuestResponseScreen open={open} pending={pending}
       onOpenChange={value => { if (!submitting.current) setOpen(value) }}
       onOpenChangeComplete={value => {
         if (value || !submitted.current) return
@@ -78,12 +77,9 @@ export function RsvpSection({ content, mode, publicId }: {
         setOptions(initialOptions)
         setAttempted(false)
       }}
-      title="참석 여부 알려주기" footer={isPublic
-        ? <>
-          <Button type="button" variant="secondary" disabled={pending} onClick={() => { if (!submitting.current) setOpen(false) }}>취소</Button>
-          <Button type="submit" form={formId} size="lg" loadingLabel={pending ? '제출 중' : undefined}>제출하기</Button>
-        </>
-        : <Button type="button" size="lg" onClick={() => setOpen(false)}>확인했어요</Button>}>
+      title="참석 여부 알려주기" action={isPublic
+        ? <Button type="submit" form={formId} variant="ghost" loadingLabel={pending ? '제출 중' : undefined}>제출하기</Button>
+        : undefined}>
       <form id={formId} className="guest-response-form" onSubmit={submit}>
         <TextField label="이름" value={name} onChange={setName} maxLength={20} required disabled={pending} error={attempted ? nameError : undefined} placeholder="성함을 입력해 주세요" />
         <div className="rsvp-phone-field">
@@ -94,6 +90,6 @@ export function RsvpSection({ content, mode, publicId }: {
         <RsvpOptions value={options} onChange={setOptions} disabled={pending} />
         {failure && <p className="guest-response-error" role="alert">{failure}</p>}
       </form>
-    </ModalPopup>
+    </GuestResponseScreen>
   </section>
 }

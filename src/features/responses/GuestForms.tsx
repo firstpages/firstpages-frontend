@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useStudio } from '@/app/store'
-import { ModalPopup } from '@/components/ui/modal-popup'
+import { GuestResponseScreen } from './GuestResponseScreen'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
 import { InvitationPhoto } from '@/features/invitation/InvitationPhoto'
@@ -53,24 +53,20 @@ export function GuestbookSection({ mode, photo, publicId }: { mode: PreviewMode 
     <p className="inv-eyebrow">따뜻한 마음을 담아</p><h2>축하의 한마디</h2>
     <p className="inv-prose">두 사람의 시작에 축하를 남겨주세요.</p>
     {(photo || !isPublic) && <div className="guestbook-photo"><InvitationPhoto photo={photo} alt="축하의 마음을 함께 나누는 두 사람의 사진" loading="lazy" placeholder={isPublic ? undefined : 'guestbook'} /></div>}
-    <button className="button primary guest-response-launcher" type="button" onClick={() => setOpen(true)}>축하 메시지 남기기</button>
-    <ModalPopup className="guest-response-modal guestbook-submit-modal" open={open} showCloseButton={!isPublic} onOpenChange={value => { if (!submitting.current) setOpen(value) }} onOpenChangeComplete={value => {
+    <GuestResponseScreen open={open} pending={pending} onOpenChange={value => { if (!submitting.current) setOpen(value) }} onOpenChangeComplete={value => {
       if (!value && submitted.current) {
         submitted.current = false
         setName('')
         setMessage('')
         setAttempted(false)
       }
-    }} title="축하 메시지 남기기" description="남겨주신 메시지는 신랑·신부만 볼 수 있어요." footer={isPublic
-      ? <>
-        <Button type="button" variant="secondary" disabled={pending} onClick={() => { if (!submitting.current) setOpen(false) }}>취소</Button>
-        <Button type="submit" form={formId} size="lg" loadingLabel={pending ? '제출 중' : undefined}>제출하기</Button>
-      </>
-      : <Button type="button" size="lg" onClick={() => setOpen(false)}>확인했어요</Button>}>
+    }} title="축하 메시지 남기기" description="남겨주신 메시지는 신랑·신부만 볼 수 있어요." action={isPublic
+      ? <Button type="submit" form={formId} variant="ghost" loadingLabel={pending ? '제출 중' : undefined}>제출하기</Button>
+      : undefined}>
       <form id={formId} className="guest-response-form" onSubmit={submit}>
         <TextField label="이름" value={name} onChange={setName} required disabled={pending} error={attempted ? nameError : undefined} maxLength={guestbookLimits.name} placeholder="성함을 입력해 주세요" />
         <TextField label="축하 메시지" value={message} onChange={setMessage} required disabled={pending} error={attempted ? messageError : undefined} multiline maxLength={guestbookLimits.message} placeholder="두 사람에게 따뜻한 마음을 전해 주세요" />
       </form>
-    </ModalPopup>
+    </GuestResponseScreen>
   </section>
 }
