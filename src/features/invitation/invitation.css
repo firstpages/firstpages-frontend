@@ -139,7 +139,7 @@
 /* Every template uses its paper palette without recoloring the editor UI. */
 .invitation-renderer { color: var(--inv-text); background: var(--inv-bg); }
 .invitation-renderer .inv-section h2, .invitation-renderer .inv-footer > strong { color: var(--inv-text); }
-.invitation-renderer :is(.inv-cover-subtitle, .inv-family-lines small, .inv-hall, .inv-address-line p, .inv-transport p, .inv-small, .inv-guestbook .inv-prose, .inv-account small, .inv-share-button, .inv-brand) { color: var(--inv-muted); }
+.invitation-renderer :is(.inv-cover-subtitle, .inv-family-lines small, .inv-hall, .inv-address-line p, .inv-transport p, .inv-small, .inv-guestbook .inv-prose, .inv-share-button, .inv-brand) { color: var(--inv-muted); }
 .invitation-renderer :is(.inv-greeting, .inv-calendar-section, .inv-interview) { background: var(--inv-surface); }
 .invitation-renderer .inv-calendar, .invitation-renderer .inv-interview-item, .invitation-renderer .inv-map-links { border-color: var(--inv-line); }
 .invitation-renderer .inv-map-links a { color: var(--inv-text); }

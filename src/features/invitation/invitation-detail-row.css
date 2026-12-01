@@ -1,0 +1,14 @@
+.inv-detail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block: var(--space-3);
+  text-align: start;
+}
+
+.inv-detail-row + .inv-detail-row { border-top: 1px solid var(--inv-line); }
+.inv-detail-row-copy { display: grid; flex: 1; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
+.inv-detail-row-title { color: var(--inv-muted); font-size: var(--inv-detail-size); line-height: 1.5; }
+.inv-detail-row-subtitle { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); color: var(--inv-text); font-size: 14px; line-height: 1.5; }
+.inv-detail-row-number { font-variant-numeric: tabular-nums; }
