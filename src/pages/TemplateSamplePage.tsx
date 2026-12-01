@@ -14,7 +14,7 @@ export default function TemplateSamplePage() {
   const { template, isPending, isError, retry } = useTemplateDetail(id)
   useInvitationPageBackground(template?.background)
   if (isPending) return <LoadingPage />
-  if (isError || !template?.sample) return <div className="page-content empty-state">
+  if (isError || !template?.sample) return <div className="mobile-wrapper page-content empty-state">
     <h1>{isError ? '샘플을 불러오지 못했어요' : '샘플을 찾을 수 없어요'}</h1>
     {isError && <Button variant="secondary" onClick={() => void retry()}>다시 불러오기</Button>}
     <Link className="button secondary" to="/templates">디자인 둘러보기</Link>

@@ -79,6 +79,23 @@ button, a, input, textarea { transition: color var(--duration-base), background-
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .empty-state { padding: 60px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .page-content.empty-state { padding-inline-end: max(0px, calc(var(--page-padding) - var(--scrollbar-gutter-width))); }
+.empty-state { justify-content: center; }
+.mobile-wrapper.empty-state { min-height: 100dvh; }
+.empty-state.content-scroll-region { justify-content: safe center; }
+:is(.dashboard-page, .catalog-page, .management-page):has(.empty-state, .illustrated-empty-state) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+:is(.catalog-designs, .response-sections, .response-results):has(.empty-state, .illustrated-empty-state) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+:is(.dashboard-page, .catalog-designs, .management-page, .response-results) > :is(.empty-state, .illustrated-empty-state) {
+  flex: 1;
+  justify-content: center;
+}
 .empty-state > svg { color: var(--icon-muted); width: 40px; height: 40px; stroke-width: 1.25; }
 .empty-state p { color: var(--text-tertiary); line-height: 1.7; font-size: 14px; }
 .empty-state .button { margin-top: 8px; }

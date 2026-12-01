@@ -35,3 +35,5 @@
 .editor-venue-modal-footer { position: relative; flex-shrink: 0; padding: var(--space-4) var(--page-padding) calc(var(--space-4) + env(safe-area-inset-bottom)); }
 .editor-venue-modal-confirm { width: 100%; }
 @media (max-height: 480px) { .editor-venue-modal-search { padding-block: var(--space-3); }.editor-venue-modal-footer { padding-top: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); } }
+
+.editor-venue-modal-results:has(> .editor-venue-modal-empty) { display: grid; min-height: 100%; }
