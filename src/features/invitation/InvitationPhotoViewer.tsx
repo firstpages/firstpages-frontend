@@ -2,8 +2,10 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Poin
 import { Dialog } from '@base-ui/react/dialog'
 import { ChevronLeft, ChevronRight, ImageOff, Minus, Plus, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { LoadingIndicator } from '@/components/ui/loading-spinner'
 import { useOverlayPresentation } from '@/components/ui/use-overlay-presentation'
 import type { Photo } from '@/features/invitations/types'
+import { sampleImageSources } from '@/features/templates/sample-image-sources'
 import { clampPhotoView, fitViewerPhoto, MAX_VIEWER_ZOOM, originalPhotoView, zoomPhotoView, type PhotoView, type ViewerPoint, type ViewerSize } from './photo-viewer-geometry'
 import './invitation-photo-viewer.css'
 
@@ -43,6 +45,18 @@ function PhotoViewerContent({ photos, initialId, onClose }: { photos: Photo[]; i
   const found = photos.findIndex(photo => photo.id === selection.id)
   const index = found >= 0 ? found : Math.max(0, Math.min(selection.index, photos.length - 1))
   const photo = photos[index]
+  const previousUrl = photos[index - 1]?.url
+  const nextUrl = photos[index + 1]?.url
+  useEffect(() => {
+    for (const url of [previousUrl, nextUrl]) {
+      const sources = sampleImageSources(url)
+      if (!sources) continue
+      const image = new Image()
+      image.fetchPriority = 'low'
+      image.sizes = sources.sizes
+      image.srcset = sources.srcSet
+    }
+  }, [previousUrl, nextUrl])
   useLayoutEffect(() => {
     if (!pendingFocus.current) return
     const label = pendingFocus.current
@@ -63,8 +77,6 @@ function PhotoViewerContent({ photos, initialId, onClose }: { photos: Photo[]; i
     if (target !== null) { event.preventDefault(); move(target) }
   }}>
     <header className="photo-viewer-header">
-      <span className="photo-viewer-title">우리의 순간들</span>
-      <span className="photo-viewer-position" role="status" aria-label={`${photos.length}장 중 ${index + 1}번째 사진`}>{index + 1} / {photos.length}</span>
       <Button variant="ghost" size="icon" aria-label="사진 보기 닫기" onClick={onClose}><X /></Button>
     </header>
     {photo && <PhotoViewerCanvas key={`${photo.id}:${photo.url}`} photo={photo} index={index} count={photos.length} onMove={move} />}
@@ -83,6 +95,7 @@ function PhotoViewerCanvas({ photo, index, count, onMove }: { photo: Photo; inde
   const [frame, setFrame] = useState<ViewerSize>({ width: 0, height: 0 })
   const [image, setImage] = useState<ViewerSize>({ width: 0, height: 0 })
   const [failed, setFailed] = useState(false)
+  const [useOriginal, setUseOriginal] = useState(false)
   const [view, setView] = useState<PhotoView>(originalPhotoView)
   const currentView = useRef(view)
   const pointers = useRef(new Map<number, ViewerPoint>())
@@ -91,6 +104,7 @@ function PhotoViewerCanvas({ photo, index, count, onMove }: { photo: Photo; inde
   const lastTouch = useRef(-Infinity)
   const helpId = useId()
   const fit = fitViewerPhoto(image, frame)
+  const imageSources = useOriginal ? undefined : sampleImageSources(photo.url)
 
   function update(next: PhotoView) {
     const bounded = clampPhotoView(next, imageSize.current, frameSize.current)
@@ -196,21 +210,31 @@ function PhotoViewerCanvas({ photo, index, count, onMove }: { photo: Photo; inde
       onDoubleClick={event => { if (!failed && image.width && performance.now() - lastTouch.current > 500) zoom(currentView.current.scale > 1 ? 1 : 2, point(event.clientX, event.clientY)) }}
       onDragStart={event => event.preventDefault()}>
       {failed || !photo.url ? <div className="photo-viewer-error" role="status"><ImageOff size={32} /><p>사진을 불러오지 못했어요.</p></div> : <>
-        {!image.width && <span className="photo-viewer-loading" role="status">사진을 불러오는 중이에요.</span>}
-        <img src={photo.url} alt={`두 사람의 웨딩 사진 ${index + 1}`} draggable={false} onLoad={event => {
+        {!image.width && <LoadingIndicator className="photo-viewer-loading" label="사진을 불러오고 있어요" />}
+        <img {...imageSources} src={photo.url} alt={`두 사람의 웨딩 사진 ${index + 1}`} draggable={false} onLoad={event => {
           const size = { width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }
           imageSize.current = size
           setImage(size)
-        }} onError={() => setFailed(true)} style={{ width: fit.width || undefined, height: fit.height || undefined, visibility: image.width ? 'visible' : 'hidden', transform: `translate(-50%, -50%) translate(${view.x}px, ${view.y}px) scale(${view.scale})` }} />
+        }} onError={() => {
+          if (imageSources) setUseOriginal(true)
+          else setFailed(true)
+        }} style={{ width: fit.width || undefined, height: fit.height || undefined, visibility: image.width ? 'visible' : 'hidden', transform: `translate(-50%, -50%) translate(${view.x}px, ${view.y}px) scale(${view.scale})` }} />
       </>}
     </div>
-    {count > 1 && <nav className="photo-viewer-navigation" aria-label="사진 이동"><Button variant="ghost" size="icon" aria-label="이전 사진" disabled={index === 0} onClick={() => onMove(index - 1)}><ChevronLeft /></Button><Button variant="ghost" size="icon" aria-label="다음 사진" disabled={index === count - 1} onClick={() => onMove(index + 1)}><ChevronRight /></Button></nav>}
+    <div className="photo-viewer-dots" aria-hidden="true">{Array.from({ length: count }, (_, item) =>
+      <span key={item} data-current={item === index ? '' : undefined} />,
+    )}</div>
     <footer className="photo-viewer-toolbar">
-      <Button variant="ghost" size="icon" aria-label="사진 축소" disabled={failed || !image.width || view.scale <= 1} onClick={() => zoom(view.scale / 1.5)}><Minus /></Button>
-      <span className="photo-viewer-scale" aria-label={`확대 비율 ${Math.round(view.scale * 100)}퍼센트`}>{Math.round(view.scale * 100)}%</span>
-      <Button variant="ghost" size="icon" aria-label="사진 확대" disabled={failed || !image.width || view.scale >= MAX_VIEWER_ZOOM} onClick={() => zoom(view.scale * 1.5)}><Plus /></Button>
-      <Button variant="ghost" size="icon" aria-label="원래 크기로" disabled={failed || view.scale === 1} onClick={() => update(originalPhotoView)}><RotateCcw /></Button>
+      {count > 1 && <Button className="photo-viewer-previous" variant="ghost" size="icon" aria-label="이전 사진" disabled={index === 0} onClick={() => onMove(index - 1)}><ChevronLeft /></Button>}
+      <div className="photo-viewer-zoom">
+        <Button variant="ghost" size="icon" aria-label="사진 축소" disabled={failed || !image.width || view.scale <= 1} onClick={() => zoom(view.scale / 1.5)}><Minus /></Button>
+        <span className="photo-viewer-scale" aria-label={`확대 비율 ${Math.round(view.scale * 100)}퍼센트`}>{Math.round(view.scale * 100)}%</span>
+        <Button variant="ghost" size="icon" aria-label="사진 확대" disabled={failed || !image.width || view.scale >= MAX_VIEWER_ZOOM} onClick={() => zoom(view.scale * 1.5)}><Plus /></Button>
+        <Button variant="ghost" size="icon" aria-label="원래 크기로" disabled={failed || view.scale === 1} onClick={() => update(originalPhotoView)}><RotateCcw /></Button>
+      </div>
+      {count > 1 && <Button className="photo-viewer-next" variant="ghost" size="icon" aria-label="다음 사진" disabled={index === count - 1} onClick={() => onMove(index + 1)}><ChevronRight /></Button>}
       <p id={helpId} className="sr-only">기본 크기에서 좌우로 밀면 사진이 바뀌어요. 확대 후에는 드래그로 사진을 이동할 수 있어요.</p>
     </footer>
+    <span className="sr-only" role="status">{count}장 중 {index + 1}번째 사진</span>
   </>
 }
