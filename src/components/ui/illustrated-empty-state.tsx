@@ -6,14 +6,18 @@ interface IllustratedEmptyStateProps {
   imageAlt?: string
   art?: ReactNode
   title: string
-  description: string
+  description?: string
+  headingLevel?: 2 | 3
+  action?: ReactNode
   className?: string
 }
 
-export function IllustratedEmptyState({ image, imageAlt, art, title, description, className = '' }: IllustratedEmptyStateProps) {
+export function IllustratedEmptyState({ image, imageAlt, art, title, description, headingLevel = 3, action, className = '' }: IllustratedEmptyStateProps) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   return <div className={`illustrated-empty-state ${className}`}>
     {art ?? (image && <img src={image} width={1254} height={1254} alt={imageAlt ?? ''} loading="lazy" />)}
-    <h3>{title}</h3>
-    <p>{description}</p>
+    <Heading>{title}</Heading>
+    {description && <p>{description}</p>}
+    {action}
   </div>
 }

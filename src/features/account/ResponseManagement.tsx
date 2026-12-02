@@ -164,7 +164,7 @@ function OwnerResponses({ ownerId, invitationId, responseId, listPath }: { owner
                     <ChevronRight aria-hidden="true" />
                   </Link>
                 </li>)}
-              </ol> : <IllustratedEmptyState className="rsvp-empty" art={<Clipboard aria-hidden="true" size={40} strokeWidth={1.6} />} title={filters.find(item => item.key === filter)!.empty} description="하객이 제출한 참석 응답을 여기서 확인할 수 있어요." />}
+              </ol> : <IllustratedEmptyState className="rsvp-empty" art={<Clipboard aria-hidden="true" />} title={filters.find(item => item.key === filter)!.empty} description="하객이 제출한 참석 응답을 여기서 확인할 수 있어요." />}
             </div>
           </div>}
       </div>

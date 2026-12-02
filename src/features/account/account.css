@@ -19,8 +19,6 @@
 .dashboard-filter-scroll { display: flex; min-width: 0; max-width: 100%; gap: var(--space-2); overflow: auto; padding-block: var(--space-1); scrollbar-width: none; }
 .dashboard-body:not([hidden]):has(> .dashboard-empty) { display: flex; flex: 1; flex-direction: column; }
 .dashboard-empty { flex: 1; justify-content: center; padding-block: var(--space-6); }
-.dashboard-empty h2 { font-size: 18px; }
-.dashboard-empty > svg { margin-block-end: var(--space-8); }
 .account-menu-list { display: flex; flex-direction: column; }
 .account-menu-list > button,.account-menu-list > a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 12px; background: none; border: 0; border-radius: var(--radius-icon); color: var(--icon-muted); text-align: left; }
 .account-menu-list > button > span,.account-menu-list > a > span { flex: 1; color: var(--text-secondary); font-size: 15px; }
@@ -30,6 +28,7 @@
 .account-menu-list.invitation-management-menu { gap: var(--space-1); }
 .account-menu-list.invitation-management-menu > :is(a, button).action-feedback { display: flex; gap: var(--space-3); min-height: var(--control-height-large); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background-color: var(--surface); }
 .account-menu-list.invitation-management-menu > button.account-menu-danger { background-color: transparent; }
+.invitation-management-menu > button:disabled { opacity: 1; }
 .account-confirm-actions { display: flex; gap: 8px; }
 .account-confirm-actions > .button { flex: 1; min-width: 0; font-size: 14px; padding-inline: 8px; }
 .dashboard-share-modal .modal-popup-title { padding-inline-end: var(--icon-button-size); }

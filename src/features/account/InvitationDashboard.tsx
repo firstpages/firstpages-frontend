@@ -1,4 +1,4 @@
-import { Check, ChevronRight, CircleAlert, ExternalLink, Eye, EyeOff, Link as LinkIcon, MessageCircle, MessageSquare, Pencil, Trash2, Users, X } from 'lucide-react'
+import { Check, ChevronRight, CircleAlert, ExternalLink, Eye, EyeOff, Link as LinkIcon, MessageCircle, MessageSquare, Trash2, Users, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -6,6 +6,7 @@ import { useStudio } from '@/app/store'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { ModalPopup } from '@/components/ui/modal-popup'
 import { Button } from '@/components/ui/button'
+import { IllustratedEmptyState } from '@/components/ui/illustrated-empty-state'
 import { LoadingIndicator, LoadingSpinner } from '@/components/ui/loading-spinner'
 import { ListSortToggle } from '@/components/ui/list-sort-toggle'
 import { PageHeading } from '@/components/layout/PageHeading'
@@ -24,7 +25,7 @@ import './account.css'
 type Overlay = { action: 'menu' | 'delete' | 'qr'; invitation: InvitationSummary } | { action: 'share'; url: string }
 
 const emptyTitleByFilter = {
-  all: '아직 만든 청첩장이 없어요',
+  all: '아직 생성한 청첩장이 없어요',
   DRAFT: '작성 중인 청첩장이 없어요',
   PUBLISHED: '현재 공개 중인 청첩장이 없어요',
 }
@@ -195,17 +196,23 @@ export function InvitationDashboard() {
   return <div className="dashboard-page page-content">
     {heading}
     {bodyLoading && <LoadingIndicator className="dashboard-loading" label="청첩장을 불러오고 있어요" />}
-    {query.isError ? <div className="empty-state dashboard-empty"><CircleAlert aria-hidden="true" /><h2>청첩장을 불러오지 못했어요</h2><Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button></div> : query.isSuccess && <div className="dashboard-body" ref={dashboardRef} hidden={bodyLoading}>
+    {query.isError ? <IllustratedEmptyState className="dashboard-empty" headingLevel={2} art={<CircleAlert aria-hidden="true" />} title="청첩장을 불러오지 못했어요" action={<Button variant="secondary" onClick={() => void query.refetch()}>다시 시도</Button>} /> : query.isSuccess && <div className="dashboard-body" ref={dashboardRef} hidden={bodyLoading}>
       {invitations.length > 0 && <div className="dashboard-controls">
         <div className="dashboard-filter-scroll" role="group" aria-label="청첩장 상태 필터">{([['all', '전체'], ['DRAFT', '작성 중'], ['PUBLISHED', '공개 중']] as const).map(([value, label]) => <button type="button" key={value} className={'chip ' + (filter === value ? 'active' : '')} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
         <ListSortToggle label={sort === 'latest' ? '최신순' : '제목순'} nextLabel={sort === 'latest' ? '제목순' : '최신순'} onToggle={() => setSort(previous => previous === 'latest' ? 'title' : 'latest')} />
       </div>}
-      {visible.length === 0 ? <div className="empty-state dashboard-empty"><CircleAlert aria-hidden="true" /><h2>{emptyTitleByFilter[filter]}</h2>{invitations.length > 0 && <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button>}</div> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} images={images.ready} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />}
+      {visible.length === 0 ? <IllustratedEmptyState
+        className="dashboard-empty"
+        headingLevel={2}
+        art={<CircleAlert aria-hidden="true" />}
+        title={emptyTitleByFilter[filter]}
+        description={filter === 'all' ? '마음에 드는 디자인을 골라 청첩장을 만들어 보세요' : undefined}
+        action={invitations.length > 0 ? <Button variant="secondary" onClick={() => setFilter('all')}>전체 청첩장 보기</Button> : undefined}
+      /> : <InvitationCarousel key={`${filter}:${sort}`} invitations={visible} ownerId={user.id} listUpdatedAt={query.dataUpdatedAt} images={images.ready} onQr={invitation => openInvitationOverlay('qr', invitation)} onMenu={invitation => openInvitationOverlay('menu', invitation)} />}
     </div>}
 
     <BottomSheet open={overlayOpen && menuInvitation !== null} onOpenChange={value => { if (!value) dismiss() }} onOpenChangeComplete={value => { if (!value) finishClosing('menu') }} title="청첩장 관리">
       {menuInvitation && <div className="account-menu-list invitation-management-menu" aria-busy={pending || undefined}>
-        <Link className="action-feedback" to={`/editor/${encodeURIComponent(menuInvitation.id)}`} onClick={event => { if (working.current) event.preventDefault() }} aria-disabled={pending || undefined} tabIndex={pending ? -1 : undefined}><Pencil size={19} /><span>이어서 편집하기</span><ChevronRight size={17} /></Link>
         <Link className="action-feedback" to={`/invitations/${encodeURIComponent(menuInvitation.id)}/responses`} onClick={event => { if (working.current) event.preventDefault() }} aria-disabled={pending || undefined} tabIndex={pending ? -1 : undefined}><Users size={19} /><span>참석 응답 관리</span><ChevronRight size={17} /></Link>
         <Link className="action-feedback" to={`/invitations/${encodeURIComponent(menuInvitation.id)}/guestbook`} onClick={event => { if (working.current) event.preventDefault() }} aria-disabled={pending || undefined} tabIndex={pending ? -1 : undefined}><MessageSquare size={19} /><span>방명록 관리</span><ChevronRight size={17} /></Link>
         {menuInvitation.status === 'PUBLISHED' && <>

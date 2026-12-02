@@ -15,7 +15,7 @@ export function GuestbookList({ entries, onDelete }: { entries: GuestbookEntry[]
 export function GuestbookEmpty() {
   return <IllustratedEmptyState
     className="guestbook-empty"
-    art={<Inbox aria-hidden="true" size={40} strokeWidth={1.6} />}
+    art={<Inbox aria-hidden="true" />}
     title="아직 도착한 축하 메시지가 없어요"
     description="하객이 남긴 축하 메시지는 여기에 표시돼요."
   />

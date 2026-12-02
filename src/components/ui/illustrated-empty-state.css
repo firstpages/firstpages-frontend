@@ -1,4 +1,10 @@
 .illustrated-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-6) 0; text-align: center; font-family: var(--font-ui); }
 .illustrated-empty-state > img { width: min(100%, 220px); height: auto; margin-bottom: var(--space-2); }
-.illustrated-empty-state > h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.illustrated-empty-state > :is(h2, h3) { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 .illustrated-empty-state > p { margin: 0; color: var(--text-tertiary); font-size: 14px; line-height: 1.8; white-space: pre-line; }
+
+.illustrated-empty-state:has(> svg) { gap: var(--space-4); padding-inline: var(--page-padding); }
+.illustrated-empty-state > svg { flex: none; width: 40px; height: 40px; margin-block-end: var(--space-6); color: var(--icon-muted); stroke-width: 1.25; }
+.illustrated-empty-state:has(> svg) > p { font-size: 13px; line-height: 1.7; }
+.illustrated-empty-state > .button { margin-block-start: var(--space-2); }
+.illustrated-empty-state:has(> svg) > :is(h2, h3) { font-weight: 700; line-height: 1.4; letter-spacing: -.035em; }

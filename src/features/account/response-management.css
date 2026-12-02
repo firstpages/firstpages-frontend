@@ -25,7 +25,6 @@
 .management-page .response-row p { font-size: 13px; }
 .management-page .response-row:last-child { border-bottom: 0; }
 .guestbook-management-page .guestbook-messages { margin-top: var(--space-4); }
-.management-page :is(.guestbook-empty, .rsvp-empty) > svg { color: var(--icon-muted); }
 .guestbook-management-page .management-heading h1 { font-size: 24px; }
 
 .response-editor.stack { gap: calc(var(--space-section) + var(--space-1)); }
