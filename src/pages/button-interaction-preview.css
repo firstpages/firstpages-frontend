@@ -1,0 +1,65 @@
+.button-interaction-preview {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--page-padding);
+}
+
+.button-interaction-preview > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.button-interaction-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.button-interaction-preview .press-demo-button {
+  transition: none;
+  --control-hover-tint: transparent;
+  --control-pressed-tint: transparent;
+  --preview-surface: oklch(0.620 0.191 258);
+  --preview-hover: color-mix(in srgb, var(--preview-surface), var(--text) 5%);
+  --preview-pressed: color-mix(in srgb, var(--preview-surface), var(--text) 15%);
+
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  touch-action: manipulation;
+}
+
+.button-interaction-preview .press-demo-button.secondary {
+  --preview-surface: var(--surface-secondary);
+}
+
+.press-demo-surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background-color: var(--preview-surface);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .press-demo-button:hover > .press-demo-surface {
+    background-color: var(--preview-hover);
+  }
+}
+
+.press-demo-button[data-pressed] > .press-demo-surface {
+  background-color: var(--preview-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-demo-surface {
+    transform: none !important;
+  }
+}
+
+.button-interaction-result {
+  min-height: var(--space-6);
+}

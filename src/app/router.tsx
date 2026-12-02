@@ -53,6 +53,7 @@ function shouldRevalidateSession({ currentUrl, nextUrl, formMethod, defaultShoul
 export const router = createBrowserRouter([
   ...(import.meta.env.DEV ? [
     { path: '/dev/loading', Component: LoadingPage },
+    { path: '/dev/button-interaction', lazy: async () => ({ Component: (await import('@/pages/ButtonInteractionPreviewPage')).default }) },
     { path: '/dev/create-invitation-button', lazy: async () => ({ Component: (await import('@/pages/CreateInvitationButtonPreviewPage')).default }) },
   ] : []),
   { element: <AppLayout />, loader: restoreSession, shouldRevalidate: shouldRevalidateSession, hydrateFallbackElement: <LoadingPage />, errorElement: <RouteError />, children: [
