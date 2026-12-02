@@ -70,18 +70,19 @@ export function RsvpSection({ content, mode, publicId }: {
     <GuestResponseScreen open={open} pending={pending}
       onOpenChange={value => { if (!submitting.current) setOpen(value) }}
       onOpenChangeComplete={value => {
-        if (value || !submitted.current) return
+        if (value) return
         submitted.current = false
         setName('')
         setPhone('')
         setOptions(initialOptions)
+        setFailure('')
         setAttempted(false)
       }}
       title="참석 여부" triggerLabel="참석 여부 알려주기" action={isPublic
         ? <Button type="submit" form={formId} variant="ghost" className="action-feedback" loadingLabel={pending ? '제출 중' : undefined}>제출</Button>
         : undefined}>
       <form id={formId} className="guest-response-form" onSubmit={submit}>
-        <TextField label="이름" value={name} onChange={setName} maxLength={20} required disabled={pending} error={attempted ? nameError : undefined} placeholder="성함을 입력해 주세요" />
+        <TextField label="이름" value={name} onChange={setName} maxLength={20} required disabled={pending} error={attempted ? nameError : undefined} placeholder="이름을 입력해 주세요" />
         <div className="rsvp-phone-field">
           <TextField label="전화번호 뒤 4자리" value={phone} onChange={setPhone} inputMode="numeric" placeholder="1234" maxLength={4} showCount={false}
             required disabled={pending} aria-describedby={`${formId}-phone-note`} error={attempted ? phoneError : undefined} />

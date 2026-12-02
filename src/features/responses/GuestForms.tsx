@@ -54,7 +54,7 @@ export function GuestbookSection({ mode, photo, publicId }: { mode: PreviewMode 
     <p className="inv-prose">두 사람의 시작에 축하를 남겨주세요.</p>
     {(photo || !isPublic) && <div className="guestbook-photo"><InvitationPhoto photo={photo} alt="축하의 마음을 함께 나누는 두 사람의 사진" loading="lazy" placeholder={isPublic ? undefined : 'guestbook'} /></div>}
     <GuestResponseScreen open={open} pending={pending} onOpenChange={value => { if (!submitting.current) setOpen(value) }} onOpenChangeComplete={value => {
-      if (!value && submitted.current) {
+      if (!value) {
         submitted.current = false
         setName('')
         setMessage('')
@@ -64,7 +64,7 @@ export function GuestbookSection({ mode, photo, publicId }: { mode: PreviewMode 
       ? <Button type="submit" form={formId} variant="ghost" className="action-feedback" loadingLabel={pending ? '제출 중' : undefined}>제출</Button>
       : undefined}>
       <form id={formId} className="guest-response-form" onSubmit={submit}>
-        <TextField label="이름" value={name} onChange={setName} required disabled={pending} error={attempted ? nameError : undefined} maxLength={guestbookLimits.name} placeholder="성함을 입력해 주세요" />
+        <TextField label="이름" value={name} onChange={setName} required disabled={pending} error={attempted ? nameError : undefined} maxLength={guestbookLimits.name} placeholder="이름을 입력해 주세요" />
         <TextField label="축하 메시지" value={message} onChange={setMessage} required disabled={pending} error={attempted ? messageError : undefined} multiline maxLength={guestbookLimits.message} placeholder="두 사람에게 따뜻한 마음을 전해 주세요" />
       </form>
     </GuestResponseScreen>
