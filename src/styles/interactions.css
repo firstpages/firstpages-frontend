@@ -35,6 +35,12 @@
   }
 }
 
-:is(.button:not(.ghost):not(.link), .chip, .action-feedback):not(.icon-button):not(:disabled):not([aria-disabled=true]):not([data-disabled]):active {
+:is(.button:not(.ghost):not(.link), .chip, .action-feedback):not(.icon-button):not(:disabled):not([aria-disabled=true]):not([data-disabled]):is(:active, [data-button-pressed]) {
   --control-state-tint: var(--control-pressed-tint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:where(:not(:disabled, [aria-disabled=true], [data-disabled])) {
+    scale: var(--button-press-scale, none);
+  }
 }
