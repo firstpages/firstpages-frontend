@@ -1,8 +1,17 @@
 {
   "rewrites": [
     {
+      "source": "/i/:publicId",
+      "destination": "/api/invitation-share?publicId=:publicId"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/invitation-share.mjs": {
+      "includeFiles": "dist/index.html"
+    }
+  }
 }
