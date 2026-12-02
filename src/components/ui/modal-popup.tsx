@@ -14,11 +14,12 @@ interface ModalPopupProps {
   children?: ReactNode
   footer?: ReactNode
   className?: string
+  hideTitle?: boolean
   showCloseButton?: boolean
 }
 
 /** Decisions and actionable content that need explicit attention in the center of the screen. */
-export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, description, children, footer, className = '', showCloseButton = false }: ModalPopupProps) {
+export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, description, children, footer, className = '', hideTitle = false, showCloseButton = false }: ModalPopupProps) {
   const launcher = useRef<HTMLElement | null>(null)
   const popup = useRef<HTMLDivElement | null>(null)
   const body = useRef<HTMLDivElement | null>(null)
@@ -45,7 +46,7 @@ export function ModalPopup({ open, onOpenChange, onOpenChangeComplete, title, de
       }}>
         <header className="modal-popup-header">
           <div className={showCloseButton ? 'modal-popup-title-row' : undefined}>
-            <DialogPrimitive.Title className="modal-popup-title">{presentation.title}</DialogPrimitive.Title>
+            <DialogPrimitive.Title className={hideTitle ? 'sr-only' : 'modal-popup-title'}>{presentation.title}</DialogPrimitive.Title>
             {showCloseButton && <DialogPrimitive.Close render={<Button type="button" variant="ghost" size="icon" aria-label="닫기" />}>
               <X size={24} strokeWidth={1.6} aria-hidden="true" />
             </DialogPrimitive.Close>}

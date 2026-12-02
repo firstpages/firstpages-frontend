@@ -243,11 +243,17 @@ export function InvitationDashboard() {
       onOpenChangeComplete={value => { if (!value) finishClosing('qr') }}
       title={qrNeedsPublication ? '청첩장을 먼저 공개해 주세요' : '청첩장 QR 코드'}
       description={qrNeedsPublication ? '공개 중인 청첩장만 QR 코드로 공유할 수 있어요.' : undefined}
-      footer={<Button type="button" variant="secondary" onClick={dismiss}>닫기</Button>}
+      className={qrNeedsPublication ? undefined : "dashboard-qr-popup"}
+      hideTitle={!qrNeedsPublication}
+      showCloseButton={!qrNeedsPublication}
+      footer={qrNeedsPublication ? <Button type="button" variant="secondary" onClick={dismiss}>닫기</Button> : undefined}
     >
       {qrInvitation && !qrNeedsPublication && <div className="dashboard-qr-content">
         {qrAddress.isFetching ? <div role="status" aria-label="QR 코드를 불러오는 중"><LoadingSpinner /></div>
-          : qrAddress.isSuccess && qrAddress.data ? <InvitationHeartQr url={qrAddress.data} />
+          : qrAddress.isSuccess && qrAddress.data ? <>
+            <InvitationHeartQr url={qrAddress.data} />
+            <p className="dashboard-qr-caption">QR 코드를 스캔해 주세요</p>
+          </>
           : qrAddress.isError ? <><p role="alert">QR 코드를 불러오지 못했어요.</p><Button type="button" variant="secondary" onClick={() => void qrAddress.refetch()}>다시 시도</Button></>
           : <div role="status" aria-label="QR 코드를 불러오는 중"><LoadingSpinner /></div>}
       </div>}
@@ -258,12 +264,12 @@ export function InvitationDashboard() {
       open={overlayOpen && sharing}
       onOpenChange={value => { if (!value) dismiss() }}
       onOpenChangeComplete={value => { if (!value) finishClosing('share') }}
-      title="소중한 분들께 전해요"
-      description={kakaoShareKey && !kakaoShare.isError ? '카카오톡에서 청첩장을 보낼 분을 선택해 주세요.' : '카카오톡 공유를 사용할 수 없어요. 링크를 복사해 공유해 주세요.'}
+      title="청첩장 공유하기"
+      description={kakaoShareKey && !kakaoShare.isError ? '공유 방법을 선택해 주세요.' : '카카오톡 공유를 사용할 수 없어요. 링크를 복사해 공유해 주세요.'}
       footer={sharing && <>
         <Button type="button" variant="ghost" className="dashboard-share-action dashboard-share-kakao" disabled={!kakaoShare.data || pending} aria-busy={kakaoShare.isFetching} onClick={() => shareOnKakao(overlay.url)}>
           <span className="dashboard-share-icon">
-            {kakaoShare.isFetching ? <LoadingSpinner /> : <MessageCircle fill="currentColor" strokeWidth={0} aria-hidden="true" />}
+            <MessageCircle fill="currentColor" strokeWidth={0} aria-hidden="true" />
           </span>
           <span>카카오톡</span>
         </Button>

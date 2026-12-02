@@ -152,6 +152,7 @@ button, a, input, textarea { transition: color var(--duration-base), background-
 .modal-popup[data-starting-style], .modal-popup[data-ending-style] { opacity: 0; }
 .modal-popup-header { flex-shrink: 0; }
 .modal-popup-title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; }
+.modal-popup-title-row > .icon-button { grid-column: 2; }
 .modal-popup-title { font-family: var(--font-ui); font-size: var(--modal-title-font-size); font-weight: var(--modal-title-font-weight); line-height: var(--modal-title-line-height); color: var(--modal-title-color); letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
 .modal-popup-description { margin-top: var(--space-2); font-family: var(--font-ui); font-size: var(--modal-body-font-size); font-weight: var(--modal-body-font-weight); line-height: var(--modal-body-line-height); color: var(--modal-body-color); white-space: pre-line; word-break: keep-all; }
 .modal-popup-body { margin-inline-end: calc(-1 * var(--scrollbar-gutter-width)); min-height: 0; overflow-y: auto; overscroll-behavior: contain; font-family: var(--font-ui); font-size: var(--modal-body-font-size); font-weight: var(--modal-body-font-weight); line-height: var(--modal-body-line-height); color: var(--modal-body-color); }
