@@ -56,3 +56,15 @@ export function loadKakaoShare() {
 
   return sdkPromise
 }
+
+export async function versionKakaoShareUrl(
+  url: string,
+  { image, title, description }: { image: string; title: string; description: string },
+) {
+  const metadata = JSON.stringify([image.trim(), title.trim(), description.trim()])
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(metadata))
+  const revision = Array.from(new Uint8Array(digest).slice(0, 12), byte => byte.toString(16).padStart(2, '0')).join('')
+  const shareUrl = new URL(url)
+  shareUrl.searchParams.set('v', revision)
+  return shareUrl.href
+}

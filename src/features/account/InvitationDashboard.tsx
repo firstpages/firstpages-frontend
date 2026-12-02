@@ -14,7 +14,7 @@ import { invitationListKey, invitationsApi, isInvitationVersionConflict, publicI
 import { getInvitationDisplayTitle } from '@/features/invitations/management-title'
 import { validateInvitationSave } from '@/features/invitations/validation'
 import { copyText } from '@/lib/browser'
-import { kakaoShareKey, loadKakaoShare } from '@/lib/kakao-share'
+import { kakaoShareKey, loadKakaoShare, versionKakaoShareUrl } from '@/lib/kakao-share'
 import { AccountPrompt } from './AccountPrompt'
 import { InvitationCarousel } from './InvitationCarousel'
 import { InvitationHeartQr } from './InvitationHeartQr'
@@ -22,7 +22,7 @@ import { invitationCardUpdatedAtOptions } from './helpers'
 import { useInvitationCardImages } from './use-invitation-card-images'
 import './account.css'
 
-type Overlay = { action: 'menu' | 'delete' | 'qr'; invitation: InvitationSummary } | { action: 'share'; url: string }
+type Overlay = { action: 'menu' | 'delete' | 'qr'; invitation: InvitationSummary } | { action: 'share'; url: string; publicId: string }
 
 const emptyTitleByFilter = {
   all: '아직 생성한 청첩장이 없어요',
@@ -78,13 +78,36 @@ export function InvitationDashboard() {
     retry: false,
   })
   const qrNeedsPublication = qrInvitation?.status === 'DRAFT' || (qrAddress.isSuccess && !qrAddress.isFetching && qrAddress.data === null)
+  const localShareOrigin = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+    || window.location.hostname.endsWith('.localhost')
   const kakaoShare = useQuery({
     queryKey: ['kakao-share-sdk'],
     queryFn: loadKakaoShare,
-    enabled: Boolean(kakaoShareKey && overlayOpen && overlay?.action === 'share'),
+    enabled: Boolean(!localShareOrigin && kakaoShareKey && overlayOpen && (
+      overlay?.action === 'share' || (overlay?.action === 'menu' && overlay.invitation.status === 'PUBLISHED')
+    )),
     staleTime: Infinity,
     retry: false,
   })
+  const share = overlay?.action === 'share' ? overlay : null
+  const kakaoAddress = useQuery({
+    queryKey: ['invitation-kakao-address', share?.url],
+    queryFn: async () => {
+      if (!share) throw new Error('Share URL is required')
+      const published = await invitationsApi.getPublic(share.publicId)
+      if (!published) throw new Error('Published invitation is unavailable')
+      const { heroPhoto, shareTitle, shareDescription } = published.content
+      return versionKakaoShareUrl(share.url, {
+        image: heroPhoto?.url ?? '',
+        title: shareTitle,
+        description: shareDescription,
+      })
+    },
+    enabled: Boolean(!localShareOrigin && kakaoShareKey && overlayOpen && share),
+    refetchOnWindowFocus: false,
+    retry: false,
+  })
+  const kakaoPreparing = kakaoShare.isFetching || kakaoAddress.isFetching
   if (!user) return <div className="dashboard-page page-content">{heading}<AccountPrompt next="/invitations" headingLevel="h2" /></div>
 
   const menuInvitation = overlay?.action === 'menu' ? overlay.invitation : null
@@ -152,7 +175,7 @@ export function InvitationDashboard() {
         return
       }
       const path = `/i/${encodeURIComponent(detail.publicId)}`
-      if (action === 'share') transitionTo({ action: 'share', url: new URL(path, window.location.origin).href })
+      if (action === 'share') transitionTo({ action: 'share', publicId: detail.publicId, url: new URL(path, window.location.origin).href })
       else navigate(path)
     } catch (error) {
       const failureMessage = {
@@ -183,10 +206,10 @@ export function InvitationDashboard() {
     }
   }
 
-  function shareOnKakao(url: string) {
-    if (!kakaoShare.data) return
+  function shareOnKakao() {
+    if (!kakaoShare.data || !kakaoAddress.isSuccess || kakaoPreparing) return
     try {
-      const result = kakaoShare.data.Share.sendScrap({ requestUrl: url })
+      const result = kakaoShare.data.Share.sendScrap({ requestUrl: kakaoAddress.data })
       void Promise.resolve(result).catch(() => notify('카카오톡 공유에 실패했어요', 'error'))
     } catch {
       notify('카카오톡 공유에 실패했어요', 'error')
@@ -265,9 +288,13 @@ export function InvitationDashboard() {
       onOpenChange={value => { if (!value) dismiss() }}
       onOpenChangeComplete={value => { if (!value) finishClosing('share') }}
       title="청첩장 공유하기"
-      description={kakaoShareKey && !kakaoShare.isError ? '공유 방법을 선택해 주세요.' : '카카오톡 공유를 사용할 수 없어요. 링크를 복사해 공유해 주세요.'}
+      description={localShareOrigin
+        ? '카카오톡 공유는 외부에서 열 수 있는 주소에서 사용할 수 있어요.'
+        : kakaoShareKey && !kakaoShare.isError && !kakaoAddress.isError
+          ? '공유 방법을 선택해 주세요.'
+          : '카카오톡 공유를 사용할 수 없어요. 링크를 복사해 공유해 주세요.'}
       footer={sharing && <>
-        <Button type="button" variant="ghost" className="dashboard-share-action dashboard-share-kakao" disabled={!kakaoShare.data || pending} aria-busy={kakaoShare.isFetching} onClick={() => shareOnKakao(overlay.url)}>
+        <Button type="button" variant="ghost" className="dashboard-share-action dashboard-share-kakao" disabled={localShareOrigin || !kakaoShare.data || !kakaoAddress.isSuccess || kakaoPreparing || pending} aria-busy={kakaoPreparing} onClick={shareOnKakao}>
           <span className="dashboard-share-icon">
             <MessageCircle fill="currentColor" strokeWidth={0} aria-hidden="true" />
           </span>
