@@ -2,6 +2,7 @@ import { INTERVIEW_TITLE } from '@/features/invitations/interview'
 import { MAX_GALLERY_PHOTOS } from '@/features/invitations/photo-limits'
 import type { Dispatch, SetStateAction } from 'react'
 import { ArrowDown, ArrowUp, ChevronRight, Search, Type } from 'lucide-react'
+import { BrandSymbol } from '@/components/brand/BrandSymbol'
 import { Button } from '@/components/ui/button'
 import type { Account, Contact, InvitationContent, InvitationPhotoKind, InterviewItem } from '@/features/invitations/types'
 import { getFontOption } from '@/features/templates/fonts'
@@ -283,6 +284,27 @@ export function EditorForms({ section, content: c, setContent, onPhotoUpload, on
   return <>
     <SectionHeading title="두 사람다운 첫장" description="글꼴과 공유할 때 보이는 제목·설명을 다듬어요." />
     <FormGroup title="글꼴" description="색상은 템플릿의 분위기에 맞춰 적용돼요."><button className="editor-setting-row" onClick={onFont}><span className="editor-setting-icon"><Type size={21} /></span><div><strong>글꼴</strong><span>{getFontOption(c.font).label}</span></div><ChevronRight size={20} /></button></FormGroup>
-    <FormGroup title="공유 미리보기" description="링크를 보낼 때 보이는 제목과 설명이에요."><Field {...field('shareTitle')} label="공유 제목" value={c.shareTitle} maxLength={60} onChange={value => set('shareTitle', value)} placeholder={editorPlaceholders.shareTitle} /><Field {...field('shareDescription')} label="공유 설명" value={c.shareDescription} maxLength={120} multiline onChange={value => set('shareDescription', value)} placeholder={editorPlaceholders.shareDescription} /><div className="editor-share-preview"><strong>{c.shareTitle.trim() ? c.shareTitle : editorPlaceholders.shareTitle}</strong><p>{c.shareDescription.trim() ? c.shareDescription : editorPlaceholders.shareDescription}</p></div></FormGroup>
+    <FormGroup title="공유 미리보기" description="링크를 보낼 때 보이는 제목과 설명이에요.">
+      <Field {...field('shareTitle')} label="제목" value={c.shareTitle} maxLength={60} onChange={value => set('shareTitle', value)} placeholder={editorPlaceholders.shareTitle} />
+      <Field {...field('shareDescription')} label="내용" value={c.shareDescription} maxLength={120} multiline onChange={value => set('shareDescription', value)} placeholder={editorPlaceholders.shareDescription} />
+      <p className="editor-share-preview-label">예시</p>
+      <div className="editor-share-preview" role="group" aria-label="카카오톡 공유 카드 예시">
+        <div className="editor-share-preview-image">
+          <img key={c.heroPhoto?.url} src={c.heroPhoto?.url || '/images/mascot/firstpages-mascot-600.png'}
+            data-cover={c.heroPhoto?.url ? '' : undefined} alt="" onError={event => {
+              const image = event.currentTarget
+              if (!image.hasAttribute('data-cover')) return
+              image.removeAttribute('data-cover')
+              image.src = '/images/mascot/firstpages-mascot-600.png'
+            }} />
+        </div>
+        <div className="editor-share-preview-content">
+          <strong>{c.shareTitle.trim() || '입력한 제목이 여기에 표시돼요'}</strong>
+          <p>{c.shareDescription.trim() || '입력한 내용이 여기에 표시돼요'}</p>
+          <span className="editor-share-preview-action">첫장에서 확인</span>
+        </div>
+        <div className="editor-share-preview-brand"><BrandSymbol size={16} />첫장.</div>
+      </div>
+    </FormGroup>
   </>
 }

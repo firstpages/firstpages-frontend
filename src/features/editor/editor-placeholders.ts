@@ -25,8 +25,8 @@ export const editorPlaceholders = {
   brideAnswer: '작은 이야기도 다정하게 들어주던 모습이 좋았어요.\n그날부터 함께하는 시간이 기다려졌어요.',
   rsvpTitle: '참석 여부를 알려 주세요',
   rsvpDescription: '소중한 분들을 정성껏 모실 수 있도록\n참석 여부를 알려주시면 감사하겠습니다.',
-  shareTitle: '지훈과 서연, 결혼합니다',
-  shareDescription: '함께 걷는 첫날, 소중한 분들을 초대합니다.',
+  shareTitle: '결혼식에 초대합니다',
+  shareDescription: '새로운 시작을 응원해 주세요',
 } as const
 
 export function getParentPlaceholders(side: Side, index: number) {
