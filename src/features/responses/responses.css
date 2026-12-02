@@ -28,8 +28,9 @@
 .icon-button.guestbook-message-delete > svg { stroke-width: 1.8; }
 .guest-response-form fieldset[aria-invalid=true] legend { color: var(--danger); }
 
-html:has(.guest-response-screen) { overscroll-behavior-y: none; }
-body:has(.guest-response-screen) :is(#root, .editor-full-preview) { visibility: hidden; }
+html:has(.guest-response-screen) { overflow-y: hidden; overscroll-behavior-y: none; }
+body:has(.guest-response-screen) #root { display: none; }
+body:has(.guest-response-screen) .editor-full-preview { visibility: hidden; }
 
 .guest-response-screen-backdrop {
   position: fixed;
@@ -39,12 +40,13 @@ body:has(.guest-response-screen) :is(#root, .editor-full-preview) { visibility: 
 }
 
 .guest-response-screen {
-  position: fixed;
-  inset: var(--guest-response-viewport-top, 0px) 0 auto;
+  --guest-response-header-top: env(safe-area-inset-top);
+  position: relative;
   z-index: 110;
   height: var(--guest-response-viewport-height, 100dvh);
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  overflow: hidden;
+  padding: calc(var(--guest-response-header-top) + var(--navigation-height))
+    env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: clip;
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-ui);
@@ -59,7 +61,15 @@ body:has(.guest-response-screen) :is(#root, .editor-full-preview) { visibility: 
 .guest-response-screen-body:focus-visible { outline-offset: -2px; }
 .guest-response-privacy-note { display: flex; align-items: center; gap: var(--space-2); margin-block-start: var(--space-section); }
 .guest-response-privacy-note > svg { flex: none; }
-.guest-response-screen-header { align-items: center; }
+.guest-response-screen-header {
+  position: fixed;
+  z-index: 1;
+  inset: var(--guest-response-header-top) env(safe-area-inset-right) auto env(safe-area-inset-left);
+  max-width: var(--app-shell-width);
+  margin-inline: auto;
+  align-items: center;
+  touch-action: pan-x pinch-zoom;
+}
 .guest-response-screen-header > .screen-header-copy { grid-column: 2; }
 .guest-response-screen-header > .screen-header-actions { grid-column: 3; }
 

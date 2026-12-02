@@ -19,54 +19,41 @@ type GuestResponseScreenProps = {
 
 export function GuestResponseScreen({ title, triggerLabel, open, onOpenChange, onOpenChangeComplete, pending, children, action }: GuestResponseScreenProps) {
   const popup = useRef<HTMLDivElement>(null)
-  const body = useRef<HTMLDivElement>(null)
   const invitationScroll = useRef<{ top: number; left: number } | null>(null)
   const presentation = useOverlayPresentation(open, { title, children, footer: action })
 
   const attachPopup = useCallback((element: HTMLDivElement | null) => {
     popup.current = element
     const viewport = window.visualViewport
-    if (!viewport || !element) return
-    let viewportFrame = 0
-    let focusTimer = 0
+    if (!element || !viewport) return
 
-    const updateViewport = () => {
-      viewportFrame = 0
-      element.style.setProperty('--guest-response-viewport-height', `${viewport.height}px`)
-      element.style.setProperty('--guest-response-viewport-top', `${viewport.offsetTop}px`)
+    let frame = 0
+    const resizeBody = () => {
+      frame = 0
+      if (viewport.scale !== 1) return
+
+      // Keep the screen in place and extend its bottom to the visible edge.
+      const height = Math.max(0, viewport.offsetTop + viewport.height - element.getBoundingClientRect().top)
+      const value = `${Math.floor(height)}px`
+      if (element.style.getPropertyValue('--guest-response-viewport-height') !== value) {
+        element.style.setProperty('--guest-response-viewport-height', value)
+      }
     }
 
-    const revealFocusedField = () => {
-      const scroller = body.current
-      const field = document.activeElement
-      if (viewport.scale !== 1 || !scroller || !field?.matches('input:not([type="radio"]), textarea') || !scroller.contains(field)) return
-
-      const visible = scroller.getBoundingClientRect()
-      const focused = field.getBoundingClientRect()
-      const offset = focused.top < visible.top
-        ? focused.top - visible.top
-        : Math.max(0, Math.min(focused.bottom - visible.bottom, focused.top - visible.top))
-      if (offset) scroller.scrollTop += offset
+    const scheduleResize = () => {
+      if (!frame) frame = requestAnimationFrame(resizeBody)
     }
 
-    const scheduleViewportUpdate = () => {
-      if (!viewportFrame) viewportFrame = requestAnimationFrame(updateViewport)
-      // Let Safari finish positioning the focused input as its keyboard moves.
-      window.clearTimeout(focusTimer)
-      focusTimer = window.setTimeout(revealFocusedField, 120)
-    }
-
-    updateViewport()
-    viewport.addEventListener('resize', scheduleViewportUpdate)
-    viewport.addEventListener('scroll', scheduleViewportUpdate)
-    element.addEventListener('focusin', scheduleViewportUpdate)
+    resizeBody()
+    viewport.addEventListener('resize', scheduleResize)
+    viewport.addEventListener('scroll', scheduleResize)
+    window.addEventListener('scroll', scheduleResize)
     return () => {
       popup.current = null
-      cancelAnimationFrame(viewportFrame)
-      window.clearTimeout(focusTimer)
-      viewport.removeEventListener('resize', scheduleViewportUpdate)
-      viewport.removeEventListener('scroll', scheduleViewportUpdate)
-      element.removeEventListener('focusin', scheduleViewportUpdate)
+      cancelAnimationFrame(frame)
+      viewport.removeEventListener('resize', scheduleResize)
+      viewport.removeEventListener('scroll', scheduleResize)
+      window.removeEventListener('scroll', scheduleResize)
     }
   }, [])
 
@@ -88,7 +75,7 @@ export function GuestResponseScreen({ title, triggerLabel, open, onOpenChange, o
     onOpenChangeComplete(next)
   }
 
-  return <Dialog.Root open={open} onOpenChange={changeOpen} onOpenChangeComplete={completeOpenChange} disablePointerDismissal>
+  return <Dialog.Root modal="trap-focus" open={open} onOpenChange={changeOpen} onOpenChangeComplete={completeOpenChange} disablePointerDismissal>
     <Dialog.Trigger render={<Button className="guest-response-launcher" type="button" />}>{triggerLabel}</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Backdrop className="guest-response-screen-backdrop" />
@@ -100,7 +87,7 @@ export function GuestResponseScreen({ title, triggerLabel, open, onOpenChange, o
             onClick: () => onOpenChange(false),
             disabled: pending,
           }} />
-          <div ref={body} className="guest-response-screen-body" role="region" aria-label="작성 내용" tabIndex={0}>
+          <div className="guest-response-screen-body" role="region" aria-label="작성 내용" tabIndex={0}>
             {presentation.children}
             <Dialog.Description className="guest-response-note guest-response-privacy-note">
               <CircleAlert size={14} strokeWidth={1.6} aria-hidden="true" />
