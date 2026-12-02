@@ -290,13 +290,7 @@ export function EditorForms({ section, content: c, setContent, onPhotoUpload, on
       <p className="editor-share-preview-label">예시</p>
       <div className="editor-share-preview" role="group" aria-label="카카오톡 공유 카드 예시">
         <div className="editor-share-preview-image">
-          <img key={c.heroPhoto?.url} src={c.heroPhoto?.url || '/images/mascot/firstpages-mascot-600.png'}
-            data-cover={c.heroPhoto?.url ? '' : undefined} alt="" onError={event => {
-              const image = event.currentTarget
-              if (!image.hasAttribute('data-cover')) return
-              image.removeAttribute('data-cover')
-              image.src = '/images/mascot/firstpages-mascot-600.png'
-            }} />
+          <img src="/images/mascot/firstpages-mascot-600.png" alt="" />
         </div>
         <div className="editor-share-preview-content">
           <strong>입력한 제목이 표시돼요</strong>
