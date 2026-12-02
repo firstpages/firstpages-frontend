@@ -299,8 +299,8 @@ export function EditorForms({ section, content: c, setContent, onPhotoUpload, on
             }} />
         </div>
         <div className="editor-share-preview-content">
-          <strong>{c.shareTitle.trim() || '입력한 제목이 여기에 표시돼요'}</strong>
-          <p>{c.shareDescription.trim() || '입력한 내용이 여기에 표시돼요'}</p>
+          <strong>입력한 제목이 표시돼요</strong>
+          <p>입력한 내용이 표시돼요</p>
           <span className="editor-share-preview-action">첫장에서 확인</span>
         </div>
         <div className="editor-share-preview-brand"><BrandSymbol size={16} />첫장.</div>
