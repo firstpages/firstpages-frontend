@@ -63,7 +63,8 @@
 .dashboard-share-kakao[aria-busy="true"]:disabled { opacity: 1; }
 .dashboard-share-link .dashboard-share-icon { background: var(--brand); color: var(--brand-foreground); }
 .profile-intro { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-2) 0 var(--space-section); border-bottom: 1px solid var(--line); }
-.profile-avatar { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 22px; background: var(--surface-secondary); color: var(--icon-default); }
+.profile-avatar { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--surface-secondary); color: var(--icon-default); }
+.profile-avatar > img { width: 100%; height: 100%; object-fit: cover; }
 .profile-intro > div { flex: 1; min-width: 0; }
 .profile-intro h2 { font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -.04em; overflow-wrap: anywhere; margin: 0; }
 .profile-intro h2 small { font-size: 14px; font-weight: 400; margin-left: 4px; color: var(--text-tertiary); }

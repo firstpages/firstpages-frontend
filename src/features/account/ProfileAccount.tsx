@@ -15,6 +15,7 @@ export function ProfileAccount() {
   const navigate = useNavigate()
   const [guideOpen, setGuideOpen] = useState(false)
   const [pending, setPending] = useState(false)
+  const [failedProfileImage, setFailedProfileImage] = useState<string>()
   const heading = <PageHeading title="마이페이지" />
   if (!user) return <div className="profile-page page-content">{heading}<AccountPrompt next="/account" headingLevel="h2" /></div>
 
@@ -34,7 +35,12 @@ export function ProfileAccount() {
 
   return <div className="profile-page page-content">
     {heading}
-    <section className="profile-intro"><span className="profile-avatar"><UserRound size={27} strokeWidth={1.2} /></span><div><h2>{user.name}<small>님</small></h2><p>카카오 계정으로 로그인 했어요</p></div></section>
+    <section className="profile-intro"><span className="profile-avatar">
+      {user.profileImageUrl && user.profileImageUrl !== failedProfileImage
+        ? <img key={user.profileImageUrl} src={user.profileImageUrl} alt="" referrerPolicy="no-referrer"
+            onError={event => setFailedProfileImage(event.currentTarget.getAttribute('src') ?? undefined)} />
+        : <UserRound size={27} strokeWidth={1.2} aria-hidden="true" />}
+    </span><div><h2>{user.name}<small>님</small></h2><p>카카오 계정으로 로그인 했어요</p></div></section>
     <section className="profile-section">
       <h2>고객센터</h2>
       <div className="account-menu-list">
