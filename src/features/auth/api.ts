@@ -5,7 +5,8 @@ export const consentDocumentSchema = z.object({
   id: z.enum(['terms', 'privacy']), version: z.string().min(1), title: z.string().min(1),
   required: z.literal(true), content: z.string().min(1),
 })
-const registeredUserSchema = z.object({ id: z.string().min(1), name: z.string().trim().min(1).max(30), provider: z.literal('kakao') })
+const profileImageSchema = z.url({ protocol: /^https$/ }).optional().catch(undefined)
+const registeredUserSchema = z.object({ id: z.string().min(1), name: z.string().trim().min(1).max(30), provider: z.literal('kakao'), profileImageUrl: profileImageSchema })
 const sessionSchema = z.discriminatedUnion('status', [
   z.object({ status: z.literal('anonymous') }),
   z.object({ status: z.literal('profile_required'), userId: z.string().min(1) }),
@@ -23,6 +24,7 @@ const currentUserSchema = z.object({
   data: z.object({
     id: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
     nickname: z.string().trim().max(50).nullable(),
+    profileImageUrl: profileImageSchema,
   }),
 })
 
@@ -30,7 +32,7 @@ const currentUserSchema = z.object({
 export function parseCurrentUser(value: unknown): AuthSession {
   const { data } = currentUserSchema.parse(value)
   return data.nickname
-    ? { status: 'authenticated', user: { id: String(data.id), name: data.nickname, provider: 'kakao' } }
+    ? { status: 'authenticated', user: { id: String(data.id), name: data.nickname, provider: 'kakao', ...(data.profileImageUrl ? { profileImageUrl: data.profileImageUrl } : {}) } }
     : { status: 'profile_required', userId: String(data.id) }
 }
 

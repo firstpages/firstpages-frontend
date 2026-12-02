@@ -7,7 +7,7 @@ let user: AuthenticatedUser | null = null
 const userListeners = new Set<() => void>()
 
 function adoptUser(next: AuthenticatedUser | null) {
-  if (next?.id === user?.id && next?.name === user?.name) return
+  if (next?.id === user?.id && next?.name === user?.name && next?.profileImageUrl === user?.profileImageUrl) return
   user = next
   userListeners.forEach(listener => listener())
 }
