@@ -38,10 +38,12 @@ export function InvitationPhotoViewer({ photos, photoId, session, onClose, launc
   </Dialog.Root>
 }
 
+type PhotoDirection = 'previous' | 'next'
+
 function PhotoViewerContent({ photos, initialId, onClose }: { photos: Photo[]; initialId: string; onClose: () => void }) {
   const content = useRef<HTMLDivElement>(null)
   const pendingFocus = useRef<string | null>(null)
-  const [selection, setSelection] = useState({ id: initialId, index: Math.max(0, photos.findIndex(photo => photo.id === initialId)) })
+  const [selection, setSelection] = useState<{ id: string; index: number; direction?: PhotoDirection }>({ id: initialId, index: Math.max(0, photos.findIndex(photo => photo.id === initialId)) })
   const found = photos.findIndex(photo => photo.id === selection.id)
   const index = found >= 0 ? found : Math.max(0, Math.min(selection.index, photos.length - 1))
   const photo = photos[index]
@@ -67,8 +69,9 @@ function PhotoViewerContent({ photos, initialId, onClose }: { photos: Photo[]; i
   }, [index])
   const move = (target: number) => {
     const next = Math.max(0, Math.min(target, photos.length - 1))
+    if (next === index || !photos[next]) return
     if (document.activeElement instanceof HTMLButtonElement && content.current?.contains(document.activeElement)) pendingFocus.current = document.activeElement.getAttribute('aria-label')
-    if (photos[next]) setSelection({ id: photos[next].id, index: next })
+    setSelection({ id: photos[next].id, index: next, direction: next > index ? 'next' : 'previous' })
   }
 
   return <div ref={content} className="photo-viewer-content" onKeyDown={event => {
@@ -79,7 +82,7 @@ function PhotoViewerContent({ photos, initialId, onClose }: { photos: Photo[]; i
     <header className="photo-viewer-header">
       <Button variant="ghost" size="icon" aria-label="사진 보기 닫기" onClick={onClose}><X /></Button>
     </header>
-    {photo && <PhotoViewerCanvas key={`${photo.id}:${photo.url}`} photo={photo} index={index} count={photos.length} onMove={move} />}
+    {photo && <PhotoViewerCanvas key={`${photo.id}:${photo.url}`} photo={photo} index={index} direction={selection.direction} count={photos.length} onMove={move} />}
   </div>
 }
 
@@ -88,7 +91,7 @@ type PinchGesture = { kind: 'pinch'; center: ViewerPoint; distance: number; view
 const distance = (a: ViewerPoint, b: ViewerPoint) => Math.hypot(a.x - b.x, a.y - b.y)
 const midpoint = (a: ViewerPoint, b: ViewerPoint) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 
-function PhotoViewerCanvas({ photo, index, count, onMove }: { photo: Photo; index: number; count: number; onMove: (index: number) => void }) {
+function PhotoViewerCanvas({ photo, index, direction, count, onMove }: { photo: Photo; index: number; direction?: PhotoDirection; count: number; onMove: (index: number) => void }) {
   const stage = useRef<HTMLDivElement>(null)
   const imageSize = useRef<ViewerSize>({ width: 0, height: 0 })
   const frameSize = useRef<ViewerSize>({ width: 0, height: 0 })
@@ -211,7 +214,7 @@ function PhotoViewerCanvas({ photo, index, count, onMove }: { photo: Photo; inde
       onDragStart={event => event.preventDefault()}>
       {failed || !photo.url ? <div className="photo-viewer-error" role="status"><ImageOff size={32} /><p>사진을 불러오지 못했어요.</p></div> : <>
         {!image.width && <LoadingIndicator className="photo-viewer-loading" label="사진을 불러오고 있어요" />}
-        <img {...imageSources} src={photo.url} alt={`두 사람의 웨딩 사진 ${index + 1}`} draggable={false} onLoad={event => {
+        <img data-enter-from={fit.width ? direction : undefined} {...imageSources} src={photo.url} alt={`두 사람의 웨딩 사진 ${index + 1}`} draggable={false} onLoad={event => {
           const size = { width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }
           imageSize.current = size
           setImage(size)
