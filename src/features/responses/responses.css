@@ -10,7 +10,8 @@
 .guest-response-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .guest-response-form legend { margin-bottom: var(--space-3); padding: 0; font-size: 14px; font-weight: 500; color: var(--text-secondary); }
 .guest-response-note { margin: 0; color: var(--text-tertiary); font-size: 13px; line-height: 1.8; }
-.guest-response-screen .guest-response-form { gap: calc(var(--space-section) + var(--space-1)); }
+.guest-response-screen .guest-response-form { gap: calc(var(--space-section) + var(--space-2)); }
+.guest-rsvp-options { display: grid; gap: var(--space-section); }
 .rsvp-phone-field { display: grid; gap: var(--space-2); }
 .guest-response-error { margin: 0; color: var(--danger); font-size: 14px; line-height: 1.7; }
 .guestbook-messages { display: grid; gap: var(--space-list); min-width: 0; padding: 0; margin: 0; list-style: none; text-align: left; font-family: var(--font-ui); }
@@ -56,8 +57,11 @@ body:has(.guest-response-screen) :is(#root, .editor-full-preview) { visibility: 
 .guest-response-screen-body { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior-y: contain; padding: var(--space-6) var(--page-padding); scroll-padding-block: var(--space-4); scrollbar-width: none; }
 .guest-response-screen-body::-webkit-scrollbar { display: none; }
 .guest-response-screen-body:focus-visible { outline-offset: -2px; }
-.guest-response-screen-description { margin: 0 0 var(--space-section); color: var(--text-secondary); }
-.guest-response-screen-header:has(> .screen-header-actions) { grid-template-columns: var(--icon-button-size) minmax(0, 1fr) auto; }
+.guest-response-privacy-note { display: flex; align-items: center; gap: var(--space-2); margin-block-start: var(--space-section); }
+.guest-response-privacy-note > svg { flex: none; }
+.guest-response-screen-header { align-items: center; }
+.guest-response-screen-header > .screen-header-copy { grid-column: 2; }
+.guest-response-screen-header > .screen-header-actions { grid-column: 3; }
 
 @media (prefers-reduced-motion: reduce) {
   .guest-response-screen { transition: none; }

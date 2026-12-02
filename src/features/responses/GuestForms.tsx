@@ -60,8 +60,8 @@ export function GuestbookSection({ mode, photo, publicId }: { mode: PreviewMode 
         setMessage('')
         setAttempted(false)
       }
-    }} title="축하 메시지 남기기" description="남겨주신 메시지는 신랑·신부만 볼 수 있어요." action={isPublic
-      ? <Button type="submit" form={formId} variant="ghost" loadingLabel={pending ? '제출 중' : undefined}>제출하기</Button>
+    }} title="축하 메시지" triggerLabel="축하 메시지 남기기" action={isPublic
+      ? <Button type="submit" form={formId} variant="ghost" className="action-feedback" loadingLabel={pending ? '제출 중' : undefined}>제출</Button>
       : undefined}>
       <form id={formId} className="guest-response-form" onSubmit={submit}>
         <TextField label="이름" value={name} onChange={setName} required disabled={pending} error={attempted ? nameError : undefined} maxLength={guestbookLimits.name} placeholder="성함을 입력해 주세요" />
