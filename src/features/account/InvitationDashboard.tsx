@@ -1,4 +1,4 @@
-import { Check, ChevronRight, CircleAlert, ExternalLink, Eye, EyeOff, Link as LinkIcon, MessageCircle, MessageSquare, Trash2, Users, X } from 'lucide-react'
+import { Check, ChevronRight, CircleAlert, ExternalLink, Eye, EyeOff, Link as LinkIcon, MessageCircle, MessageSquare, RotateCw, Trash2, Users, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -242,7 +242,7 @@ export function InvitationDashboard() {
           <button type="button" className="action-feedback" disabled={pending} onClick={() => void actOnInvitation('view')}><ExternalLink size={19} /><span>공개된 청첩장 보기</span><ChevronRight size={17} /></button>
           <button type="button" className="action-feedback" disabled={pending} onClick={() => void actOnInvitation('share')}><LinkIcon size={19} /><span>공유하기</span><ChevronRight size={17} /></button>
         </>}
-        <button type="button" className="action-feedback" disabled={pending} onClick={() => void actOnInvitation('publish')}><Eye size={19} /><span>{menuInvitation.status === 'PUBLISHED' ? '변경 내용 공개하기' : '공개하기'}</span><ChevronRight size={17} /></button>
+        <button type="button" className="action-feedback" disabled={pending} onClick={() => void actOnInvitation('publish')}>{menuInvitation.status === 'PUBLISHED' ? <RotateCw size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}<span>{menuInvitation.status === 'PUBLISHED' ? '최신 내용 반영하기' : '공개하기'}</span><ChevronRight size={17} /></button>
         {menuInvitation.status === 'PUBLISHED' && <button type="button" className="action-feedback" disabled={pending} onClick={() => void actOnInvitation('unpublish')}><EyeOff size={19} /><span>비공개로 전환하기</span><ChevronRight size={17} /></button>}
         <button type="button" className="account-menu-danger action-feedback" disabled={pending} onClick={() => transitionTo({ action: 'delete', invitation: menuInvitation })}><Trash2 size={19} /><span>청첩장 삭제하기</span><ChevronRight size={17} /></button>
       </div>}
