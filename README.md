@@ -10,88 +10,95 @@
   <a href="https://firstpages.site">서비스 열기</a>
 </p>
 
-첫장(Firstpage)의 프론트엔드 저장소입니다.
+첫장(Firstpage)의 프론트엔드 저장소
 
-React와 TypeScript를 기반으로 청첩장 제작 화면과 하객용 모바일 청첩장을 구현했습니다.  
+React와 TypeScript를 기반으로 청첩장 제작부터 하객에게 전달하는 과정까지 구현했어요.
 
 ## 프로젝트 소개
 
-예비부부가 원하는 디자인을 선택하고 사진과 예식 정보를 담아 자신만의 모바일 청첩장을 만들 수 있도록 제작한 프로젝트입니다.  
+누구나 쉽고 편하게 자신만의 모바일 청첩장을 만들 수 있도록 첫장을 시작했어요.
 
-청첩장 작성부터 미리보기, 공유, 참석 응답과 방명록 관리까지 하나의 화면 흐름으로 연결하는 것을 목표로 했습니다.  
+마음에 드는 디자인을 고르고, 두 사람의 사진과 예식 정보를 담아 청첩장을 완성할 수 있어요.
 
-프론트엔드는 PC와 모바일에서 편집하기 편한 반응형 화면과, 하객이 로그인 없이 예식 정보를 확인하고 응답할 수 있는 모바일 화면으로 구성했습니다.  
+청첩장 제작과 공유는 물론, 하객의 참석 응답과 축하 메시지까지 한곳에서 관리할 수 있도록 구성했어요.
+
+PC와 모바일 어디서든 편하게 청첩장을 만들고, 하객은 별도의 로그인 없이 예식 정보를 확인하고 응답할 수 있어요.
+
+## 주요 기능
+
+### 청첩장 디자인 선택
+
+| 시작 화면 | 템플릿 목록 | 템플릿 상세 |
+| :---: | :---: | :---: |
+| <img width="240" alt="시작 화면" src="https://github.com/user-attachments/assets/ed90fee3-06c1-41c6-8469-a58df9ac1f21" /> | <img width="240" alt="템플릿 목록" src="https://github.com/user-attachments/assets/492bbe88-a5fc-4f02-928d-640f659f2bee" /> | <img width="240" alt="템플릿 상세" src="https://github.com/user-attachments/assets/dd5ad5b9-1f38-4d9c-99a5-1ebbf8432cf3" /> |
+
+### 나만의 청첩장 제작
+
+| 내 청첩장 | 청첩장 편집기 |
+| :---: | :---: |
+| 이미지 추가 예정 | 이미지 추가 예정 |
+| 봉투 형태의 카드에서 내가 만든 청첩장을 확인하고 관리해요 | 사진과 예식 정보를 담고, 원하는 디자인과 글꼴을 선택해 청첩장을 완성해요 |
+
+<!-- 추가 캡처: my-invitations.jpg, editor-mobile.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
+
+편집하는 순간에도 완성될 모습을 바로 확인할 수 있도록 실시간 미리보기를 구현했어요.
+
+PC에서는 입력 영역과 미리보기를 나란히 배치해 화면을 오가지 않고 편집할 수 있어요.
+
+<!-- PC 편집기 캡처 후 삽입: <img src="./docs/readme/editor.jpg" width="960" alt="입력 영역과 실시간 미리보기가 나란히 배치된 PC 편집기"> -->
+
+### 청첩장 샘플
+
+사진과 예식 정보가 담긴 완성 샘플을 통해 청첩장을 만들기 전에 디자인을 확인할 수 있어요.
+
+| 하트 노트 | 페이퍼 커버 |
+| :---: | :---: |
+| <img src="./docs/readme/heart-note.jpg" width="240" alt="하트 노트 청첩장 샘플"> | <img src="./docs/readme/paper-cover.jpg" width="240" alt="페이퍼 커버 청첩장 샘플"> |
+
+### 청첩장 공개와 공유
+
+| 공개 청첩장 | 공유 |
+| :---: | :---: |
+| 이미지 추가 예정 | 이미지 추가 예정 |
+| 로그인 없이 예식 일정과 장소를 확인하고, 전화 연결과 계좌 복사도 이용할 수 있어요 | 카카오톡, 링크, QR 코드로 소중한 사람들에게 청첩장을 전달해요 |
+
+<!-- 추가 캡처: invitation.jpg, share.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
+
+### 참석 응답과 축하 메시지
+
+| 참석 응답 | 방명록 |
+| :---: | :---: |
+| 이미지 추가 예정 | 이미지 추가 예정 |
+| 이름과 참석 여부, 신랑 측·신부 측을 선택해 응답해요 | 두 사람에게 전하고 싶은 축하 메시지를 남기고 다른 하객의 메시지도 확인할 수 있어요 |
+
+<!-- 추가 캡처: guest-response.jpg, guest-message.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
+
+### 하객 응답 관리
+
+| 참석 응답 관리 | 방명록 관리 |
+| :---: | :---: |
+| 이미지 추가 예정 | 이미지 추가 예정 |
+| 참석·불참 여부와 신랑·신부 측 참석 통계를 한눈에 확인해요 | 하객이 남긴 축하 메시지를 확인하고 개별 메시지를 관리할 수 있어요 |
+
+<!-- 추가 캡처: responses.jpg, guestbook.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
 
 ## 기술 스택
 
 | 기술 | 사용 목적 |
 | --- | --- |
-| ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) | 컴포넌트 기반 화면 구성과 데이터 타입 정의 |
-| ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) | 개발 서버와 프로덕션 빌드 |
+| ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) | 컴포넌트 기반 UI 구성과 타입 안정성 |
+| ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) | 개발 환경 구성과 프로덕션 빌드 |
 | ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | 페이지 라우팅과 화면 이동 |
-| ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white) | 서버 데이터 조회·캐시와 API 통신 |
-| ![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat-square&logo=reacthookform&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-408AFF?style=flat-square&logo=zod&logoColor=white) | 입력 폼 관리와 데이터 검증 |
-| ![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white) ![Base UI](https://img.shields.io/badge/Base_UI-000000?style=flat-square) | 공통 디자인 토큰, 반응형 스타일과 UI 컴포넌트 |
+| ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white) | 서버 상태 관리와 API 통신 |
+| ![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat-square&logo=reacthookform&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-408AFF?style=flat-square&logo=zod&logoColor=white) | 폼 상태 관리와 입력값 검증 |
+| ![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white) ![Base UI](https://img.shields.io/badge/Base_UI-000000?style=flat-square) | 디자인 토큰, 반응형 스타일과 공통 UI 구성 |
 | ![Motion](https://img.shields.io/badge/Motion-FFF42B?style=flat-square&logo=framer&logoColor=black) ![Lucide](https://img.shields.io/badge/Lucide-F56565?style=flat-square&logo=lucide&logoColor=white) | 화면 인터랙션과 아이콘 |
 | ![Kakao SDK](https://img.shields.io/badge/Kakao_JavaScript_SDK-FFCD00?style=flat-square&logo=kakao&logoColor=black) | 지도 표시와 카카오톡 공유 |
 | ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) | 프론트엔드 배포 |
 
-
-## 화면 구성
-
-### 시작 화면
-
-카카오 로그인으로 서비스를 시작하는 화면입니다.
-
-> 화면 이미지 추가 예정
-
-<!-- 이미지 추가 위치: <img src="./docs/readme/login.jpg" width="280" alt="첫장 시작 화면과 카카오 로그인 버튼"> -->
-
-### 템플릿 목록과 샘플
-
-여섯 가지 청첩장 디자인을 둘러보고, 완성된 샘플을 확인한 뒤 사용할 템플릿을 선택합니다.
-
-| 템플릿 목록 | 하트 노트 샘플 | 페이퍼 커버 샘플 |
-| :---: | :---: | :---: |
-| <img src="./docs/readme/templates.jpg" width="240" alt="청첩장 템플릿 목록"> | <img src="./docs/readme/heart-note.jpg" width="240" alt="하트 노트 청첩장 샘플"> | <img src="./docs/readme/paper-cover.jpg" width="240" alt="페이퍼 커버 청첩장 샘플"> |
-
-### 내 청첩장
-
-작성한 청첩장을 봉투 형태의 카드로 확인합니다. 카드를 눌러 편집하거나 관리 메뉴에서 공유·참석 응답·방명록 화면으로 이동합니다.
-
-> 화면 이미지 추가 예정
-
-<!-- 이미지 추가 위치: <img src="./docs/readme/my-invitations.jpg" width="280" alt="봉투 형태의 카드로 구성된 내 청첩장 화면"> -->
-
-### 청첩장 편집기
-
-사진과 예식 정보, 인사말 등을 입력하고 미리보기로 결과를 확인합니다. PC에서는 입력 영역과 미리보기를 나란히 배치하고, 모바일에서는 전체 미리보기를 제공합니다.
-
-> 화면 이미지 추가 예정
-
-<!-- 이미지 추가 위치: <img src="./docs/readme/editor.jpg" width="960" alt="입력 영역과 미리보기가 나란히 배치된 청첩장 편집기"> -->
-
-### 공개 청첩장
-
-하객이 공유 링크로 접속하는 화면입니다. 예식 일정과 장소, 사진을 확인하고 참석 여부와 축하 메시지를 남길 수 있습니다.
-
-> 화면 이미지 추가 예정
-
-<!-- 이미지 추가 위치: <img src="./docs/readme/invitation.jpg" width="280" alt="하객에게 공개되는 모바일 청첩장"> -->
-
-### 참석 응답·방명록 관리
-
-청첩장에 접수된 참석 응답과 통계를 확인하고, 하객이 남긴 축하 메시지를 관리합니다.
-
-> 화면 이미지 추가 예정
-
-<!-- 이미지 추가 위치:
-| 참석 응답 관리 | 방명록 관리 |
-| :---: | :---: |
-| <img src="./docs/readme/responses.jpg" width="280" alt="참석 통계와 응답 목록"> | <img src="./docs/readme/guestbook.jpg" width="280" alt="하객의 축하 메시지를 확인하는 방명록 관리 화면"> |
--->
-
 ## 폴더 구조
+
+기능별로 코드를 분리하고, 여러 화면에서 사용하는 컴포넌트와 로직은 공통 영역에서 관리해요.
 
 ```text
 ├── public/               # 이미지·글꼴 등 정적 리소스
@@ -112,3 +119,25 @@ React와 TypeScript를 기반으로 청첩장 제작 화면과 하객용 모바�
 │   └── styles/           # 디자인 토큰과 공통 스타일
 └── api/                  # 공유 미리보기 메타데이터 함수
 ```
+
+## 커밋 컨벤션
+
+| Type | Description |
+| :--- | :--- |
+| `feat` | 새로운 기능 추가 |
+| `fix` | 버그 및 오류 수정 |
+| `refactor` | 코드 구조 개선 |
+| `style` | 코드 포맷팅 및 컨벤션 수정 |
+| `design` | UI 디자인 수정 |
+| `test` | 테스트 코드 추가 및 수정 |
+| `docs` | 문서 작성 및 수정 |
+| `comment` | 주석 추가 및 수정 |
+| `remove` | 파일 및 코드 삭제 |
+| `rename` | 파일 이름 및 경로 변경 |
+| `chore` | 빌드 설정 및 의존성 관리 |
+| `release` | 버전 릴리스 및 배포 |
+| `hotfix` | 운영 환경 긴급 오류 수정 |
+
+`{type}: {description} [#{issue_number}]`
+
+예시: `feat: 청첩장 편집 기능 구현 [#12]`
