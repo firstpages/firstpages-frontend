@@ -1,18 +1,11 @@
+<!-- 서비스 대표 배너 -->
 <p align="center">
-  <img src="./public/images/mascot/firstpages-mascot-600.png" width="104" alt="첫장 하트 마스코트">
+  <img width="100%" alt="모바일 청첩장 첫장" src="https://github.com/user-attachments/assets/acf78103-d696-43d3-94c8-5f118d3a5e57" />
 </p>
 
-<h1 align="center">첫장 · Firstpage</h1>
-
-<p align="center"><strong>두 사람의 시작을 담은 모바일 청첩장</strong></p>
-
 <p align="center">
-  <a href="https://firstpages.site">서비스 열기</a>
+  <a href="https://firstpages.site"><strong>서비스 열기</strong></a>
 </p>
-
-첫장(Firstpage)의 프론트엔드 저장소
-
-React와 TypeScript를 기반으로 청첩장 제작부터 하객에게 전달하는 과정까지 구현했어요.
 
 ## 프로젝트 소개
 
@@ -22,7 +15,7 @@ React와 TypeScript를 기반으로 청첩장 제작부터 하객에게 전달�
 
 청첩장 제작과 공유는 물론, 하객의 참석 응답과 축하 메시지까지 한곳에서 관리할 수 있도록 구성했어요.
 
-PC와 모바일 어디서든 편하게 청첩장을 만들고, 하객은 별도의 로그인 없이 예식 정보를 확인하고 응답할 수 있어요.
+React와 TypeScript를 기반으로 PC와 모바일 어디서든 편하게 청첩장을 만들고, 하객은 별도의 로그인 없이 이용할 수 있도록 구현했어요.
 
 ## 주요 기능
 
