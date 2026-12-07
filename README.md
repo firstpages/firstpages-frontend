@@ -26,52 +26,43 @@ PC와 모바일 어디서든 편하게 청첩장을 만들고, 하객은 별도�
 
 ## 주요 기능
 
-### 청첩장 디자인 선택
+#### 청첩장 디자인 선택
 
 | 시작 화면 | 템플릿 목록 | 템플릿 상세 |
 | :---: | :---: | :---: |
 | <img width="240" alt="시작 화면" src="https://github.com/user-attachments/assets/ed90fee3-06c1-41c6-8469-a58df9ac1f21" /> | <img width="240" alt="템플릿 목록" src="https://github.com/user-attachments/assets/492bbe88-a5fc-4f02-928d-640f659f2bee" /> | <img width="240" alt="템플릿 상세" src="https://github.com/user-attachments/assets/dd5ad5b9-1f38-4d9c-99a5-1ebbf8432cf3" /> |
 
-### 나만의 청첩장 제작
+#### 나만의 청첩장 제작
 
 | 내 청첩장 | 청첩장 편집기 |
 | :---: | :---: |
 | <img width="240" alt="내 청첩장" src="https://github.com/user-attachments/assets/855c7251-c69d-4663-8bb5-aac8f5b544a6" /> | <img width="240" alt="청첩장 편집기" src="https://github.com/user-attachments/assets/7c70e943-7db8-4b53-a5f8-cc4982159dca" /> |
 
-### 청첩장 샘플
+#### 청첩장 샘플
 
-| 하트 노트 | 포토 레터 | 고요한 약속 | 아워 모먼트 |
-| :---: | :---: | :---: | :---: |
-| <img width="240" alt="하트 노트" src="https://github.com/user-attachments/assets/2f0d9036-dfba-48c8-8dfe-038cd08228ca" /> | <img width="240" alt="포토 레터" src="https://github.com/user-attachments/assets/527bd06e-79eb-45ef-8775-e1372f3c48f3" /> | <img width="240" alt="고요한 약속" src="https://github.com/user-attachments/assets/e83f781f-35f4-4e73-8173-3672aa557ed9" /> | <img width="240" alt="아워 모먼트" src="https://github.com/user-attachments/assets/46342898-e4b0-4632-bdc3-c25bf009bce7" /> |
+| 하트 노트 | 포토 레터 | 아워 모먼트 |
+| :---: | :---: | :---: |
+| <img width="240" alt="하트 노트" src="https://github.com/user-attachments/assets/2f0d9036-dfba-48c8-8dfe-038cd08228ca" /> | <img width="240" alt="포토 레터" src="https://github.com/user-attachments/assets/527bd06e-79eb-45ef-8775-e1372f3c48f3" /> | <img width="240" alt="아워 모먼트" src="https://github.com/user-attachments/assets/46342898-e4b0-4632-bdc3-c25bf009bce7" /> |
 
-
-
-### 청첩장 공개와 공유
+#### 청첩장 공개와 공유
 
 | 공개 청첩장 | 공유 |
 | :---: | :---: |
-| 이미지 추가 예정 | 이미지 추가 예정 |
-| 로그인 없이 예식 일정과 장소를 확인하고, 전화 연결과 계좌 복사도 이용할 수 있어요 | 카카오톡, 링크, QR 코드로 소중한 사람들에게 청첩장을 전달해요 |
+| <img width="240" alt="스크린샷 2026-12-07 오전 11 41 48" src="https://github.com/user-attachments/assets/ca540aed-b58d-4ef0-9cfe-e93a5c40f7db" /> | <img width="240" alt="스크린샷 2026-12-07 오전 11 42 42" src="https://github.com/user-attachments/assets/3cb7f59c-36fd-4e96-a696-484f50a32ba6" /> |
 
-<!-- 추가 캡처: invitation.jpg, share.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
+#### 참석 응답과 축하 메시지
 
-### 참석 응답과 축하 메시지
-
-| 참석 응답 | 방명록 |
+| 참석 응답 | 축하 메시지 |
 | :---: | :---: |
-| 이미지 추가 예정 | 이미지 추가 예정 |
-| 이름과 참석 여부, 신랑 측·신부 측을 선택해 응답해요 | 두 사람에게 전하고 싶은 축하 메시지를 남기고 다른 하객의 메시지도 확인할 수 있어요 |
+| <img width="240" alt="스크린샷 2026-12-07 오전 11 51 28" src="https://github.com/user-attachments/assets/4d1850a5-1a2c-4d6c-9eed-1cd95f8f4a57" /> | <img width="240" alt="스크린샷 2026-12-07 오전 11 51 18" src="https://github.com/user-attachments/assets/988ed3ad-1ed3-400a-88a4-ddd054f2c664" /> |
 
 <!-- 추가 캡처: guest-response.jpg, guest-message.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
 
-### 하객 응답 관리
+#### 마이페이지
 
-| 참석 응답 관리 | 방명록 관리 |
-| :---: | :---: |
-| 이미지 추가 예정 | 이미지 추가 예정 |
-| 참석·불참 여부와 신랑·신부 측 참석 통계를 한눈에 확인해요 | 하객이 남긴 축하 메시지를 확인하고 개별 메시지를 관리할 수 있어요 |
-
-<!-- 추가 캡처: responses.jpg, guestbook.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
+| 내 정보 관리 |
+| :---: |
+| <img width="240" alt="스크린샷 2026-12-07 오전 11 54 02" src="https://github.com/user-attachments/assets/e409750d-6f8b-4371-bac7-c9c4309016c4" /> | 
 
 ## 기술 스택
 
