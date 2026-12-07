@@ -90,3 +90,25 @@ React와 TypeScript를 기반으로 청첩장 제작 화면과 하객용 모바�
 | :---: | :---: |
 | <img src="./docs/readme/responses.jpg" width="280" alt="참석 통계와 응답 목록"> | <img src="./docs/readme/guestbook.jpg" width="280" alt="하객의 축하 메시지를 확인하는 방명록 관리 화면"> |
 -->
+
+## 폴더 구조
+
+```text
+├── public/               # 이미지·글꼴 등 정적 리소스
+├── src/
+│   ├── app/              # 라우팅과 앱 설정
+│   ├── components/       # 공통 UI·레이아웃·브랜드 컴포넌트
+│   ├── features/         # 기능별 화면·로직·API
+│   │   ├── account/      # 내 청첩장·계정·응답 관리
+│   │   ├── auth/         # 로그인과 인증 상태 관리
+│   │   ├── editor/       # 청첩장 편집과 미리보기
+│   │   ├── invitation/   # 청첩장 렌더링
+│   │   ├── invitations/  # 청첩장 데이터·API·검증
+│   │   ├── responses/    # 하객 참석 응답과 방명록
+│   │   └── templates/    # 템플릿 목록과 디자인 정의
+│   ├── hooks/            # 공통 React 훅
+│   ├── lib/              # API 클라이언트와 공통 유틸리티
+│   ├── pages/            # 라우트별 페이지
+│   └── styles/           # 디자인 토큰과 공통 스타일
+└── api/                  # 공유 미리보기 메타데이터 함수
+```
