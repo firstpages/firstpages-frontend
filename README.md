@@ -19,19 +19,21 @@
 
 프론트엔드는 PC와 모바일에서 편집하기 편한 반응형 화면과, 하객이 로그인 없이 예식 정보를 확인하고 응답할 수 있는 모바일 화면으로 구성했습니다.
 
-## 사용 기술
+
+## 기술 스택
 
 | 기술 | 사용 목적 |
 | --- | --- |
-| React · TypeScript | 컴포넌트 기반 화면 구성과 데이터 타입 정의 |
-| Vite | 개발 서버와 프로덕션 빌드 |
-| React Router | 페이지 라우팅과 화면 이동 |
-| TanStack Query · Axios | 서버 데이터 조회·캐시와 API 통신 |
-| React Hook Form · Zod | 입력 폼 관리와 데이터 검증 |
-| CSS · Base UI | 공통 디자인 토큰, 반응형 스타일과 UI 컴포넌트 |
-| Motion · Lucide | 화면 인터랙션과 아이콘 |
-| Kakao JavaScript SDK | 지도 표시와 카카오톡 공유 |
-| Vercel | 프론트엔드 배포 |
+| ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) | 컴포넌트 기반 화면 구성과 데이터 타입 정의 |
+| ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) | 개발 서버와 프로덕션 빌드 |
+| ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | 페이지 라우팅과 화면 이동 |
+| ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white) | 서버 데이터 조회·캐시와 API 통신 |
+| ![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat-square&logo=reacthookform&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-408AFF?style=flat-square&logo=zod&logoColor=white) | 입력 폼 관리와 데이터 검증 |
+| ![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white) ![Base UI](https://img.shields.io/badge/Base_UI-000000?style=flat-square) | 공통 디자인 토큰, 반응형 스타일과 UI 컴포넌트 |
+| ![Motion](https://img.shields.io/badge/Motion-FFF42B?style=flat-square&logo=framer&logoColor=black) ![Lucide](https://img.shields.io/badge/Lucide-F56565?style=flat-square&logo=lucide&logoColor=white) | 화면 인터랙션과 아이콘 |
+| ![Kakao SDK](https://img.shields.io/badge/Kakao_JavaScript_SDK-FFCD00?style=flat-square&logo=kakao&logoColor=black) | 지도 표시와 카카오톡 공유 |
+| ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) | 프론트엔드 배포 |
+
 
 ## 화면 구성
 
