@@ -36,24 +36,15 @@ PC와 모바일 어디서든 편하게 청첩장을 만들고, 하객은 별도�
 
 | 내 청첩장 | 청첩장 편집기 |
 | :---: | :---: |
-| 이미지 추가 예정 | 이미지 추가 예정 |
-| 봉투 형태의 카드에서 내가 만든 청첩장을 확인하고 관리해요 | 사진과 예식 정보를 담고, 원하는 디자인과 글꼴을 선택해 청첩장을 완성해요 |
-
-<!-- 추가 캡처: my-invitations.jpg, editor-mobile.jpg — docs/readme/에 저장 후 해당 셀에 이미지 삽입 -->
-
-편집하는 순간에도 완성될 모습을 바로 확인할 수 있도록 실시간 미리보기를 구현했어요.
-
-PC에서는 입력 영역과 미리보기를 나란히 배치해 화면을 오가지 않고 편집할 수 있어요.
-
-<!-- PC 편집기 캡처 후 삽입: <img src="./docs/readme/editor.jpg" width="960" alt="입력 영역과 실시간 미리보기가 나란히 배치된 PC 편집기"> -->
+| <img width="240" alt="내 청첩장" src="https://github.com/user-attachments/assets/855c7251-c69d-4663-8bb5-aac8f5b544a6" /> | <img width="240" alt="청첩장 편집기" src="https://github.com/user-attachments/assets/7c70e943-7db8-4b53-a5f8-cc4982159dca" /> |
 
 ### 청첩장 샘플
 
-사진과 예식 정보가 담긴 완성 샘플을 통해 청첩장을 만들기 전에 디자인을 확인할 수 있어요.
+| 하트 노트 | 포토 레터 | 고요한 약속 | 아워 모먼트 |
+| :---: | :---: | :---: | :---: |
+| <img width="240" alt="하트 노트" src="https://github.com/user-attachments/assets/2f0d9036-dfba-48c8-8dfe-038cd08228ca" /> | <img width="240" alt="포토 레터" src="https://github.com/user-attachments/assets/527bd06e-79eb-45ef-8775-e1372f3c48f3" /> | <img width="240" alt="고요한 약속" src="https://github.com/user-attachments/assets/e83f781f-35f4-4e73-8173-3672aa557ed9" /> | <img width="240" alt="아워 모먼트" src="https://github.com/user-attachments/assets/46342898-e4b0-4632-bdc3-c25bf009bce7" /> |
 
-| 하트 노트 | 페이퍼 커버 |
-| :---: | :---: |
-| <img src="./docs/readme/heart-note.jpg" width="240" alt="하트 노트 청첩장 샘플"> | <img src="./docs/readme/paper-cover.jpg" width="240" alt="페이퍼 커버 청첩장 샘플"> |
+
 
 ### 청첩장 공개와 공유
 
